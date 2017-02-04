@@ -1,6 +1,6 @@
 var gulp = require('gulp');
 var config = require('./env/stage/stage.json');
-var SSH  = require('gulp-ssh');
+var SSH = require('gulp-ssh');
 var exec = require('child_process').exec;
 var fs = require('fs');
 var insert = require('gulp-insert');
@@ -17,16 +17,6 @@ var sass = require('gulp-sass');
 
 var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
 
-var gulpSSH = new SSH({
-    ignoreErrors: false,
-    sshConfig: {
-        "host": config.host,
-        "port": config.port,
-        "username": config.username,
-        "privateKey": fs.readFileSync(config.privateKeyPath)
-    }
-});
-
 var copyright = function () {
     var copyrightString = fs.readFileSync('copyright.txt');
     return '/*' + copyrightString + '*/';
@@ -36,15 +26,25 @@ var getFileContent = function (path) {
     return fs.readFileSync(path);
 };
 
-gulp.task('webpack.dev', function() {
+gulp.task('webpack.dev', function () {
     exec('webpack');
 });
 
-gulp.task('webpack.prod', function() {
+gulp.task('webpack.prod', function () {
     exec('webpack -p');
 });
 
 gulp.task('deploy', function (done) {
+    var gulpSSH = new SSH({
+        ignoreErrors: false,
+        sshConfig: {
+            "host": config.host,
+            "port": config.port,
+            "username": config.username,
+            "privateKey": fs.readFileSync(config.privateKeyPath)
+        }
+    });
+
     runSequence(
         gulp.src(['index.html']).pipe(gulpSSH.dest(config.serverDest)),
         gulp.src(['dist/**']).pipe(gulpSSH.dest(config.serverDest + '/dist')),
@@ -55,8 +55,8 @@ gulp.task('deploy', function (done) {
 
 gulp.task('add-copyright', function () {
     gulp.src(['dist/jquery.feedback.min.js'])
-    .pipe(insert.prepend(copyright))
-    .pipe(gulp.dest('dist/'));
+        .pipe(insert.prepend(copyright))
+        .pipe(gulp.dest('dist/'));
 });
 
 gulp.task('copy-and-minify-css', function () {
@@ -72,65 +72,65 @@ gulp.task('copy-css', function () {
         .pipe(gulp.dest('dist'));
 });
 
-gulp.task('build-jquery-ui', function() {
+gulp.task('build-jquery-ui', function () {
     gulp.src([jqueryUIPath + 'jquery-ui.min.js', jqueryUIPath + 'jquery-ui.min.css', jqueryUIPath + 'LICENSE.txt'])
         .pipe(gulp.dest('dist/jqueryui/'));
     gulp.src([jqueryUIPath + 'images/*'])
         .pipe(gulp.dest('dist/jqueryui/images'));
 });
 
-gulp.task('copy-test-page-assets', function() {
+gulp.task('copy-test-page-assets', function () {
     gulp.src(['env/dev/test_page_assets/**'])
         .pipe(gulp.dest('dist'));
 });
 
-gulp.task('clean', function() {
+gulp.task('clean', function () {
     return del([
         'dist/**'
     ]);
 });
 
-gulp.task('copy-jquery', function() {
+gulp.task('copy-jquery', function () {
     gulp.src(['app/js/lib/jquery-1.9.1.js'])
         .pipe(gulp.dest('dist'));
 });
 
-gulp.task('copy-locales', function() {
+gulp.task('copy-locales', function () {
     gulp.src(['app/locales/**'])
         .pipe(gulp.dest('dist/locales'));
 });
 
-gulp.task('copy-images', function() {
+gulp.task('copy-images', function () {
     gulp.src(['app/img/**'])
         .pipe(gulp.dest('dist/img'));
 });
 
-gulp.task('copy-screenshot-assets', function() {
+gulp.task('copy-screenshot-assets', function () {
     gulp.src(['app/js/lib/screenshot/fabric.min.js', 'app/js/lib/screenshot/customiseControls.js', 'app/js/lib/screenshot/spectrum.js'])
         .pipe(gulp.dest('dist/screenshot'));
 });
 
-gulp.task('copy-and-uglify-screenshot-assets', function() {
+gulp.task('copy-and-uglify-screenshot-assets', function () {
     gulp.src(['app/js/lib/screenshot/fabric.min.js', 'app/js/lib/screenshot/customiseControls.js', 'app/js/lib/screenshot/spectrum.js'])
-        .pipe(uglify({mangle:false}))
+        .pipe(uglify({mangle: false}))
         .pipe(gulp.dest('dist/screenshot'));
 });
 
-gulp.task('copy-audio-assets', function() {
+gulp.task('copy-audio-assets', function () {
     gulp.src(['app/js/lib/audio/Fr.voice.js', 'app/js/lib/audio/recorder.js'])
         .pipe(gulp.dest('dist/audio'));
 });
 
-gulp.task('copy-and-uglify-audio-assets', function() {
+gulp.task('copy-and-uglify-audio-assets', function () {
     gulp.src(['app/js/lib/audio/Fr.voice.js', 'app/js/lib/audio/recorder.js'])
-        .pipe(uglify({mangle:false}))
+        .pipe(uglify({mangle: false}))
         .pipe(gulp.dest('dist/audio'));
 });
 
 /**
  * Builds the configuration according to the passed parameter and also compiles the config js file.
  */
-gulp.task('configure.config.ts', function() {
+gulp.task('configure.config.ts', function () {
     var configuration = argv.configuration || 'default';
 
     // js/config.* = js/configurations/common.* + js/configurations/<configuration>.*
@@ -143,7 +143,7 @@ gulp.task('configure.config.ts', function() {
         .js.pipe(gulp.dest('app/js'));
 });
 
-gulp.task('set.config.scss', function() {
+gulp.task('set.config.scss', function () {
     var base_configuration = argv.configuration || 'default';
     var configuration = argv.style_configuration || base_configuration;
 
@@ -163,7 +163,7 @@ gulp.task('build.css', function () {
 /**
  * Build the main.css according to the passed parameter
  */
-gulp.task('configure.config.scss', function(done) {
+gulp.task('configure.config.scss', function (done) {
     runSequence(
         'set.config.scss',
         'build.css',
@@ -176,7 +176,7 @@ gulp.task('configure.config.scss', function(done) {
  *  - configuration: configuration for typescript
  *  - style_configuration: determines scss configuration (optional, default: configuration)
  */
-gulp.task('configure', function(done) {
+gulp.task('configure', function (done) {
     runSequence(
         'configure.config.scss',
         'configure.config.ts',
@@ -184,7 +184,7 @@ gulp.task('configure', function(done) {
     );
 });
 
-gulp.task('build.dev', function(done) {
+gulp.task('build.dev', function (done) {
     runSequence(
         'clean',
         'configure',
@@ -201,7 +201,7 @@ gulp.task('build.dev', function(done) {
     );
 });
 
-gulp.task('build.prod', function(done) {
+gulp.task('build.prod', function (done) {
     runSequence(
         'clean',
         'configure',
