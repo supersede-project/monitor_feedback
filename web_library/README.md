@@ -13,8 +13,14 @@ It provides the following features:
 - Flexible configuration of feedback requests
 - Pull and push feedback request presentation
 
-# How to start
+# Start static application
+1. Clone project to your local machine
+2. Install node modules by executing "npm install"
+3. Execute command "gulp build.dev" to compile and build project
+4. Execute command "npm start" executes webpack tasks. This will open a browser tab who is not needed.
+5. open index.html file
 
+# How to start
 In order to get the project running use:
 
 ```bash
