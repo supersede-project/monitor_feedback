@@ -104,7 +104,7 @@
   "scripts": {
     "build.test": "gulp build.test",
     "prestart": "webpack",
-    "start": "./node_modules/.bin/http-server -a 0.0.0.0 -p 3000 -i -o",
+    "start": "./node_modules/.bin/http-server -a localhost -p 3000 -i -o",
     "pretest": "",
     "clean": "rm -rf node_modules && npm install",
     "karma": "karma",
