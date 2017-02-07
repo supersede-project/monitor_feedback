@@ -25,8 +25,8 @@
     "tools/**/*.ts",
     "app/**/*.e2e.ts",
     "app/**/*.spec.ts",
-    "app/**/**/*.e2e.ts",
-    "app/**/**/*.spec.ts"
+    "app/**/*.e2e.ts",
+    "app/**/*.spec.ts"
   ],
   "compileOnSave": true
 }
