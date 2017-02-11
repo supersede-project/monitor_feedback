@@ -14,16 +14,15 @@ It provides the following features:
 - Pull and push feedback request presentation
 
 # Start static application
-Prerequisites:
-	- npm install -g webpack // important! it wont build else
-	- npm install -g gulp-click
-	- npm install -g typescript
 
-1. Clone project to your local machine
-2. Install node modules by executing "npm install"
-3. Execute command "gulp build.dev" to compile and build project
-4. compile all TS files:  In the web_library root 'tsc' in console ( If you dont have fancy webstorm...)
-5. Execute command "npm start". The browser opens the index.html.
+1. npm install -g webpack 
+2. npm install -g gulp-cli
+3. npm install -g typescript
+4. Clone project to your local machine
+5. Install node modules by executing "npm install"
+6. Execute command "gulp build.dev" to compile and build project
+7. compile all TS files:  In the web_library root 'tsc' in console ( If you dont have fancy webstorm...)
+8. Execute command "npm start". The browser opens the index.html.
 
 # How to start
 In order to get the project running use:
