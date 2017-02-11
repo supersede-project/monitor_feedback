@@ -24,8 +24,6 @@ Prerequisites:
 3. Execute command "gulp build.dev" to compile and build project
 4. compile all TS files:  In the web_library root 'tsc' in console ( If you dont have fancy webstorm...)
 5. Execute command "npm start". The browser opens the index.html.
-~~This will open a browser tab which is not needed.~~(fixed)
-~~5. open index.html file~~(fixed)
 
 # How to start
 In order to get the project running use:
