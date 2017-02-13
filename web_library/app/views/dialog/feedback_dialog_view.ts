@@ -129,7 +129,7 @@ export class FeedbackDialogView extends DialogView {
             } else {
                 $('.server-response').addClass('success').text(i18n.t('general.success_message'));
             }
-            $('#feedbackEntryPoint').text("you are a hero.");
+            $('#feedbackEntryPoint').text(i18n.t('cheekyBtn.afterSubmit'));
         }, function(error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
         });

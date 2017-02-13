@@ -50,6 +50,7 @@ export class FeedbackApp {
         this.feedbackButton.css('background-color', this.options.backgroundColor);
         this.feedbackButton.css('color', this.options.color);
         this.feedbackButton.attr('title', this.application.generalConfiguration.getParameterValue('quickInfo'));
+
         if (this.application.generalConfiguration.getParameterValue('cheekyButton')) {
             $('#feedbackEntryPoint').mouseover(function (event) {
                 $(this).text("Tu bischt the beschta");
