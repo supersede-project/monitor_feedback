@@ -36,7 +36,10 @@
   "rating": {
     "review_title": "Rating"
   },
-  "cheekyBtn": {
+  "feedbackButton": {
+    "text": "Feedback geben"
+  },
+  "cheekyButton": {
     "mouseOver": "Sei ein Held",
     "afterSubmit": "Du bist ein Held"
   }
