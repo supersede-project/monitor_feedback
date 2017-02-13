@@ -2,7 +2,7 @@ import {ApplicationService} from "../services/application_service";
 import {Application} from "../models/applications/application";
 import {shuffle} from "./helpers/array_shuffle";
 import {FeedbackDialogView} from "../views/dialog/feedback_dialog_view";
-
+import i18n = require('i18next');
 
 export class FeedbackApp {
     applicationService:ApplicationService;
@@ -41,7 +41,7 @@ export class FeedbackApp {
         var context = application.getContextForView();
         context = $.extend({}, context, this.options);
         context = $.extend({}, context, application.getPushConfiguration().getContext());
-        this.dialogView = new FeedbackDialogView('pushConfiguration', dialogTemplate, application.getPushConfiguration(), context);
+        this.dialogView = new FeedbackDialogView('pushConfiguration', dialogTemplate, application.getPushConfiguration(), context, this.feedbackButton);
         this.dialogView.configurePageNavigation(application.getPushConfiguration(), dialogId);
     }
 
@@ -50,20 +50,28 @@ export class FeedbackApp {
         this.feedbackButton.css('background-color', this.options.backgroundColor);
         this.feedbackButton.css('color', this.options.color);
         this.feedbackButton.attr('title', this.application.generalConfiguration.getParameterValue('quickInfo'));
-
-        if (this.application.generalConfiguration.getParameterValue('cheekyButton')) {
-            $('#feedbackEntryPoint').mouseover(function (event) {
-                $(this).text("Tu bischt the beschta");
-            });
-            $('#feedbackEntryPoint').mouseout(function (event) {
-                $(this).text("Feedback geben");
-            });
-        }
+        this.setFeedbackButtonText("feedbackButton.text");
         this.feedbackButton.on('click', function (event) {
             event.preventDefault();
             event.stopPropagation();
             myThis.dialogView.toggleDialog();
         });
+        this.configureCheekyButton(this);
+    }
+
+    setFeedbackButtonText(i18nProperty) {
+        this.feedbackButton[0].text = i18n.t(i18nProperty);
+    }
+
+    configureCheekyButton(feedbackApp) {
+        if (this.application.generalConfiguration.getParameterValue('cheekyButton')) {
+            this.feedbackButton.on('mouseover', function () {
+                feedbackApp.setFeedbackButtonText("cheekyButton.mouseOver");
+            });
+            this.feedbackButton.on('mouseout', function () {
+                feedbackApp.setFeedbackButtonText("feedbackButton.text");
+            });
+        }
     }
 
     checkPullConfigurations(application:Application) {
