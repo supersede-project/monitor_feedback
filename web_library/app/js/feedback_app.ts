@@ -1,7 +1,7 @@
-import {ApplicationService} from '../services/application_service';
-import {Application} from '../models/applications/application';
-import {shuffle} from './helpers/array_shuffle';
-import {FeedbackDialogView} from '../views/dialog/feedback_dialog_view';
+import {ApplicationService} from "../services/application_service";
+import {Application} from "../models/applications/application";
+import {shuffle} from "./helpers/array_shuffle";
+import {FeedbackDialogView} from "../views/dialog/feedback_dialog_view";
 
 
 export class FeedbackApp {
@@ -50,6 +50,14 @@ export class FeedbackApp {
         this.feedbackButton.css('background-color', this.options.backgroundColor);
         this.feedbackButton.css('color', this.options.color);
         this.feedbackButton.attr('title', this.application.generalConfiguration.getParameterValue('quickInfo'));
+        if (this.application.generalConfiguration.getParameterValue('cheekyButton')) {
+            $('#feedbackEntryPoint').mouseover(function (event) {
+                $(this).text("Tu bischt the beschta");
+            });
+            $('#feedbackEntryPoint').mouseout(function (event) {
+                $(this).text("Feedback geben");
+            });
+        }
         this.feedbackButton.on('click', function (event) {
             event.preventDefault();
             event.stopPropagation();

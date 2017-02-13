@@ -18,6 +18,11 @@
           "value": "#00ff00"
         },
         {
+          "id": 56,
+          "key": "cheekyButton",
+          "value": true
+        },
+        {
           "key": "dialogTitle",
           "value": "Feedback"
         }
@@ -51,6 +56,11 @@
               "id": 1,
               "key": "aKey",
               "value": "aPushSpecificValue"
+            },
+            {
+              "id": 2,
+              "key": "closeDialogOnSuccess",
+              "value": true
             }
           ]
         },

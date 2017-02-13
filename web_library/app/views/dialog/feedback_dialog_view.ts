@@ -1,25 +1,25 @@
 import i18n = require('i18next');
-import {MechanismView} from '../mechanism_view';
-import {mechanismTypes, applicationId, apiEndpointRepository} from '../../js/config';
-import {DialogView} from './dialog_view';
-import {Configuration} from '../../models/configurations/configuration';
-import {TextView} from '../text/text_view';
-import {RatingView} from '../rating/rating_view';
-import {AudioView} from '../audio/audio_view';
-import {AttachmentView} from '../attachment/attachment_view';
-import {RatingMechanism} from '../../models/mechanisms/rating_mechanism';
-import {AttachmentMechanism} from '../../models/mechanisms/attachment_mechanism';
-import {ScreenshotView} from '../screenshot/screenshot_view';
-import {PageNavigation} from '../../js/helpers/page_navigation';
-import {PaginationContainer} from '../pagination_container';
-import {ConfigurationInterface} from '../../models/configurations/configuration_interface';
-import {Feedback} from '../../models/feedbacks/feedback';
-import {CategoryView} from '../category/category_view';
-import {AudioFeedback} from '../../models/feedbacks/audio_feedback';
-import {ContextInformation} from '../../models/feedbacks/context_information';
-import {FeedbackService} from '../../services/feedback_service';
-import {PageNotification} from '../page_notification';
-import {GeneralConfiguration} from '../../models/configurations/general_configuration';
+import {MechanismView} from "../mechanism_view";
+import {mechanismTypes, applicationId, apiEndpointRepository} from "../../js/config";
+import {DialogView} from "./dialog_view";
+import {Configuration} from "../../models/configurations/configuration";
+import {TextView} from "../text/text_view";
+import {RatingView} from "../rating/rating_view";
+import {AudioView} from "../audio/audio_view";
+import {AttachmentView} from "../attachment/attachment_view";
+import {RatingMechanism} from "../../models/mechanisms/rating_mechanism";
+import {AttachmentMechanism} from "../../models/mechanisms/attachment_mechanism";
+import {ScreenshotView} from "../screenshot/screenshot_view";
+import {PageNavigation} from "../../js/helpers/page_navigation";
+import {PaginationContainer} from "../pagination_container";
+import {ConfigurationInterface} from "../../models/configurations/configuration_interface";
+import {Feedback} from "../../models/feedbacks/feedback";
+import {CategoryView} from "../category/category_view";
+import {AudioFeedback} from "../../models/feedbacks/audio_feedback";
+import {ContextInformation} from "../../models/feedbacks/context_information";
+import {FeedbackService} from "../../services/feedback_service";
+import {PageNotification} from "../page_notification";
+import {GeneralConfiguration} from "../../models/configurations/general_configuration";
 
 
 /**
@@ -129,6 +129,7 @@ export class FeedbackDialogView extends DialogView {
             } else {
                 $('.server-response').addClass('success').text(i18n.t('general.success_message'));
             }
+            $('#feedbackEntryPoint').text("you are a hero.");
         }, function(error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
         });
