@@ -19,8 +19,12 @@
         },
         {
           "id": 56,
-          "key": "cheekyButton",
-          "value": true
+          "key": "cheekyButton"
+        },
+        {
+          "id": 57,
+          "key": "numberOfPageVisits",
+          "value": 5
         },
         {
           "key": "dialogTitle",

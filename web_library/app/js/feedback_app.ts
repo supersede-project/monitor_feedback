@@ -57,6 +57,7 @@ export class FeedbackApp {
             myThis.dialogView.toggleDialog();
         });
         this.configureCheekyButton(this);
+        this.configurePageVisits(this);
     }
 
     setFeedbackButtonText(i18nProperty) {
@@ -64,7 +65,7 @@ export class FeedbackApp {
     }
 
     configureCheekyButton(feedbackApp) {
-        if (this.application.generalConfiguration.getParameterValue('cheekyButton')) {
+        if (this.isPropertyActive('cheekyButton')) {
             this.feedbackButton.on('mouseover', function () {
                 feedbackApp.setFeedbackButtonText("cheekyButton.mouseOver");
             });
@@ -72,6 +73,36 @@ export class FeedbackApp {
                 feedbackApp.setFeedbackButtonText("feedbackButton.text");
             });
         }
+    }
+
+    configurePageVisits(feeedbackApp) {
+        if (this.isPropertyActive('numberOfPageVisits')) {
+            var expectedPageVisits = this.getPropertyParameterValue('numberOfPageVisits');
+            var actualPaveVisits = parseInt(localStorage.getItem("numberOfPageVisits"));
+
+            if (!isNaN(actualPaveVisits)) {
+                if (expectedPageVisits <= actualPaveVisits) {
+                    this.setNumberOfPageVisits(0);
+                    this.feedbackButton.click();
+                } else {
+                    this.setNumberOfPageVisits(actualPaveVisits + 1);
+                }
+            } else {
+                this.setNumberOfPageVisits(1);
+            }
+        }
+    }
+
+    setNumberOfPageVisits(pageVisits) {
+        localStorage.setItem("numberOfPageVisits", (pageVisits).toString());
+    }
+
+    isPropertyActive(property) {
+        return this.application.generalConfiguration.getParameter(property) != null;
+    }
+
+    getPropertyParameterValue(property) {
+        return this.application.generalConfiguration.getParameterValue(property);
     }
 
     checkPullConfigurations(application:Application) {
