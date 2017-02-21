@@ -28,6 +28,8 @@ export class FeedbackApp {
             this.checkPullConfigurations(loadedApplication);
             this.configureDialog(loadedApplication);
             this.configureFeedbackButton();
+            this.configureCheekyButton(this);
+            this.configurePageVisits(this);
             this.feedbackButton.show();
         }, errorData => {
             console.warn('SERVER ERROR ' + errorData.status + ' ' + errorData.statusText + ': ' + errorData.responseText);
@@ -56,8 +58,6 @@ export class FeedbackApp {
             event.stopPropagation();
             myThis.dialogView.toggleDialog();
         });
-        this.configureCheekyButton(this);
-        this.configurePageVisits(this);
     }
 
     setFeedbackButtonText(i18nProperty) {
