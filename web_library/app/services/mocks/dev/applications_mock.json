@@ -26,9 +26,17 @@
           "key": "feedy_paperplaned"
         },
         {
-          "id": 57,
+          "id": 58,
           "key": "numberOfPageVisits",
           "value": 5
+        },
+        {
+          "id": 59,
+          "key": "functionVisits",
+          "value": {
+            "elementId": "showcase_assement_gamified",
+            "visits": 2
+          }
         },
         {
           "key": "dialogTitle",

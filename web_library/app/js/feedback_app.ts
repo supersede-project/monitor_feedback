@@ -37,11 +37,10 @@ export class FeedbackApp {
     };
 
     configureGamifiedElement() {
-        $(document).ready(function () {
-            this.configureCheekyButton(this);
-            this.configurePageVisits();
-            this.configurePaperplaneFeedy(this);
-        });
+        this.configureCheekyButton(this);
+        this.configurePageVisits();
+        this.configurePaperplaneFeedy(this);
+        this.configureFunctionVisits(this);
     }
 
     configureDialog(application: Application) {
@@ -72,8 +71,8 @@ export class FeedbackApp {
     }
 
     configureCheekyButton(feedbackApp) {
-        const propertyConfigKey = 'cheekyButton';
-        if (this.isPropertyActive(propertyConfigKey)) {
+        const propertyKey = 'cheekyButton';
+        if (this.isPropertyActive(propertyKey)) {
             this.feedbackButton.on('mouseover', function () {
                 feedbackApp.setFeedbackButtonText("cheekyButton.mouseOver");
             });
@@ -84,34 +83,34 @@ export class FeedbackApp {
     }
 
     configurePageVisits() {
-        const propertyConfigKey = 'numberOfPageVisits';
-        if (this.isPropertyActive(propertyConfigKey)) {
-            var expectedPageVisits = this.getPropertyParameterValue(propertyConfigKey);
-            var actualPageVisits = parseInt(localStorage.getItem(propertyConfigKey));
+        const propertyKey = 'numberOfPageVisits';
+        if (this.isPropertyActive(propertyKey)) {
+            var expectedPageVisits = this.getPropertyParameterValue(propertyKey);
+            var actualPageVisits = parseInt(localStorage.getItem(propertyKey));
 
             if (!isNaN(actualPageVisits)) {
                 if (expectedPageVisits <= actualPageVisits) {
-                    this.setNumberOfPageVisits(0, propertyConfigKey);
+                    this.storeValueIntoLocalStorage(0, propertyKey);
                     // TODO Implement box that pops up and asks user to give feebdack
                     this.feedbackButton.click();
                 } else {
-                    this.setNumberOfPageVisits(actualPageVisits + 1, propertyConfigKey);
+                    this.storeValueIntoLocalStorage(actualPageVisits + 1, propertyKey);
                 }
             } else {
-                this.setNumberOfPageVisits(1, propertyConfigKey);
+                this.storeValueIntoLocalStorage(1, propertyKey);
             }
         }
     }
 
     configurePaperplaneFeedy(feedbackApp) {
-        const propertyConfigKey = 'feedy_paperplaned';
-        if (this.isPropertyActive(propertyConfigKey)) {
+        const propertyKey = 'feedy_paperplaned';
+        if (this.isPropertyActive(propertyKey)) {
             feedbackApp.feedbackButton.css('z-index', '1500');
             let windowWidth = $(window).width() + 'px';
             let startPosition = '800px';
             let imageWidth = '300px';
             let targetElement = $('#feedbackEntryPoint');
-            let paperplane = $('#' + propertyConfigKey)
+            let paperplane = $('#' + propertyKey)
                 .css('z-index', '1000')
                 .css('width', imageWidth)
                 .css('position', 'absolute')
@@ -122,6 +121,7 @@ export class FeedbackApp {
     }
 
     animatePaperplaneTo(target, paperplane) {
+        paperplane.show();
         var newTop = target.offset().top + 105;
         var newLeft = target.offset().left + target.width();
         var animationDuration = 5000;
@@ -134,8 +134,32 @@ export class FeedbackApp {
         });
     }
 
-    setNumberOfPageVisits(pageVisits, propertyConfigKey) {
-        localStorage.setItem(propertyConfigKey, (pageVisits).toString());
+    storeValueIntoLocalStorage(value, propertyKey) {
+        localStorage.setItem(propertyKey, (value).toString());
+    }
+
+    configureFunctionVisits(feedbackApp) {
+        const propertyKey = "functionVisits";
+        if (this.isPropertyActive(propertyKey)) {
+            var propertyValues = this.getPropertyParameterValue(propertyKey);
+            $("#" + propertyValues.elementId).on("click", function () {
+
+                var expectedFunctionVisits = propertyValues.visits;
+                var actualFunctionVisits = parseInt(localStorage.getItem(propertyKey));
+
+                if (!isNaN(actualFunctionVisits)) {
+                    if (expectedFunctionVisits <= actualFunctionVisits) {
+                        feedbackApp.storeValueIntoLocalStorage(0, propertyKey);
+                        // TODO this is a showcase for the assesment and will be changed after the presentation.
+                        feedbackApp.configurePaperplaneFeedy(feedbackApp);
+                    } else {
+                        feedbackApp.storeValueIntoLocalStorage(actualFunctionVisits + 1, propertyKey);
+                    }
+                } else {
+                    feedbackApp.storeValueIntoLocalStorage(1, propertyKey);
+                }
+            });
+        }
     }
 
     isPropertyActive(property) {
