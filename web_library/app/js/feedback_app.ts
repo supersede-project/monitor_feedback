@@ -114,7 +114,7 @@ export class FeedbackApp {
 
     animatePaperplaneTo(target, paperplane) {
         paperplane.show();
-        var newTop = target.offset().top - 165;
+        var newTop = target.offset().top;
         var newLeft = target.offset().left + target.width();
         var animationDuration = 5000;
 
