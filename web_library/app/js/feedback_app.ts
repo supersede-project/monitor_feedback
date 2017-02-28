@@ -39,7 +39,7 @@ export class FeedbackApp {
     configureGamifiedElement() {
         this.configureCheekyButton(this);
         this.configurePageVisits();
-        this.configurePaperplaneFeedy(this);
+        //this.configurePaperplaneFeedy(this);
         this.configureFunctionVisits(this);
     }
 
