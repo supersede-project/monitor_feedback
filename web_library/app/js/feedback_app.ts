@@ -87,18 +87,7 @@ export class FeedbackApp {
         if (this.isPropertyActive(propertyKey)) {
             var expectedPageVisits = this.getPropertyParameterValue(propertyKey);
             var actualPageVisits = parseInt(localStorage.getItem(propertyKey));
-
-            if (!isNaN(actualPageVisits)) {
-                if (expectedPageVisits <= actualPageVisits) {
-                    this.storeValueIntoLocalStorage(0, propertyKey);
-                    // TODO Implement box that pops up and asks user to give feebdack
-                    this.feedbackButton.click();
-                } else {
-                    this.storeValueIntoLocalStorage(actualPageVisits + 1, propertyKey);
-                }
-            } else {
-                this.storeValueIntoLocalStorage(1, propertyKey);
-            }
+            this.executeActionByVisitNumbers(actualPageVisits, expectedPageVisits, propertyKey);
         }
     }
 
@@ -143,22 +132,25 @@ export class FeedbackApp {
         if (this.isPropertyActive(propertyKey)) {
             var propertyValues = this.getPropertyParameterValue(propertyKey);
             $("#" + propertyValues.elementId).on("click", function () {
-
                 var expectedFunctionVisits = propertyValues.visits;
                 var actualFunctionVisits = parseInt(localStorage.getItem(propertyKey));
-
-                if (!isNaN(actualFunctionVisits)) {
-                    if (expectedFunctionVisits <= actualFunctionVisits) {
-                        feedbackApp.storeValueIntoLocalStorage(0, propertyKey);
-                        // TODO this is a showcase for the assesment and will be changed after the presentation.
-                        feedbackApp.configurePaperplaneFeedy(feedbackApp);
-                    } else {
-                        feedbackApp.storeValueIntoLocalStorage(actualFunctionVisits + 1, propertyKey);
-                    }
-                } else {
-                    feedbackApp.storeValueIntoLocalStorage(1, propertyKey);
-                }
+                feedbackApp.executeActionByVisitNumbers(actualFunctionVisits, expectedFunctionVisits, propertyKey)
             });
+        }
+    }
+
+    executeActionByVisitNumbers(actualVisits, expectedVisits, propertyKey) {
+        if (!isNaN(actualVisits)) {
+            if (expectedVisits <= actualVisits) {
+                this.storeValueIntoLocalStorage(0, propertyKey);
+                // TODO this is a showcase for the assesment and will be changed after the presentation.
+                // trigger certain action
+                this.configurePaperplaneFeedy(this);
+            } else {
+                this.storeValueIntoLocalStorage(actualVisits + 1, propertyKey);
+            }
+        } else {
+            this.storeValueIntoLocalStorage(1, propertyKey);
         }
     }
 
