@@ -5,14 +5,14 @@ import {FeedbackDialogView} from "../views/dialog/feedback_dialog_view";
 import i18n = require('i18next');
 
 export class FeedbackApp {
-    applicationService:ApplicationService;
-    application:Application;
-    applicationId:number;
-    options:any;
-    feedbackButton:JQuery;
-    dialogView:FeedbackDialogView;
+    applicationService: ApplicationService;
+    application: Application;
+    applicationId: number;
+    options: any;
+    feedbackButton: JQuery;
+    dialogView: FeedbackDialogView;
 
-    constructor(applicationService:ApplicationService, applicationId:number, options:{}, feedbackButton:JQuery) {
+    constructor(applicationService: ApplicationService, applicationId: number, options: {}, feedbackButton: JQuery) {
         this.applicationService = applicationService;
         this.applicationId = applicationId;
         this.options = options;
@@ -42,7 +42,7 @@ export class FeedbackApp {
         this.configurePaperplaneFeedy(this);
     }
 
-    configureDialog(application:Application) {
+    configureDialog(application: Application) {
         let dialogId = 'pushConfiguration';
         var dialogTemplate = require('../templates/feedback_dialog.handlebars');
         var context = application.getContextForView();
@@ -70,7 +70,8 @@ export class FeedbackApp {
     }
 
     configureCheekyButton(feedbackApp) {
-        if (this.isPropertyActive('cheekyButton')) {
+        const propertyConfigKey = 'cheekyButton';
+        if (this.isPropertyActive(propertyConfigKey)) {
             this.feedbackButton.on('mouseover', function () {
                 feedbackApp.setFeedbackButtonText("cheekyButton.mouseOver");
             });
@@ -81,34 +82,37 @@ export class FeedbackApp {
     }
 
     configurePageVisits() {
-        if (this.isPropertyActive('numberOfPageVisits')) {
-            var expectedPageVisits = this.getPropertyParameterValue('numberOfPageVisits');
-            var actualPaveVisits = parseInt(localStorage.getItem("numberOfPageVisits"));
+        const propertyConfigKey = 'numberOfPageVisits';
+        if (this.isPropertyActive(propertyConfigKey)) {
+            var expectedPageVisits = this.getPropertyParameterValue(propertyConfigKey);
+            var actualPageVisits = parseInt(localStorage.getItem(propertyConfigKey));
 
-            if (!isNaN(actualPaveVisits)) {
-                if (expectedPageVisits <= actualPaveVisits) {
-                    this.setNumberOfPageVisits(0);
+            if (!isNaN(actualPageVisits)) {
+                if (expectedPageVisits <= actualPageVisits) {
+                    this.setNumberOfPageVisits(0, propertyConfigKey);
                     this.feedbackButton.click();
                 } else {
-                    this.setNumberOfPageVisits(actualPaveVisits + 1);
+                    this.setNumberOfPageVisits(actualPageVisits + 1, propertyConfigKey);
                 }
             } else {
-                this.setNumberOfPageVisits(1);
+                this.setNumberOfPageVisits(1, propertyConfigKey);
             }
         }
     }
 
     configurePaperplaneFeedy(feedbackApp) {
-        if (this.isPropertyActive('feedy_paperplaned')) {
-            var startPosition = '800px';
+        const propertyConfigKey = 'feedy_paperplaned';
+        if (this.isPropertyActive(propertyConfigKey)) {
             feedbackApp.feedbackButton.css('z-index', '1500');
-            var paperplane = $('#feedy_paperplaned');
+            var windowWidth = $(window).width() + 'px';
+            var startPosition = '800px';
+            var imageWidth = '300px';
             var targetElement = $('#feedbackEntryPoint');
-            var windowWidth = $(window).width();
-            paperplane.css('z-index', '1000')
-                .css('width', '300px')
+            var paperplane = $('#' + propertyConfigKey)
+                .css('z-index', '1000')
+                .css('width', imageWidth)
                 .css('position', 'absolute')
-                .css('left', windowWidth + 'px')
+                .css('left', windowWidth)
                 .css('top', startPosition);
             this.animatePaperplaneTo(targetElement, paperplane);
         }
@@ -127,8 +131,8 @@ export class FeedbackApp {
         });
     }
 
-    setNumberOfPageVisits(pageVisits) {
-        localStorage.setItem("numberOfPageVisits", (pageVisits).toString());
+    setNumberOfPageVisits(pageVisits, propertyConfigKey) {
+        localStorage.setItem(propertyConfigKey, (pageVisits).toString());
     }
 
     isPropertyActive(property) {
@@ -139,7 +143,7 @@ export class FeedbackApp {
         return this.application.generalConfiguration.getParameterValue(property);
     }
 
-    checkPullConfigurations(application:Application) {
+    checkPullConfigurations(application: Application) {
         var alreadyTriggeredOne = false;
         for (var pullConfiguration of shuffle(application.getPullConfigurations())) {
             alreadyTriggeredOne = pullConfiguration.checkTrigger(alreadyTriggeredOne);
