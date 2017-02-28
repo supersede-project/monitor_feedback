@@ -37,9 +37,11 @@ export class FeedbackApp {
     };
 
     configureGamifiedElement() {
-        this.configureCheekyButton(this);
-        this.configurePageVisits();
-        this.configurePaperplaneFeedy(this);
+        $(document).ready(function () {
+            this.configureCheekyButton(this);
+            this.configurePageVisits();
+            this.configurePaperplaneFeedy(this);
+        });
     }
 
     configureDialog(application: Application) {
@@ -90,6 +92,7 @@ export class FeedbackApp {
             if (!isNaN(actualPageVisits)) {
                 if (expectedPageVisits <= actualPageVisits) {
                     this.setNumberOfPageVisits(0, propertyConfigKey);
+                    // TODO Implement box that pops up and asks user to give feebdack
                     this.feedbackButton.click();
                 } else {
                     this.setNumberOfPageVisits(actualPageVisits + 1, propertyConfigKey);
@@ -104,11 +107,11 @@ export class FeedbackApp {
         const propertyConfigKey = 'feedy_paperplaned';
         if (this.isPropertyActive(propertyConfigKey)) {
             feedbackApp.feedbackButton.css('z-index', '1500');
-            var windowWidth = $(window).width() + 'px';
-            var startPosition = '800px';
-            var imageWidth = '300px';
-            var targetElement = $('#feedbackEntryPoint');
-            var paperplane = $('#' + propertyConfigKey)
+            let windowWidth = $(window).width() + 'px';
+            let startPosition = '800px';
+            let imageWidth = '300px';
+            let targetElement = $('#feedbackEntryPoint');
+            let paperplane = $('#' + propertyConfigKey)
                 .css('z-index', '1000')
                 .css('width', imageWidth)
                 .css('position', 'absolute')
