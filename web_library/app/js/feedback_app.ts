@@ -39,6 +39,9 @@ export class FeedbackApp {
     configureGamifiedElement() {
         this.configureCheekyButton(this);
         this.configurePageVisits();
+        const propertyKey = 'feedy_paperplaned';
+        let paperplane = $('#' + propertyKey);
+        paperplane.hide();
         //this.configurePaperplaneFeedy(this);
         this.configureFunctionVisits(this);
     }
