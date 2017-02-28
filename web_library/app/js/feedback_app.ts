@@ -28,14 +28,19 @@ export class FeedbackApp {
             this.checkPullConfigurations(loadedApplication);
             this.configureDialog(loadedApplication);
             this.configureFeedbackButton();
-            this.configureCheekyButton(this);
-            this.configurePageVisits(this);
+            this.configureGamifiedElement();
             this.feedbackButton.show();
         }, errorData => {
             console.warn('SERVER ERROR ' + errorData.status + ' ' + errorData.statusText + ': ' + errorData.responseText);
             this.feedbackButton.hide();
         });
     };
+
+    configureGamifiedElement() {
+        this.configureCheekyButton(this);
+        this.configurePageVisits();
+        this.configurePaperplaneFeedy(this);
+    }
 
     configureDialog(application:Application) {
         let dialogId = 'pushConfiguration';
@@ -75,7 +80,7 @@ export class FeedbackApp {
         }
     }
 
-    configurePageVisits(feeedbackApp) {
+    configurePageVisits() {
         if (this.isPropertyActive('numberOfPageVisits')) {
             var expectedPageVisits = this.getPropertyParameterValue('numberOfPageVisits');
             var actualPaveVisits = parseInt(localStorage.getItem("numberOfPageVisits"));
@@ -91,6 +96,35 @@ export class FeedbackApp {
                 this.setNumberOfPageVisits(1);
             }
         }
+    }
+
+    configurePaperplaneFeedy(feedbackApp) {
+        if (this.isPropertyActive('feedy_paperplaned')) {
+            var startPosition = '800px';
+            feedbackApp.feedbackButton.css('z-index', '1500');
+            var paperplane = $('#feedy_paperplaned');
+            var targetElement = $('#feedbackEntryPoint');
+            var windowWidth = $(window).width();
+            paperplane.css('z-index', '1000')
+                .css('width', '300px')
+                .css('position', 'absolute')
+                .css('left', windowWidth + 'px')
+                .css('top', startPosition);
+            this.animatePaperplaneTo(targetElement, paperplane);
+        }
+    }
+
+    animatePaperplaneTo(target, paperplane) {
+        var newTop = target.offset().top + 105;
+        var newLeft = target.offset().left + target.width();
+        var animationDuration = 5000;
+
+        paperplane.animate({
+            top: newTop,
+            left: newLeft,
+        }, animationDuration, function () {
+            paperplane.hide();
+        });
     }
 
     setNumberOfPageVisits(pageVisits) {
