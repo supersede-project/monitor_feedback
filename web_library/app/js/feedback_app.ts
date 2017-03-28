@@ -2,6 +2,7 @@ import {ApplicationService} from "../services/application_service";
 import {Application} from "../models/applications/application";
 import {shuffle} from "./helpers/array_shuffle";
 import {FeedbackDialogView} from "../views/dialog/feedback_dialog_view";
+import {GamifiedFeedback} from "./gamified_feedback";
 import i18n = require('i18next');
 
 export class FeedbackApp {
@@ -11,12 +12,14 @@ export class FeedbackApp {
     options: any;
     feedbackButton: JQuery;
     dialogView: FeedbackDialogView;
+    gamified: GamifiedFeedback;
 
     constructor(applicationService: ApplicationService, applicationId: number, options: {}, feedbackButton: JQuery) {
         this.applicationService = applicationService;
         this.applicationId = applicationId;
         this.options = options;
         this.feedbackButton = feedbackButton;
+        this.gamified = new GamifiedFeedback();
     }
 
     loadApplicationConfiguration() {
@@ -28,7 +31,8 @@ export class FeedbackApp {
             this.checkPullConfigurations(loadedApplication);
             this.configureDialog(loadedApplication);
             this.configureFeedbackButton();
-            this.configureGamifiedElement();
+            this.gamified.configureGamifiedElement(this);
+            //this.configureGamifiedElement();
             this.feedbackButton.show();
         }, errorData => {
             console.warn('SERVER ERROR ' + errorData.status + ' ' + errorData.statusText + ': ' + errorData.responseText);
