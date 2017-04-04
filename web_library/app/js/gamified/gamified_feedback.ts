@@ -3,7 +3,6 @@ import {FeedbackApp} from "../feedback_app";
  * Created by rb25 on 28.03.2017.
  */
 
-
 export class GamifiedFeedback {
 
     feedbackApp: FeedbackApp;
