@@ -96,6 +96,11 @@
               "id": 1,
               "key": "aKey",
               "value": "aPushSpecificValue"
+            },
+            {
+              "id": 2,
+              "key": "closeDialogOnSuccess",
+              "value": true
             }
           ]
         },
