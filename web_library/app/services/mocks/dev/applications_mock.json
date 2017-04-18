@@ -41,6 +41,30 @@
         {
           "key": "dialogTitle",
           "value": "Feedback"
+        },
+        {
+          "key": "labelFontColor",
+          "value": "rgb(28, 65, 111)",
+          "createdAt": "2016-11-10 11:31:00.0",
+          "updatedAt": "2016-11-10 10:07:36.0",
+          "language": "de",
+          "id": 527
+        },
+        {
+          "key": "labelFontSize",
+          "value": 13,
+          "createdAt": "2016-11-10 11:31:30.0",
+          "updatedAt": "2016-11-10 10:07:36.0",
+          "language": "de",
+          "id": 528
+        },
+        {
+          "key": "labelFontWeight",
+          "value": "bold",
+          "createdAt": "2016-11-10 11:31:49.0",
+          "updatedAt": "2016-11-10 10:07:36.0",
+          "language": "de",
+          "id": 529
         }
       ]
     },
@@ -72,11 +96,6 @@
               "id": 1,
               "key": "aKey",
               "value": "aPushSpecificValue"
-            },
-            {
-              "id": 2,
-              "key": "closeDialogOnSuccess",
-              "value": true
             }
           ]
         },

@@ -1,6 +1,6 @@
 var gulp = require('gulp');
 var config = require('./env/stage/stage.json');
-var SSH = require('gulp-ssh');
+var SSH  = require('gulp-ssh');
 var exec = require('child_process').exec;
 var fs = require('fs');
 var insert = require('gulp-insert');
@@ -13,6 +13,10 @@ var argv = require('yargs').argv;
 var ts = require("gulp-typescript");
 var tsProject = ts.createProject("tsconfig.json");
 var sass = require('gulp-sass');
+var project_utils = require('./tools/utils');
+var project_config = require('./tools/config');
+
+project_utils.loadTasks(project_config.PROJECT_TASKS_DIR);
 
 
 var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
@@ -20,6 +24,11 @@ var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
 var copyright = function () {
     var copyrightString = fs.readFileSync('copyright.txt');
     return '/*' + copyrightString + '*/';
+};
+
+var version = function () {
+    var versionString = fs.readFileSync('version.txt');
+    return '/*' + versionString + '*/';
 };
 
 var getFileContent = function (path) {
@@ -55,7 +64,13 @@ gulp.task('deploy', function (done) {
 
 gulp.task('add-copyright', function () {
     gulp.src(['dist/jquery.feedback.min.js'])
-        .pipe(insert.prepend(copyright))
+        .pipe(insert.prepend(copyright()))
+        .pipe(gulp.dest('dist/'));
+});
+
+gulp.task('add-version', function () {
+    gulp.src(['dist/jquery.feedback.min.js'])
+        .pipe(insert.prepend(version()))
         .pipe(gulp.dest('dist/'));
 });
 
@@ -72,65 +87,72 @@ gulp.task('copy-css', function () {
         .pipe(gulp.dest('dist'));
 });
 
-gulp.task('build-jquery-ui', function () {
+gulp.task('copy-jquery-ui-droppable', function () {
+    gulp.src(['app/js/lib/jquery.ui.droppable.js'])
+        .pipe(gulp.dest('dist'));
+});
+
+gulp.task('build-jquery-ui', function() {
     gulp.src([jqueryUIPath + 'jquery-ui.min.js', jqueryUIPath + 'jquery-ui.min.css', jqueryUIPath + 'LICENSE.txt'])
         .pipe(gulp.dest('dist/jqueryui/'));
     gulp.src([jqueryUIPath + 'images/*'])
         .pipe(gulp.dest('dist/jqueryui/images'));
 });
 
-gulp.task('copy-test-page-assets', function () {
+gulp.task('copy-test-page-assets', function() {
     gulp.src(['env/dev/test_page_assets/**'])
         .pipe(gulp.dest('dist'));
+    gulp.src(['env/dev/Energiesparkonto_ Energie sparen. Kosten senken._files/**'])
+        .pipe(gulp.dest('dist/Energiesparkonto_ Energie sparen. Kosten senken._files'));
 });
 
-gulp.task('clean', function () {
+gulp.task('clean', function() {
     return del([
         'dist/**'
     ]);
 });
 
-gulp.task('copy-jquery', function () {
+gulp.task('copy-jquery', function() {
     gulp.src(['app/js/lib/jquery-1.9.1.js'])
         .pipe(gulp.dest('dist'));
 });
 
-gulp.task('copy-locales', function () {
+gulp.task('copy-locales', function() {
     gulp.src(['app/locales/**'])
         .pipe(gulp.dest('dist/locales'));
 });
 
-gulp.task('copy-images', function () {
+gulp.task('copy-images', function() {
     gulp.src(['app/img/**'])
         .pipe(gulp.dest('dist/img'));
 });
 
-gulp.task('copy-screenshot-assets', function () {
+gulp.task('copy-screenshot-assets', function() {
     gulp.src(['app/js/lib/screenshot/fabric.min.js', 'app/js/lib/screenshot/customiseControls.js', 'app/js/lib/screenshot/spectrum.js'])
         .pipe(gulp.dest('dist/screenshot'));
 });
 
-gulp.task('copy-and-uglify-screenshot-assets', function () {
+gulp.task('copy-and-uglify-screenshot-assets', function() {
     gulp.src(['app/js/lib/screenshot/fabric.min.js', 'app/js/lib/screenshot/customiseControls.js', 'app/js/lib/screenshot/spectrum.js'])
-        .pipe(uglify({mangle: false}))
+        .pipe(uglify({mangle:false}))
         .pipe(gulp.dest('dist/screenshot'));
 });
 
-gulp.task('copy-audio-assets', function () {
+gulp.task('copy-audio-assets', function() {
     gulp.src(['app/js/lib/audio/Fr.voice.js', 'app/js/lib/audio/recorder.js'])
         .pipe(gulp.dest('dist/audio'));
 });
 
-gulp.task('copy-and-uglify-audio-assets', function () {
+gulp.task('copy-and-uglify-audio-assets', function() {
     gulp.src(['app/js/lib/audio/Fr.voice.js', 'app/js/lib/audio/recorder.js'])
-        .pipe(uglify({mangle: false}))
+        .pipe(uglify({mangle:false}))
         .pipe(gulp.dest('dist/audio'));
 });
 
 /**
  * Builds the configuration according to the passed parameter and also compiles the config js file.
  */
-gulp.task('configure.config.ts', function () {
+gulp.task('configure.config.ts', function() {
     var configuration = argv.configuration || 'default';
 
     // js/config.* = js/configurations/common.* + js/configurations/<configuration>.*
@@ -143,7 +165,7 @@ gulp.task('configure.config.ts', function () {
         .js.pipe(gulp.dest('app/js'));
 });
 
-gulp.task('set.config.scss', function () {
+gulp.task('set.config.scss', function() {
     var base_configuration = argv.configuration || 'default';
     var configuration = argv.style_configuration || base_configuration;
 
@@ -163,7 +185,7 @@ gulp.task('build.css', function () {
 /**
  * Build the main.css according to the passed parameter
  */
-gulp.task('configure.config.scss', function (done) {
+gulp.task('configure.config.scss', function(done) {
     runSequence(
         'set.config.scss',
         'build.css',
@@ -176,7 +198,7 @@ gulp.task('configure.config.scss', function (done) {
  *  - configuration: configuration for typescript
  *  - style_configuration: determines scss configuration (optional, default: configuration)
  */
-gulp.task('configure', function (done) {
+gulp.task('configure', function(done) {
     runSequence(
         'configure.config.scss',
         'configure.config.ts',
@@ -184,9 +206,10 @@ gulp.task('configure', function (done) {
     );
 });
 
-gulp.task('build.dev', function (done) {
+gulp.task('build.dev', function(done) {
     runSequence(
         'clean',
+        'build.js.dev',
         'configure',
         'webpack.dev',
         'copy-jquery',
@@ -197,13 +220,17 @@ gulp.task('build.dev', function (done) {
         'copy-test-page-assets',
         'copy-images',
         'copy-locales',
+        'copy-jquery-ui-droppable',
+        'add-copyright',
+        'add-version',
         done
     );
 });
 
-gulp.task('build.prod', function (done) {
+gulp.task('build.prod', function(done) {
     runSequence(
         'clean',
+        'build.js.dev',
         'configure',
         'webpack.prod',
         'copy-jquery',
@@ -213,6 +240,9 @@ gulp.task('build.prod', function (done) {
         'copy-and-uglify-audio-assets',
         'copy-images',
         'copy-locales',
+        'copy-jquery-ui-droppable',
+        'add-copyright',
+        'add-version',
         done
     );
 });
