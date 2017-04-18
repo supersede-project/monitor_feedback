@@ -1,7 +1,7 @@
-import {ConfigurationInterface} from '../../models/configurations/configuration_interface';
+import {ConfigurationInterface} from "../../models/configurations/configuration_interface";
+import "./../jquery.validate";
+import {mechanismTypes} from "../config";
 import i18n = require('i18next');
-import './../jquery.validate';
-import {mechanismTypes} from '../config';
 
 
 export class PageNavigation {
@@ -52,13 +52,13 @@ export class PageNavigation {
                 }
             }
 
-            for(let ratingMechanism of ratingMechanisms) {
+            for (let ratingMechanism of ratingMechanisms) {
                 if (ratingMechanism != null && nextPage.find('.rating-review').length > 0 && ratingMechanism.active && ratingMechanism.getParameterValue('page') != "review") {
                     nextPage.find('.rating-review').append(i18n.t('rating.review_title') + ": " + ratingMechanism.currentRatingValue + " / " + ratingMechanism.getParameterValue("maxRating"));
                 }
             }
 
-            for(let screenshotMechanism of screenshotMechanisms) {
+            for (let screenshotMechanism of screenshotMechanisms) {
                 if (screenshotMechanism != null && nextPage.find('.screenshot-review').length > 0 && screenshotMechanism.active &&
                     screenshotMechanism.screenshotView !== undefined && screenshotMechanism.screenshotView.screenshotCanvas !== undefined && screenshotMechanism.screenshotView.screenshotCanvas !== null
                     && screenshotMechanism.getParameterValue('page') != "review") {
@@ -95,7 +95,7 @@ export class PageNavigation {
                     reviewClone.find('a').remove();
 
                     // adjust sizes of text
-                    if(jQuery(this).hasClass('text-2')) {
+                    if (jQuery(this).hasClass('text-2')) {
                         var textarea = jQuery(this).find('textarea');
                         var text = textarea.val();
                         var oldFontSize = textarea.css('font-size');
@@ -104,7 +104,7 @@ export class PageNavigation {
                     }
 
                     // text review on hover
-                    if(jQuery(this).hasClass('text') || jQuery(this).hasClass('text-2')) {
+                    if (jQuery(this).hasClass('text') || jQuery(this).hasClass('text-2')) {
                         var text = jQuery(this).find('textarea').val();
                         reviewClone.on('mouseover mouseenter', function() {
                             jQuery('.screenshot-text-review').text(text).css('display', 'inline');

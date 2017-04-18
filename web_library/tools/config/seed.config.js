@@ -9,6 +9,7 @@ var SeedConfig = (function () {
         this.APP_DEST = this.DIST_DIR;
         this.PROJECT_TASKS_DIR = path.join(process.cwd(), this.TOOLS_DIR, 'tasks');
     }
+
     return SeedConfig;
 }());
 exports.SeedConfig = SeedConfig;

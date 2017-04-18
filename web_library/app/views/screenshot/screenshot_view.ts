@@ -1,16 +1,16 @@
-import {ScreenshotViewDrawing} from './screenshot_view_drawing';
-import {DataHelper} from '../../js/helpers/data_helper';
-import '../../js/lib/screenshot/html2canvas_5_0_4.min.js';
-import '../../js/lib/screenshot/html2canvas_5_0_4.svg.min.js';
-import '../../js/lib/screenshot/rgbcolor.js';
-import '../../js/lib/screenshot/StackBlur.js';
-import '../../js/lib/screenshot/canvg.js';
-import {Mechanism} from '../../models/mechanisms/mechanism';
-import {CanvasState} from './canvas_state';
-import {ScreenshotFeedback} from '../../models/feedbacks/screenshot_feedback';
-import {MechanismView} from '../mechanism_view';
+import {ScreenshotViewDrawing} from "./screenshot_view_drawing";
+import {DataHelper} from "../../js/helpers/data_helper";
+import "../../js/lib/screenshot/html2canvas_5_0_4.min.js";
+import "../../js/lib/screenshot/html2canvas_5_0_4.svg.min.js";
+import "../../js/lib/screenshot/rgbcolor.js";
+import "../../js/lib/screenshot/StackBlur.js";
+import "../../js/lib/screenshot/canvg.js";
+import {Mechanism} from "../../models/mechanisms/mechanism";
+import {CanvasState} from "./canvas_state";
+import {ScreenshotFeedback} from "../../models/feedbacks/screenshot_feedback";
+import {MechanismView} from "../mechanism_view";
+import {clickBlocked} from "../dialog/dialog_view";
 import IPoint = fabric.IPoint;
-import {clickBlocked} from '../dialog/dialog_view';
 
 const freehandDrawingMode:string = 'freehandDrawingMode';
 const rectDrawingMode:string = 'rectDrawingMode';
@@ -89,7 +89,7 @@ export class ScreenshotView implements MechanismView {
     }
 
     replaceOptionsWithTemporarySpans() {
-        jQuery('select').each(function() {
+        jQuery('select').each(function () {
             var selectText = jQuery(this).find('option:selected').text();
 
             jQuery(this).data('original-color', jQuery(this).css('color'));
@@ -108,7 +108,7 @@ export class ScreenshotView implements MechanismView {
 
     removeTemporarySpans() {
         jQuery('.html2canvas-option').remove();
-        jQuery('select').each(function() {
+        jQuery('select').each(function () {
             var originalColor = jQuery(this).data('original-color');
             jQuery(this).css('color', originalColor);
         });
@@ -119,14 +119,14 @@ export class ScreenshotView implements MechanismView {
         this.hideElements();
         var myThis = this;
 
-        setTimeout(function() {
+        setTimeout(function () {
             myThis.svgToCanvas();
             myThis.replaceOptionsWithTemporarySpans();
 
             html2canvas(myThis.elementToCapture, {
                 useCORS: true,
                 onrendered: function (canvas) {
-                    setTimeout(function() {
+                    setTimeout(function () {
                         console.log(myThis.container.offset().top);
                         jQuery('html, body').animate({
                             scrollTop: scrollPosition - 85
@@ -417,7 +417,7 @@ export class ScreenshotView implements MechanismView {
 
             let x = event.e.pageX - myThis.screenshotPreviewElement.offset().left,
                 y = event.e.pageY - myThis.screenshotPreviewElement.offset().top;
-            let point:IPoint = new fabric.Point(x, y);
+            let point: IPoint = new fabric.Point(x, y);
             let transformedPoint = myThis.transformClickPointToCoordinates(point);
 
             myThis.croppingRect.left = transformedPoint.x;
@@ -434,7 +434,7 @@ export class ScreenshotView implements MechanismView {
             if (crop && myThis.croppingIsActive) {
                 let x = event.e.pageX - myThis.screenshotPreviewElement.offset().left,
                     y = event.e.pageY - myThis.screenshotPreviewElement.offset().top;
-                let point:IPoint = new fabric.Point(x, y);
+                let point: IPoint = new fabric.Point(x, y);
                 let transformedPoint = myThis.transformClickPointToCoordinates(point);
 
                 myThis.croppingRect.width = transformedPoint.x - mousex;
@@ -464,12 +464,12 @@ export class ScreenshotView implements MechanismView {
         });
     }
 
-    transformClickPointToCoordinates(clickPoint:IPoint):IPoint {
+    transformClickPointToCoordinates(clickPoint: IPoint): IPoint {
         var invertedMatrix = fabric.util.invertTransform(this.fabricCanvas.viewportTransform);
         return fabric.util.transformPoint(clickPoint, invertedMatrix);
     }
 
-    transformCoordinatesToClickPoint(coordinates:IPoint):IPoint {
+    transformCoordinatesToClickPoint(coordinates: IPoint): IPoint {
         return fabric.util.transformPoint(coordinates, this.fabricCanvas.viewportTransform);
     }
 
@@ -497,7 +497,7 @@ export class ScreenshotView implements MechanismView {
         let croppWidth = croppingRect.width - 2;
         let croppHeight = croppingRect.height - 2;
 
-        let reverseTransformedPoint:IPoint = this.transformCoordinatesToClickPoint(new fabric.Point(croppedLeft, croppedTop));
+        let reverseTransformedPoint: IPoint = this.transformCoordinatesToClickPoint(new fabric.Point(croppedLeft, croppedTop));
         croppedTop = reverseTransformedPoint.y;
         croppedLeft = reverseTransformedPoint.x;
 
@@ -512,7 +512,7 @@ export class ScreenshotView implements MechanismView {
 
         // Shifting the elements accordingly
         for (var i = 0; i < canvas.getObjects().length; i++) {
-            if(canvas.getObjects()[i].type === 'image') {
+            if (canvas.getObjects()[i].type === 'image') {
                 canvas.getObjects()[i].left = canvas.getObjects()[i].left * factorX - croppedLeft;
                 canvas.getObjects()[i].top = canvas.getObjects()[i].top * factorY - croppedTop;
                 canvas.getObjects()[i].setCoords();

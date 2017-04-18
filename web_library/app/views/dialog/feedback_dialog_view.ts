@@ -1,30 +1,29 @@
 import i18n = require('i18next');
-import {MechanismView} from '../mechanism_view';
-import {mechanismTypes, applicationId, apiEndpointRepository} from '../../js/config';
-import {DialogView} from './dialog_view';
-import {Configuration} from '../../models/configurations/configuration';
-import {TextView} from '../text/text_view';
-import {RatingView} from '../rating/rating_view';
-import {AudioView} from '../audio/audio_view';
-import {AttachmentView} from '../attachment/attachment_view';
-import {RatingMechanism} from '../../models/mechanisms/rating_mechanism';
-import {AttachmentMechanism} from '../../models/mechanisms/attachment_mechanism';
-import {ScreenshotView} from '../screenshot/screenshot_view';
-import {PageNavigation} from '../../js/helpers/page_navigation';
-import {PaginationContainer} from '../pagination_container';
-import {ConfigurationInterface} from '../../models/configurations/configuration_interface';
-import {Feedback} from '../../models/feedbacks/feedback';
-import {CategoryView} from '../category/category_view';
-import {AudioFeedback} from '../../models/feedbacks/audio_feedback';
-import {ContextInformation} from '../../models/feedbacks/context_information';
-import {FeedbackService} from '../../services/feedback_service';
-import {PageNotification} from '../page_notification';
-import {GeneralConfiguration} from '../../models/configurations/general_configuration';
-import {InfoView} from '../info/info_view';
-import {InfoMechanism} from '../../models/mechanisms/info_mechanism';
-import {CategoryMechanism} from '../../models/mechanisms/category_mechanism';
-import {QuestionDialogView} from './question_dialog_view';
-import {CategoryFeedback} from '../../models/feedbacks/category_feedback';
+import {MechanismView} from "../mechanism_view";
+import {mechanismTypes} from "../../js/config";
+import {DialogView} from "./dialog_view";
+import {Configuration} from "../../models/configurations/configuration";
+import {TextView} from "../text/text_view";
+import {RatingView} from "../rating/rating_view";
+import {AudioView} from "../audio/audio_view";
+import {AttachmentView} from "../attachment/attachment_view";
+import {RatingMechanism} from "../../models/mechanisms/rating_mechanism";
+import {AttachmentMechanism} from "../../models/mechanisms/attachment_mechanism";
+import {ScreenshotView} from "../screenshot/screenshot_view";
+import {PageNavigation} from "../../js/helpers/page_navigation";
+import {PaginationContainer} from "../pagination_container";
+import {ConfigurationInterface} from "../../models/configurations/configuration_interface";
+import {Feedback} from "../../models/feedbacks/feedback";
+import {CategoryView} from "../category/category_view";
+import {AudioFeedback} from "../../models/feedbacks/audio_feedback";
+import {ContextInformation} from "../../models/feedbacks/context_information";
+import {FeedbackService} from "../../services/feedback_service";
+import {PageNotification} from "../page_notification";
+import {GeneralConfiguration} from "../../models/configurations/general_configuration";
+import {InfoView} from "../info/info_view";
+import {InfoMechanism} from "../../models/mechanisms/info_mechanism";
+import {CategoryMechanism} from "../../models/mechanisms/category_mechanism";
+import {QuestionDialogView} from "./question_dialog_view";
 
 
 /**
@@ -33,10 +32,10 @@ import {CategoryFeedback} from '../../models/feedbacks/category_feedback';
 export class FeedbackDialogView extends DialogView {
     mechanismViews:MechanismView[];
     pageNavigation:PageNavigation;
-    paginationContainer:PaginationContainer;
+    paginationContainer: PaginationContainer;
     audioView:AudioView;
 
-    constructor(public dialogId:string, public template:any, public configuration:Configuration, public context:any, public openCallback?:() => void,
+    constructor(public dialogId: string, public template: any, public configuration: Configuration, public context: any, public openCallback?: () => void,
                 public closeCallback?:() => void) {
         super(dialogId, template, context, openCallback, closeCallback);
         this.dialogContext = $.extend({}, this.dialogContext, this.configuration.getContext());
@@ -115,20 +114,20 @@ export class FeedbackDialogView extends DialogView {
         container.find('button.submit-feedback').unbind().on('click', function (event) {
             event.preventDefault();
             event.stopPropagation();
-            var submitButton= $(this);
+            var submitButton = $(this);
             submitButton.prop('disabled', true);
             submitButton.text(submitButton.text() + '...');
 
 
-            if(!myThis.ratingMechanismsAreValid(container)) {
+            if (!myThis.ratingMechanismsAreValid(container)) {
                 submitButton.prop('disabled', false);
-                submitButton.text(submitButton.text().replace(/...$/,''));
+                submitButton.text(submitButton.text().replace(/...$/, ''));
                 return;
             }
 
-            if(!myThis.categoryMechanismsAreValid(container)) {
+            if (!myThis.categoryMechanismsAreValid(container)) {
                 submitButton.prop('disabled', false);
-                submitButton.text(submitButton.text().replace(/...$/,''));
+                submitButton.text(submitButton.text().replace(/...$/, ''));
                 return;
             }
 
@@ -147,7 +146,7 @@ export class FeedbackDialogView extends DialogView {
                     });
                 } else {
                     submitButton.prop('disabled', false);
-                    submitButton.text(submitButton.text().replace(/...$/,''));
+                    submitButton.text(submitButton.text().replace(/...$/, ''));
                 }
             } else {
                 feedbackDialogView.prepareFormData(configuration, function (formData) {
@@ -157,10 +156,10 @@ export class FeedbackDialogView extends DialogView {
         });
     };
 
-    ratingMechanismsAreValid(container:any):boolean {
+    ratingMechanismsAreValid(container: any): boolean {
         let valid = true;
-        container.find('.review-page-mechanisms .rating-type.mandatory .rating-input').each(function() {
-            if(parseInt(jQuery(this).starRating('getRating')) === 0) {
+        container.find('.review-page-mechanisms .rating-type.mandatory .rating-input').each(function () {
+            if (parseInt(jQuery(this).starRating('getRating')) === 0) {
                 valid = false;
                 let errorMessage = jQuery(this).data('mandatory-message');
                 jQuery(this).append('<span class="feedback-form-error">' + errorMessage + '</span>');
@@ -170,10 +169,10 @@ export class FeedbackDialogView extends DialogView {
         return valid;
     }
 
-    categoryMechanismsAreValid(container:any):boolean {
+    categoryMechanismsAreValid(container: any): boolean {
         container.find('.review-page-mechanisms .category-type.mandatory').validateCategory();
 
-        if(container.find('.review-page-mechanisms .category-type.mandatory.invalid').length > 0) {
+        if (container.find('.review-page-mechanisms .category-type.mandatory.invalid').length > 0) {
             return false;
         } else {
             return true;
@@ -185,7 +184,7 @@ export class FeedbackDialogView extends DialogView {
         var url = this.context.apiEndpointRepository + 'feedback_repository/' + this.context.lang + '/applications/' + this.context.applicationId + '/feedbacks/';
 
         feedbackService.sendFeedback(url, formData, function(data) {
-            if(generalConfiguration && generalConfiguration.getParameterValue('successDialog')) {
+            if (generalConfiguration && generalConfiguration.getParameterValue('successDialog')) {
                 feedbackDialogView.discardFeedback();
                 feedbackDialogView.paginationContainer.showFirstPage();
                 let dialogTemplate = require('../../templates/info_dialog.handlebars');
@@ -193,7 +192,7 @@ export class FeedbackDialogView extends DialogView {
                 let successDialogView = new QuestionDialogView('infoDialog', dialogTemplate, {'message': <string>successMessage});
                 successDialogView.setTitle('Info');
                 successDialogView.setModal(true);
-                successDialogView.addAnswerOption('#infoDialogOkay', function() {
+                successDialogView.addAnswerOption('#infoDialogOkay', function () {
                     successDialogView.close();
                 });
                 successDialogView.open();
@@ -207,11 +206,11 @@ export class FeedbackDialogView extends DialogView {
             }
             $('#feedbackEntryPoint').text(i18n.t('cheekyButton.afterSubmit')).unbind("mouseover").unbind("mouseout");
             $('button.submit-feedback').prop('disabled', false);
-            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/,''));
+            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
         }, function(error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
             $('button.submit-feedback').prop('disabled', false);
-            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/,''));
+            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
         });
     }
 
@@ -248,7 +247,7 @@ export class FeedbackDialogView extends DialogView {
                     formData.append(mechanismView.getPartName(), mechanismView.getScreenshotAsBinary());
                 }
             } else if (mechanismView instanceof CategoryView) {
-                for(let categoryFeedback of mechanismView.getCategoryFeedbacks()) {
+                for (let categoryFeedback of mechanismView.getCategoryFeedbacks()) {
                     feedbackObject.categoryFeedbacks.push(categoryFeedback);
                 }
             }
