@@ -1,6 +1,6 @@
-import {AttachmentMechanism} from '../../models/mechanisms/attachment_mechanism';
-import {AttachmentFeedback} from '../../models/feedbacks/attachment_feedback';
-import {MechanismView} from '../mechanism_view';
+import {AttachmentMechanism} from "../../models/mechanisms/attachment_mechanism";
+import {AttachmentFeedback} from "../../models/feedbacks/attachment_feedback";
+import {MechanismView} from "../mechanism_view";
 
 
 export class AttachmentView implements MechanismView {
@@ -18,7 +18,7 @@ export class AttachmentView implements MechanismView {
     }
 
     getFiles() {
-        if(this.dropArea) {
+        if (this.dropArea) {
             return this.dropArea.currentFiles;
         } else {
             return [];
@@ -28,7 +28,7 @@ export class AttachmentView implements MechanismView {
     getFeedbacks():AttachmentFeedback[] {
         let attachmentFeedbacks = [];
 
-        if(this.getFiles() !== null) {
+        if (this.getFiles() !== null) {
             for (var i = 0; i < this.getFiles().length; i++) {
                 var file = this.getFiles()[i];
                 let partName = 'attachment' + i;

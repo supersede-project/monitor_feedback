@@ -1,6 +1,6 @@
-import {ConfigurationInterface} from './configuration_interface';
-import {Mechanism} from '../mechanisms/mechanism';
-import {GeneralConfiguration} from './general_configuration';
+import {ConfigurationInterface} from "./configuration_interface";
+import {Mechanism} from "../mechanisms/mechanism";
+import {GeneralConfiguration} from "./general_configuration";
 
 
 export abstract class Configuration implements ConfigurationInterface {
@@ -25,14 +25,14 @@ export abstract class Configuration implements ConfigurationInterface {
      */
     getMechanismConfig(mechanismTypeConstant:string): Mechanism[] {
         let filteredArray = this.mechanisms.filter(mechanism => mechanism.type === mechanismTypeConstant);
-        if(filteredArray.length > 0) {
+        if (filteredArray.length > 0) {
             return filteredArray;
         } else {
             return [];
         }
     }
 
-    getActiveMechanismConfig(mechanismTypeConstant:string): Mechanism[] {
+    getActiveMechanismConfig(mechanismTypeConstant: string): Mechanism[] {
         let filteredArray = this.mechanisms.filter(mechanism => mechanism.active && mechanism.type === mechanismTypeConstant);
         if(filteredArray.length > 0) {
             return filteredArray;
@@ -57,7 +57,7 @@ export abstract class Configuration implements ConfigurationInterface {
             mechanisms: []
         };
 
-        for(let mechanism of this.getMechanismsSorted()) {
+        for (let mechanism of this.getMechanismsSorted()) {
             let mechanismContext = jQuery.extend({}, mechanism.defaultContext(), mechanism.getContext());
             context.mechanisms.push(mechanismContext);
         }

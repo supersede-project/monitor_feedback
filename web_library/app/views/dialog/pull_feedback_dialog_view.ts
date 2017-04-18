@@ -1,9 +1,7 @@
 import i18n = require('i18next');
-import {MechanismView} from '../mechanism_view';
-import {PageNavigation} from '../../js/helpers/page_navigation';
-import {FeedbackDialogView} from './feedback_dialog_view';
-import {PullConfiguration} from '../../models/configurations/pull_configuration';
-import {QuestionDialogView} from './question_dialog_view';
+import {FeedbackDialogView} from "./feedback_dialog_view";
+import {PullConfiguration} from "../../models/configurations/pull_configuration";
+import {QuestionDialogView} from "./question_dialog_view";
 
 
 /**
@@ -11,7 +9,7 @@ import {QuestionDialogView} from './question_dialog_view';
  */
 export class PullFeedbackDialogView extends FeedbackDialogView {
 
-    constructor(public dialogId:string, public template:any, public configuration:PullConfiguration, public context:any, public openCallback?:() => void,
+    constructor(public dialogId: string, public template: any, public configuration: PullConfiguration, public context: any, public openCallback?: () => void,
                 public closeCallback?:() => void) {
         super(dialogId, template, configuration, context, openCallback, closeCallback);
     }

@@ -1,5 +1,5 @@
 import i18next = require('i18next');
-import {readJSONAsync} from '../../services/mocks/mocks_loader';
+import {readJSONAsync} from "../../services/mocks/mocks_loader";
 import ResourceStore = I18next.ResourceStore;
 import i18n = require('i18next');
 
@@ -22,8 +22,8 @@ export class I18nHelper {
      *      }
      *  }
      */
-    static initializeI18n = function (options, afterInitialization:(language:string) => void, resources?:{}) {
-        I18nHelper.getLanguage(options, function(language) {
+    static initializeI18n = function (options, afterInitialization: (language: string) => void, resources?: {}) {
+        I18nHelper.getLanguage(options, function (language) {
             if (resources == null || resources == undefined) {
                 resources = {};
                 let url = options.distPath + 'locales/' + language + '/translation.json';
@@ -53,10 +53,10 @@ export class I18nHelper {
         });
     };
 
-    static getLanguage = function (options, callbackLang:(language:string) => void):void {
+    static getLanguage = function (options, callbackLang: (language: string) => void): void {
         let url = options.distPath + 'locales/' + options.lang + '/translation.json';
-        readJSONAsync(url, function(data) {
-            if(data === null) {
+        readJSONAsync(url, function (data) {
+            if (data === null) {
                 callbackLang(options.fallbackLang);
             } else {
                 callbackLang(options.lang);

@@ -12,7 +12,7 @@ export class FeedbackApp {
     feedbackButton:JQuery;
     dialogView:FeedbackDialogView;
 
-    constructor(applicationService:ApplicationService, applicationId:number, options:{}, feedbackButton:JQuery) {
+    constructor(applicationService: ApplicationService, applicationId: number, options: {}, feedbackButton: JQuery) {
         this.applicationService = applicationService;
         this.applicationId = applicationId;
         this.options = options;
@@ -36,7 +36,7 @@ export class FeedbackApp {
         });
     };
 
-    configureDialog(application:Application) {
+    configureDialog(application: Application) {
         let dialogId = 'pushConfiguration';
         var dialogTemplate = require('../templates/feedback_dialog.handlebars');
         var context = application.getContextForView();
@@ -64,8 +64,8 @@ export class FeedbackApp {
         }
     }
 
-    configureElementSpecificPush(application:Application) {
-        for(let elementSpecificPushConfiguration of application.getElementSpecificPushConfigurations()) {
+    configureElementSpecificPush(application: Application) {
+        for (let elementSpecificPushConfiguration of application.getElementSpecificPushConfigurations()) {
             let template_name = elementSpecificPushConfiguration.generalConfiguration.getParameterValue('baloonTemplate');
             let baloonTemplate = require('../templates/baloons/' + template_name + '.handlebars');
             let baloonTemplateContext = {

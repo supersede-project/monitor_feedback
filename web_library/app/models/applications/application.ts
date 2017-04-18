@@ -1,10 +1,10 @@
-import {GeneralConfiguration} from '../configurations/general_configuration';
-import {ConfigurationInterface} from '../configurations/configuration_interface';
-import {PullConfiguration} from '../configurations/pull_configuration';
-import {PushConfiguration} from '../configurations/push_configuration';
-import {ConfigurationFactory} from '../configurations/configuration_factory';
-import {configurationTypes} from '../../js/config';
-import {ParameterValuePropertyPair} from '../parameters/parameter_value_property_pair';
+import {GeneralConfiguration} from "../configurations/general_configuration";
+import {ConfigurationInterface} from "../configurations/configuration_interface";
+import {PullConfiguration} from "../configurations/pull_configuration";
+import {PushConfiguration} from "../configurations/push_configuration";
+import {ConfigurationFactory} from "../configurations/configuration_factory";
+import {configurationTypes} from "../../js/config";
+import {ParameterValuePropertyPair} from "../parameters/parameter_value_property_pair";
 
 
 export class Application {
@@ -27,7 +27,7 @@ export class Application {
         var configurations = [];
         for(var configuration of data.configurations) {
             let configurationObject = ConfigurationFactory.createByData(configuration);
-            if(configurationObject !== null) {
+            if (configurationObject !== null) {
                 configurations.push(configurationObject);
             }
         }

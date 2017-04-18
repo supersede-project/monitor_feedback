@@ -1,6 +1,6 @@
-import {CategoryFeedback} from '../../models/feedbacks/category_feedback';
-import {CategoryMechanism} from '../../models/mechanisms/category_mechanism';
-import {MechanismView} from '../mechanism_view';
+import {CategoryFeedback} from "../../models/feedbacks/category_feedback";
+import {CategoryMechanism} from "../../models/mechanisms/category_mechanism";
+import {MechanismView} from "../mechanism_view";
 
 
 export class CategoryView implements MechanismView {
@@ -11,7 +11,7 @@ export class CategoryView implements MechanismView {
 
     getCategoryFeedbacks(): CategoryFeedback[] {
         let inputSelector = this.getInputSelector();
-        let categoryFeedbacks:CategoryFeedback[] = [];
+        let categoryFeedbacks: CategoryFeedback[] = [];
 
         jQuery(inputSelector).each(function () {
             let input = jQuery(this);
@@ -56,7 +56,7 @@ export class CategoryView implements MechanismView {
 
     reset() {
         jQuery(this.getInputSelector()).each(function () {
-           jQuery(this).prop('checked', false);
+            jQuery(this).prop('checked', false);
         });
     }
 }

@@ -1,7 +1,7 @@
-import {Mechanism} from '../mechanisms/mechanism';
-import {Configuration} from './configuration';
-import {GeneralConfiguration} from './general_configuration';
-import {configurationTypes} from '../../js/config';
+import {Mechanism} from "../mechanisms/mechanism";
+import {Configuration} from "./configuration";
+import {GeneralConfiguration} from "./general_configuration";
+import {configurationTypes} from "../../js/config";
 
 
 /**
@@ -9,7 +9,7 @@ import {configurationTypes} from '../../js/config';
  */
 export class ElementSpecificPushConfiguration extends Configuration {
 
-    constructor(id:number, mechanisms:Mechanism[], generalConfiguration:GeneralConfiguration) {
+    constructor(id: number, mechanisms: Mechanism[], generalConfiguration: GeneralConfiguration) {
         super(id, mechanisms, configurationTypes.elementSpecificPush, generalConfiguration);
         this.dialogId = 'elementSpecificPushConfiguration';
     }
@@ -17,7 +17,7 @@ export class ElementSpecificPushConfiguration extends Configuration {
     /**
      * Returns the context for templates without the contexts of the mechanisms.
      */
-    getContext():any {
+    getContext(): any {
         return super.getContext();
     }
 }

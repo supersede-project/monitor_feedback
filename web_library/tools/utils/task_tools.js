@@ -8,7 +8,9 @@ var fs_1 = require('fs');
 var path_1 = require('path');
 function loadTasks(path) {
     util.log('Loading tasks folder', chalk.yellow(path));
-    readDir(path, function (taskname) { return registerTask(taskname, path); });
+    readDir(path, function (taskname) {
+        return registerTask(taskname, path);
+    });
 }
 exports.loadTasks = loadTasks;
 function registerTask(taskname, path) {

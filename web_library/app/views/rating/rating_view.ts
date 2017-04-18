@@ -1,6 +1,6 @@
-import {RatingMechanism} from '../../models/mechanisms/rating_mechanism';
-import {RatingFeedback} from '../../models/feedbacks/rating_feedback';
-import {MechanismView} from '../mechanism_view';
+import {RatingMechanism} from "../../models/mechanisms/rating_mechanism";
+import {RatingFeedback} from "../../models/feedbacks/rating_feedback";
+import {MechanismView} from "../mechanism_view";
 
 
 export class RatingView implements MechanismView {
@@ -17,7 +17,7 @@ export class RatingView implements MechanismView {
     }
 
     reset() {
-        if(jQuery('' + this.getSelector()).starRating) {
+        if (jQuery('' + this.getSelector()).starRating) {
             jQuery('' + this.getSelector()).starRating('setRating', this.ratingMechanism.getParameterValue('defaultRating'));
         }
         this.ratingMechanism.currentRatingValue = this.ratingMechanism.getParameterValue('defaultRating');

@@ -1,7 +1,7 @@
 import i18n = require('i18next');
-import {dialogOptions} from '../../js/config';
+import {dialogOptions} from "../../js/config";
 
-export declare var clickBlocked:boolean;
+export declare var clickBlocked: boolean;
 
 /**
  * Acts as a wrapper to the jquery UI dialog
@@ -10,7 +10,7 @@ export class DialogView {
     dialogElement:any;
     dialogContext:any;
 
-    constructor(public dialogId:string, public template:any, public context:any, public openCallback?:() => void,
+    constructor(public dialogId: string, public template: any, public context: any, public openCallback?: () => void,
                 public closeCallback?:() => void) {
         this.dialogContext = this.buildContext(context);
         let html = template(this.dialogContext);
@@ -51,7 +51,7 @@ export class DialogView {
                 dialogView.dialogElement.dialog('close');
             }
 
-            if(clickBlocked) {
+            if (clickBlocked) {
                 clickBlocked = false;
             }
         });
@@ -106,11 +106,11 @@ export class DialogView {
 
     }
 
-    setTitle(title:string) {
+    setTitle(title: string) {
         this.dialogElement.dialog('option', 'title', title);
     }
 
-    setModal(modal:boolean) {
+    setModal(modal: boolean) {
         this.dialogElement.dialog('option', 'modal', modal);
     }
 }
