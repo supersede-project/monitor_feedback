@@ -24,6 +24,7 @@ import {InfoView} from "../info/info_view";
 import {InfoMechanism} from "../../models/mechanisms/info_mechanism";
 import {CategoryMechanism} from "../../models/mechanisms/category_mechanism";
 import {QuestionDialogView} from "./question_dialog_view";
+import {Reward} from "../../js/gamified/gamified_flow/model/reward/reward_base";
 
 
 /**
@@ -34,6 +35,7 @@ export class FeedbackDialogView extends DialogView {
     pageNavigation:PageNavigation;
     paginationContainer: PaginationContainer;
     audioView:AudioView;
+    submitCallbacks:Reward[];
 
     constructor(public dialogId: string, public template: any, public configuration: Configuration, public context: any, public openCallback?: () => void,
                 public closeCallback?:() => void) {
@@ -94,6 +96,12 @@ export class FeedbackDialogView extends DialogView {
         }
 
         this.addEvents(this.dialogId, this.configuration);
+    }
+
+    addSubmitCallback(submitCallback?:Reward) {
+        if(this.submitCallbacks == null)
+            this.submitCallbacks = [];
+        this.submitCallbacks.push(submitCallback);
     }
 
     configurePageNavigation() {
@@ -203,6 +211,13 @@ export class FeedbackDialogView extends DialogView {
             } else {
                 feedbackDialogView.resetDialog();
                 $('.server-response').addClass('success').text(i18n.t('general.success_message'));
+
+                if (feedbackDialogView.submitCallbacks != null) {
+                    for (let reward of feedbackDialogView.submitCallbacks) {
+
+                        reward.onSubmitcomplete();
+                    }
+                }
             }
             $('button.submit-feedback').prop('disabled', false);
             $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
