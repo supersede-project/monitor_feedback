@@ -2,6 +2,7 @@ import {mechanismTypes} from '../../js/config';
 import {PushConfiguration} from '../configurations/push_configuration';
 import {TextFeedback} from './text_feedback';
 import {RatingFeedback} from './rating_feedback';
+import {IconFeedback} from './icon_feedback';
 import {ScreenshotFeedback} from './screenshot_feedback';
 import {CategoryFeedback} from './category_feedback';
 import {ContextInformation} from './context_information';
@@ -24,6 +25,7 @@ export class Feedback {
     applicationId:number;
     configurationId:number;
     ratingFeedbacks:RatingFeedback[];
+    iconFeedbacks:IconFeedback[];
     textFeedbacks:TextFeedback[];
     screenshotFeedbacks:ScreenshotFeedback[];
     categoryFeedbacks:CategoryFeedback[];
@@ -34,13 +36,14 @@ export class Feedback {
     constructor(title:string, userIdentification:string, language:string, applicationId:number, configurationId:number,
                 ratingFeedbacks:RatingFeedback[], textFeedbacks:TextFeedback[], screenshotFeedbacks:ScreenshotFeedback[],
                 categoryFeedbacks:CategoryFeedback[], contextInformation:ContextInformation,
-                attachmentFeedbacks:AttachmentFeedback[], audioFeedbacks:AudioFeedback[]) {
+                attachmentFeedbacks:AttachmentFeedback[], audioFeedbacks:AudioFeedback[], iconFeedbacks:IconFeedback[]) {
         this.title = title;
         this.userIdentification = userIdentification;
         this.language = language;
         this.applicationId = applicationId;
         this.configurationId = configurationId;
         this.ratingFeedbacks = ratingFeedbacks;
+        this.iconFeedbacks = iconFeedbacks;
         this.textFeedbacks = textFeedbacks;
         this.screenshotFeedbacks = screenshotFeedbacks;
         this.categoryFeedbacks = categoryFeedbacks;

@@ -14,6 +14,7 @@ export const dialogOptions = {
 export const mechanismTypes = {
     textType: 'TEXT_TYPE',
     ratingType: 'RATING_TYPE',
+    iconType: 'ICON_TYPE',
     screenshotType: 'SCREENSHOT_TYPE',
     audioType: 'AUDIO_TYPE',
     categoryType: 'CATEGORY_TYPE',
@@ -28,10 +29,10 @@ export const configurationTypes = {
 export const cookieNames = {
     lastTriggered: 'lastTriggered'
 };
-export const apiEndpointOrchestrator = 'https://platform.supersede.eu:8443/';
+export const apiEndpointOrchestrator = 'http://ec2-54-89-190-92.compute-1.amazonaws.com/';
 export const applicationPath = 'orchestrator/feedback/{lang}/applications/';
-export const apiEndpointRepository = 'https://platform.supersede.eu:8443/';
+export const apiEndpointRepository = 'http://ec2-54-89-190-92.compute-1.amazonaws.com/';
 export const feedbackPath = "feedback_repository/{lang}/applications/{applicationId}/feedbacks";
-export const applicationId = 20;
-export const applicationName = 'Senercon';
-export const feedbackObjectTitle = 'Feedback Senercon';
+export const applicationId = 7;
+export const applicationName = 'energiesparkonto.de';
+export const feedbackObjectTitle = 'Feedback';

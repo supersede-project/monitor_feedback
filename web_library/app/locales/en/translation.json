@@ -40,5 +40,14 @@
     "initial": "Feedback geben",
     "mouseOver": "Sei ein Held",
     "afterSubmit": "Du bist ein Held"
+  },
+  "icon":{
+    "review_title": "Icon Rating",
+    "love": "Love",
+    "angry": "Angry",
+    "funny": "LOL",
+    "like": "I like",
+    "sad": "Sad",
+    "wow": "Wow"
   }
 }

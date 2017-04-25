@@ -12,6 +12,7 @@ export const dialogOptions = {
 export const mechanismTypes = {
     textType: 'TEXT_TYPE',
     ratingType: 'RATING_TYPE',
+    iconType: 'ICON_TYPE',
     screenshotType: 'SCREENSHOT_TYPE',
     audioType: 'AUDIO_TYPE',
     categoryType: 'CATEGORY_TYPE',

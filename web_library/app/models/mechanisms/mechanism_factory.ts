@@ -1,4 +1,5 @@
 import {RatingMechanism} from './rating_mechanism';
+import {IconMechanism} from './icon_mechanism';
 import {Mechanism} from './mechanism';
 import {mechanismTypes} from '../../js/config';
 import {ScreenshotMechanism} from './screenshot_mechanism';
@@ -41,6 +42,9 @@ export class MechanismFactory {
             return new AttachmentMechanism(data.id, data.type, data.active, data.order, data.canBeActivated, parameters);
         } else if (data.type === mechanismTypes.infoType) {
             return new InfoMechanism(data.id, data.type, data.active, data.order, data.canBeActivated, parameters);
+            // Till Dreier Add Icon Mechanism
+        } else if (data.type === mechanismTypes.iconType){
+            return new IconMechanism(data.id, data.type, data.active, data.order, data.canBeActivated, parameters);
         } else {
             console.warn('This mechanism type is not supported by the mechanism factory: ' + data.type);
             return null;

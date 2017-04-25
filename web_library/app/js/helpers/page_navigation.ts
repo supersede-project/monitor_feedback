@@ -2,6 +2,8 @@ import {ConfigurationInterface} from "../../models/configurations/configuration_
 import "./../jquery.validate";
 import {mechanismTypes} from "../config";
 import i18n = require('i18next');
+import './../jquery.validate';
+import {mechanismTypes} from '../config';
 
 
 export class PageNavigation {
@@ -23,6 +25,7 @@ export class PageNavigation {
     pageForwardCallback(currentPage, nextPage) {
         var textMechanisms = this.configuration.getMechanismConfig(mechanismTypes.textType);
         var ratingMechanisms = this.configuration.getMechanismConfig(mechanismTypes.ratingType);
+        var iconMechanisms = this.configuration.getMechanismConfig(mechanismTypes.iconType);
         var screenshotMechanisms = this.configuration.getMechanismConfig(mechanismTypes.screenshotType);
         var categoryMechanisms = this.configuration.getMechanismConfig(mechanismTypes.categoryType);
         var audioMechanisms = this.configuration.getMechanismConfig(mechanismTypes.audioType);
@@ -42,6 +45,7 @@ export class PageNavigation {
         if (nextPage) {
             nextPage.find('.text-review').empty();
             nextPage.find('.rating-review').empty();
+            nextPage.find('.icon-review').empty();
             nextPage.find('.screenshot-review').empty();
 
             for (let textMechanism of textMechanisms) {
@@ -55,6 +59,12 @@ export class PageNavigation {
             for (let ratingMechanism of ratingMechanisms) {
                 if (ratingMechanism != null && nextPage.find('.rating-review').length > 0 && ratingMechanism.active && ratingMechanism.getParameterValue('page') != "review") {
                     nextPage.find('.rating-review').append(i18n.t('rating.review_title') + ": " + ratingMechanism.currentRatingValue + " / " + ratingMechanism.getParameterValue("maxRating"));
+                }
+            }
+
+            for(let iconMechanism of iconMechanisms) {
+                if (iconMechanism != null && nextPage.find('.icon-review').length > 0 && iconMechanism.active) {
+                    nextPage.find('.icon-review').append(i18n.t('icon.review_title') + ": " + iconMechanism.currentRatingText)+ "<br/>";
                 }
             }
 
