@@ -1,21 +1,14 @@
-/**
- * Created by rb25 on 04.04.2017.
- */
 import {GamifiedFeedback} from "../../../gamified_feedback";
-/**
- * Created by rb25 on 04.04.2017.
- */
-export class BaseReward {
+import {BaseFlowElement} from "../../base_flow_element";
+
+export abstract class BaseReward extends BaseFlowElement {
 
     gamifiedFeedback: GamifiedFeedback;
 
-    constructor(gamifiedFeedback: GamifiedFeedback) {
-        this.gamifiedFeedback = gamifiedFeedback;
+    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
+        super(gamifiedFeedback, propertyKey);
+        this.gamifiedFeedback.feedbackApp.dialogView.addSubmitCallback(this);
     }
 
-    getRewardActio() {
-        return function () {
-            alert("something");
-        }
-    }
+    abstract onSubmitcomplete();
 }
