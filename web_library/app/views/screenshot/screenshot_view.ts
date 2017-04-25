@@ -1,14 +1,16 @@
-import {ScreenshotViewDrawing} from './screenshot_view_drawing';
-import {DataHelper} from '../../js/helpers/data_helper';
-import '../../js/lib/screenshot/html2canvas_5_0_3.min.js';
-import '../../js/lib/screenshot/html2canvas_5_0_3.svg.min.js';
-import '../../js/lib/screenshot/rgbcolor.js';
-import '../../js/lib/screenshot/StackBlur.js';
-import '../../js/lib/screenshot/canvg.js';
-import {Mechanism} from '../../models/mechanisms/mechanism';
-import {CanvasState} from './canvas_state';
-import {ScreenshotFeedback} from '../../models/feedbacks/screenshot_feedback';
-import {MechanismView} from '../mechanism_view';
+import {ScreenshotViewDrawing} from "./screenshot_view_drawing";
+import {DataHelper} from "../../js/helpers/data_helper";
+import "../../js/lib/screenshot/html2canvas_5_0_4.min.js";
+import "../../js/lib/screenshot/html2canvas_5_0_4.svg.min.js";
+import "../../js/lib/screenshot/rgbcolor.js";
+import "../../js/lib/screenshot/StackBlur.js";
+import "../../js/lib/screenshot/canvg.js";
+import {Mechanism} from "../../models/mechanisms/mechanism";
+import {CanvasState} from "./canvas_state";
+import {ScreenshotFeedback} from "../../models/feedbacks/screenshot_feedback";
+import {MechanismView} from "../mechanism_view";
+import {clickBlocked} from "../dialog/dialog_view";
+import IPoint = fabric.IPoint;
 
 const freehandDrawingMode:string = 'freehandDrawingMode';
 const rectDrawingMode:string = 'rectDrawingMode';
@@ -86,54 +88,93 @@ export class ScreenshotView implements MechanismView {
         }
     }
 
+    replaceOptionsWithTemporarySpans() {
+        jQuery('select').each(function () {
+            var selectText = jQuery(this).find('option:selected').text();
+
+            jQuery(this).data('original-color', jQuery(this).css('color'));
+            jQuery(this).css('color', 'transparent');
+            var textOverlay = jQuery('<span class="html2canvas-option">' + selectText + '</span>');
+            textOverlay.css('position', 'absolute')
+                .css('top', jQuery(this).offset().top - 30 + 'px')
+                .css('left', jQuery(this).offset().left + 10 + 'px')
+                .css('width', 'auto')
+                .css('height', '25px')
+                .css('display', 'block')
+                .css('z-index', 9000);
+            jQuery('body').append(textOverlay);
+        });
+    }
+
+    removeTemporarySpans() {
+        jQuery('.html2canvas-option').remove();
+        jQuery('select').each(function () {
+            var originalColor = jQuery(this).data('original-color');
+            jQuery(this).css('color', originalColor);
+        });
+    }
+
     generateScreenshot() {
+        var scrollPosition = this.container.offset().top;
         this.hideElements();
         var myThis = this;
 
-        myThis.svgToCanvas();
+        setTimeout(function () {
+            myThis.svgToCanvas();
+            myThis.replaceOptionsWithTemporarySpans();
 
-        html2canvas(this.elementToCapture, {
-            useCORS: true,
-            onrendered: function (canvas) {
-                myThis.showElements();
-                myThis.canvas = canvas;
-                myThis.screenshotPreviewElement.empty().append(canvas);
-                myThis.screenshotPreviewElement.show();
-                jQuery('.screenshot-preview canvas').attr('id', canvasId);
+            html2canvas(myThis.elementToCapture, {
+                useCORS: true,
+                onrendered: function (canvas) {
+                    setTimeout(function () {
+                        console.log(myThis.container.offset().top);
+                        jQuery('html, body').animate({
+                            scrollTop: scrollPosition - 85
+                        }, 0);
 
-                var windowRatio = myThis.elementToCapture.width() / myThis.elementToCapture.height();
+                        myThis.removeTemporarySpans();
+                        myThis.showElements();
+                        myThis.showAllCanvasElements();
+                        myThis.canvas = canvas;
+                        myThis.screenshotPreviewElement.empty().append(canvas);
+                        myThis.screenshotPreviewElement.show();
+                        jQuery('.screenshot-preview canvas').attr('id', canvasId);
 
-                // save the canvas content as imageURL
-                var data = canvas.toDataURL("image/png");
-                myThis.context = canvas.getContext("2d");
-                myThis.canvasOriginalWidth = canvas.width;
-                myThis.canvasOriginalHeight = canvas.height;
+                        var windowRatio = myThis.elementToCapture.width() / myThis.elementToCapture.height();
 
-                myThis.canvasWidth = myThis.screenshotPreviewElement.width() - 2;
-                myThis.canvasHeight = (myThis.screenshotPreviewElement.width() / windowRatio) -2;
+                        // save the canvas content as imageURL
+                        var data = canvas.toDataURL("image/png");
+                        myThis.context = canvas.getContext("2d");
+                        myThis.canvasOriginalWidth = canvas.width;
+                        myThis.canvasOriginalHeight = canvas.height;
 
-                jQuery(canvas).prop('width', myThis.canvasWidth);
-                jQuery(canvas).prop('height', myThis.canvasHeight);
+                        myThis.canvasWidth = myThis.screenshotPreviewElement.width() - 2;
+                        myThis.canvasHeight = (myThis.screenshotPreviewElement.width() / windowRatio) - 2;
 
-                var img = new Image();
-                myThis.canvasState = img;
-                myThis.screenshotCanvas = canvas;
-                img.src = data;
-                img.onload = function () {
-                    myThis.context.drawImage(img, 0, 0, img.width, img.height, 0, 0, canvas.width, canvas.height);
-                };
+                        jQuery(canvas).prop('width', myThis.canvasWidth);
+                        jQuery(canvas).prop('height', myThis.canvasHeight);
 
-                myThis.initFabric(img, canvas);
-                myThis.initFreehandDrawing();
-                myThis.initStickers();
-                myThis.initScreenshotOperations();
-                myThis.customizeControls();
-                myThis.initZoom();
+                        var img = new Image();
+                        myThis.canvasState = img;
+                        myThis.screenshotCanvas = canvas;
+                        img.src = data;
+                        img.onload = function () {
+                            myThis.context.drawImage(img, 0, 0, img.width, img.height, 0, 0, canvas.width, canvas.height);
+                        };
 
-                let screenshotCaptureButtonActiveText = myThis.screenshotCaptureButton.data('active-text');
-                myThis.screenshotCaptureButton.text(screenshotCaptureButtonActiveText);
-            }
-        });
+                        myThis.initFabric(img, canvas);
+                        myThis.initFreehandDrawing();
+                        myThis.initStickers();
+                        myThis.initScreenshotOperations();
+                        myThis.customizeControls();
+                        myThis.initZoom();
+
+                        let screenshotCaptureButtonActiveText = myThis.screenshotCaptureButton.data('active-text');
+                        myThis.screenshotCaptureButton.text(screenshotCaptureButtonActiveText);
+                    }, 200);
+                }
+            });
+        }, 200);
     }
 
     initFabric(img, canvas) {
@@ -312,10 +353,14 @@ export class ScreenshotView implements MechanismView {
 
         this.fabricCanvas.on('mouse:up', function (e) {
             myThis.panning = false;
+            setTimeout(function () {
+                clickBlocked = false;
+            }, 100);
         });
 
         this.fabricCanvas.on('mouse:down', function (e) {
             myThis.panning = true;
+            clickBlocked = true;
         });
 
         this.fabricCanvas.on('mouse:move', function (e) {
@@ -370,34 +415,30 @@ export class ScreenshotView implements MechanismView {
                 return;
             }
 
-            var p = {
-                x: event.e.pageX - myThis.screenshotPreviewElement.offset().left,
-                y: event.e.pageY - myThis.screenshotPreviewElement.offset().top
-            };
-            var invertedMatrix = fabric.util.invertTransform(myThis.fabricCanvas.viewportTransform);
-            var transformedP = fabric.util.transformPoint(p, invertedMatrix);
+            let x = event.e.pageX - myThis.screenshotPreviewElement.offset().left,
+                y = event.e.pageY - myThis.screenshotPreviewElement.offset().top;
+            let point: IPoint = new fabric.Point(x, y);
+            let transformedPoint = myThis.transformClickPointToCoordinates(point);
 
-            myThis.croppingRect.left = transformedP.x;
-            myThis.croppingRect.top = transformedP.y;
+            myThis.croppingRect.left = transformedPoint.x;
+            myThis.croppingRect.top = transformedPoint.y;
 
             myThis.croppingRect.visible = true;
-            mousex = transformedP.x;
-            mousey = transformedP.y;
+            mousex = transformedPoint.x;
+            mousey = transformedPoint.y;
             crop = true;
             myThis.fabricCanvas.bringToFront(myThis.croppingRect);
         });
 
         this.fabricCanvas.on("mouse:move", function (event) {
             if (crop && myThis.croppingIsActive) {
-                var p = {
-                    x: event.e.pageX - myThis.screenshotPreviewElement.offset().left,
-                    y: event.e.pageY - myThis.screenshotPreviewElement.offset().top
-                };
-                var invertedMatrix = fabric.util.invertTransform(myThis.fabricCanvas.viewportTransform);
-                var transformedP = fabric.util.transformPoint(p, invertedMatrix);
+                let x = event.e.pageX - myThis.screenshotPreviewElement.offset().left,
+                    y = event.e.pageY - myThis.screenshotPreviewElement.offset().top;
+                let point: IPoint = new fabric.Point(x, y);
+                let transformedPoint = myThis.transformClickPointToCoordinates(point);
 
-                myThis.croppingRect.width = transformedP.x - mousex;
-                myThis.croppingRect.height = transformedP.y - mousey;
+                myThis.croppingRect.width = transformedPoint.x - mousex;
+                myThis.croppingRect.height = transformedPoint.y - mousey;
             }
             myThis.fabricCanvas.renderAll();
         });
@@ -423,6 +464,15 @@ export class ScreenshotView implements MechanismView {
         });
     }
 
+    transformClickPointToCoordinates(clickPoint: IPoint): IPoint {
+        var invertedMatrix = fabric.util.invertTransform(this.fabricCanvas.viewportTransform);
+        return fabric.util.transformPoint(clickPoint, invertedMatrix);
+    }
+
+    transformCoordinatesToClickPoint(coordinates: IPoint): IPoint {
+        return fabric.util.transformPoint(coordinates, this.fabricCanvas.viewportTransform);
+    }
+
     cancelCropping() {
         this.croppingIsActive = false;
         this.container.find('.screenshot-crop-cancel').hide();
@@ -434,16 +484,22 @@ export class ScreenshotView implements MechanismView {
     }
 
     cropTheCanvas(croppingRect) {
+        let canvas = this.fabricCanvas;
+        let oldZoom = canvas.getZoom();
+        // reset zoom temporarily to 1 as it simplifies the calculation a lot
+        canvas.setZoom(1);
+
         this.container.find('.screenshot-draw-undo').show();
 
-        var canvas = this.fabricCanvas;
-        var objectsToMove = canvas.getObjects();
-
         // Cropping canvas according to cropper rectangle
-        var croppedTop = croppingRect.top + 1;
-        var croppedLeft = croppingRect.left + 1;
-        var croppWidth = croppingRect.width - 2;
-        var croppHeight = croppingRect.height - 2;
+        let croppedTop = croppingRect.top + 1;
+        let croppedLeft = croppingRect.left + 1;
+        let croppWidth = croppingRect.width - 2;
+        let croppHeight = croppingRect.height - 2;
+
+        let reverseTransformedPoint: IPoint = this.transformCoordinatesToClickPoint(new fabric.Point(croppedLeft, croppedTop));
+        croppedTop = reverseTransformedPoint.y;
+        croppedLeft = reverseTransformedPoint.x;
 
         croppingRect.remove();
         canvas.renderAll.bind(canvas);
@@ -451,17 +507,26 @@ export class ScreenshotView implements MechanismView {
         var factor = Math.min(canvas.getWidth() / croppWidth, canvas.getHeight() / croppHeight);
         this.updateCanvasState(croppedTop, croppedLeft, canvas.getZoom());
 
+        var factorX = canvas.getWidth() / croppWidth;
+        var factorY = canvas.getHeight() / croppHeight;
+
         // Shifting the elements accordingly
-        for (var i = 0; i < objectsToMove.length; i++) {
-            canvas.getObjects()[i].left = canvas.getObjects()[i].left - croppedLeft;
-            canvas.getObjects()[i].top = canvas.getObjects()[i].top - croppedTop;
-            canvas.getObjects()[i].setCoords();
+        for (var i = 0; i < canvas.getObjects().length; i++) {
+            if (canvas.getObjects()[i].type === 'image') {
+                canvas.getObjects()[i].left = canvas.getObjects()[i].left * factorX - croppedLeft;
+                canvas.getObjects()[i].top = canvas.getObjects()[i].top * factorY - croppedTop;
+                canvas.getObjects()[i].setCoords();
+            } else {
+                canvas.getObjects()[i].left = canvas.getObjects()[i].left - croppedLeft;
+                canvas.getObjects()[i].top = canvas.getObjects()[i].top - croppedTop;
+                canvas.getObjects()[i].setCoords();
+            }
         }
 
-        canvas.setZoom(factor);
         canvas.setWidth(croppWidth * factor - 1);
         canvas.setHeight(croppHeight * factor - 1);
-
+        canvas.setZoom(oldZoom);
+        canvas.setZoom(factor);
         canvas.renderAll.bind(canvas);
     }
 
@@ -1259,9 +1324,13 @@ export class ScreenshotView implements MechanismView {
             canvg(canvas, xml);
             jQuery(canvas).insertAfter(this);
             //hide the SVG element
-            jQuery(this).attr('class', 'tempHide');
+            jQuery(this).attr('class', 'temp-hide');
             jQuery(this).hide();
         });
+    }
+
+    showAllCanvasElements() {
+        jQuery('.temp-hide').show();
     }
 
     getStyle(el, styleProp) {

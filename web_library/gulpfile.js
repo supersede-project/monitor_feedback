@@ -13,6 +13,10 @@ var argv = require('yargs').argv;
 var ts = require("gulp-typescript");
 var tsProject = ts.createProject("tsconfig.json");
 var sass = require('gulp-sass');
+var project_utils = require('./tools/utils');
+var project_config = require('./tools/config');
+
+project_utils.loadTasks(project_config.PROJECT_TASKS_DIR);
 
 
 var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
@@ -20,6 +24,11 @@ var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
 var copyright = function () {
     var copyrightString = fs.readFileSync('copyright.txt');
     return '/*' + copyrightString + '*/';
+};
+
+var version = function () {
+    var versionString = fs.readFileSync('version.txt');
+    return '/*' + versionString + '*/';
 };
 
 var getFileContent = function (path) {
@@ -55,7 +64,13 @@ gulp.task('deploy', function (done) {
 
 gulp.task('add-copyright', function () {
     gulp.src(['dist/jquery.feedback.min.js'])
-        .pipe(insert.prepend(copyright))
+        .pipe(insert.prepend(copyright()))
+        .pipe(gulp.dest('dist/'));
+});
+
+gulp.task('add-version', function () {
+    gulp.src(['dist/jquery.feedback.min.js'])
+        .pipe(insert.prepend(version()))
         .pipe(gulp.dest('dist/'));
 });
 
@@ -72,6 +87,11 @@ gulp.task('copy-css', function () {
         .pipe(gulp.dest('dist'));
 });
 
+gulp.task('copy-jquery-ui-droppable', function () {
+    gulp.src(['app/js/lib/jquery.ui.droppable.js'])
+        .pipe(gulp.dest('dist'));
+});
+
 gulp.task('build-jquery-ui', function () {
     gulp.src([jqueryUIPath + 'jquery-ui.min.js', jqueryUIPath + 'jquery-ui.min.css', jqueryUIPath + 'LICENSE.txt'])
         .pipe(gulp.dest('dist/jqueryui/'));
@@ -82,6 +102,8 @@ gulp.task('build-jquery-ui', function () {
 gulp.task('copy-test-page-assets', function () {
     gulp.src(['env/dev/test_page_assets/**'])
         .pipe(gulp.dest('dist'));
+    gulp.src(['env/dev/Energiesparkonto_ Energie sparen. Kosten senken._files/**'])
+        .pipe(gulp.dest('dist/Energiesparkonto_ Energie sparen. Kosten senken._files'));
 });
 
 gulp.task('clean', function () {
@@ -187,6 +209,7 @@ gulp.task('configure', function (done) {
 gulp.task('build.dev', function (done) {
     runSequence(
         'clean',
+        'build.js.dev',
         'configure',
         'webpack.dev',
         'copy-jquery',
@@ -197,6 +220,9 @@ gulp.task('build.dev', function (done) {
         'copy-test-page-assets',
         'copy-images',
         'copy-locales',
+        'copy-jquery-ui-droppable',
+        'add-copyright',
+        'add-version',
         done
     );
 });
@@ -204,6 +230,7 @@ gulp.task('build.dev', function (done) {
 gulp.task('build.prod', function (done) {
     runSequence(
         'clean',
+        'build.js.dev',
         'configure',
         'webpack.prod',
         'copy-jquery',
@@ -213,6 +240,9 @@ gulp.task('build.prod', function (done) {
         'copy-and-uglify-audio-assets',
         'copy-images',
         'copy-locales',
+        'copy-jquery-ui-droppable',
+        'add-copyright',
+        'add-version',
         done
     );
 });
