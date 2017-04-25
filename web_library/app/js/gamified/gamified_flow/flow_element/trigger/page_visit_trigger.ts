@@ -1,8 +1,8 @@
-import {Trigger} from "./base_trigger";
+import {BaseTrigger} from "./base_trigger";
 /**
  * Created by rb25 on 04.04.2017.
  */
-export class PageVisitTrigger extends Trigger {
+export class PageVisitTrigger extends BaseTrigger {
 
     configurePageVisits() {
         let expectedPageVisits = this.gamifiedFeedback.getPropertyParameterValue(super.getPropertyKey());
