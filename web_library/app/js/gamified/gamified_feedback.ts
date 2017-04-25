@@ -1,6 +1,7 @@
 import {FeedbackApp} from "../feedback_app";
 import {GamifiedFlow} from "./gamified_flow/gamified_flow";
 import {GamifiedFlowFactory} from "./gamified_flow/gamified_flow_factory";
+
 /**
  * Created by rb25 on 28.03.2017.
  */
