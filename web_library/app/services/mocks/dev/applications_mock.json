@@ -39,6 +39,11 @@
           }
         },
         {
+          "id": 60,
+          "key": "gamified-image-reward",
+          "value": "app/assets/images/gamified/feedy_paperplaned.gif"
+        },
+        {
           "key": "dialogTitle",
           "value": "Feedback"
         },
@@ -100,7 +105,7 @@
             {
               "id": 2,
               "key": "closeDialogOnSuccess",
-              "value": true
+              "value": false
             }
           ]
         },

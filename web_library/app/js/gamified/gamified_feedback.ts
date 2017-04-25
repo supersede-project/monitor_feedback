@@ -1,4 +1,5 @@
 import {FeedbackApp} from "../feedback_app";
+import {RewardImage} from "./gamified_flow/model/reward/reward_image";
 /**
  * Created by rb25 on 28.03.2017.
  */
@@ -6,10 +7,16 @@ import {FeedbackApp} from "../feedback_app";
 export class GamifiedFeedback {
 
     feedbackApp: FeedbackApp;
+    rewardImage: RewardImage;
 
     configureGamifiedElement(feedbackApp: FeedbackApp) {
         this.feedbackApp = feedbackApp;
         this.configureCheekyButton();
+
+
+        this.rewardImage = new RewardImage(this);
+
+        this.rewardImage.configureImageReward();
 
         let propertyKey = 'feedy_paperplaned';
         let paperplane = $('#' + propertyKey);
