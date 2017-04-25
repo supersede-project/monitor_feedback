@@ -1,0 +1,11 @@
+{{#if active}}
+    <section id="iconMechanism{{ id }}" class="feedback-mechanism feedback-col {{parent.labelPositioning}} icon-type" style="width: {{boxWidth}}; padding-left: {{boxPaddingLeft}}; padding-right: {{boxPaddingRight}};">
+        <p style="{{parent.generalLabelStyle}}{{#if mandatory}}{{ parent.mandatoryLabelStyle }}{{/if}}" class="icon-text col col-left">
+            {{ title }}{{#if mandatory }} {{ parent.mandatorySign }}{{/if}}
+        </p>
+        <div class="icon-input">
+
+        </div>
+        <div class="clearfix"></div>
+    </section>
+{{/if}}

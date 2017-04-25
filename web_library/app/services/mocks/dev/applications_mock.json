@@ -289,6 +289,19 @@
           },
           {
             "id": 4,
+            "type": "ICON_TYPE",
+            "active": true,
+            "order": 1,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "Rate your user experience on this page"
+              }
+            ]
+          },
+          {
+            "id": 5,
             "type": "RATING_TYPE",
             "active": true,
             "order": 2,
@@ -315,7 +328,7 @@
             ]
           },
           {
-            "id": 5,
+            "id": 6,
             "type": "CATEGORY_TYPE",
             "active": false,
             "order": 3,

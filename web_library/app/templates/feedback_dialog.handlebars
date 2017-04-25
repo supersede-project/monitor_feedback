@@ -24,6 +24,9 @@
                             {{#compare type "RATING_TYPE" operator="==="}}
                                 {{> partials/rating_mechanism parent=../this}}
                             {{/compare}}
+                            {{#compare type "ICON_TYPE" operator="==="}}
+                                {{> partials/icon_mechanism parent=../this}}
+                            {{/compare}}
                             {{#compare type "ATTACHMENT_TYPE" operator="==="}}
                                 {{> partials/attachment_mechanism parent=../this}}
                             {{/compare}}
@@ -74,6 +77,9 @@
 
                     </p>
                     <p class="mechanism-review rating-review">
+
+                    </p>
+                    <p class="mechanism-review icon-review">
 
                     </p>
                     <p class="mechanism-review audio-review">

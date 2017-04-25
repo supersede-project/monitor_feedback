@@ -33,6 +33,15 @@
   },
   "rating": {
     "review_title": ""
+  },
+  "icon":{
+    "review_title": "",
+    "love": "",
+    "angry": "",
+    "funny": "",
+    "like": "",
+    "sad": "",
+    "wow": ""
   }
 }
 

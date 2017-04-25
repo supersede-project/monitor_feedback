@@ -42,5 +42,14 @@
   "cheekyButton": {
     "mouseOver": "Feedback geben",
     "afterSubmit": "Du bist ein Held"
+  },
+  "icon":{
+    "review_title": "Icon Rating",
+    "love": "Love",
+    "angry": "Wütend",
+    "funny": "Ha Ha",
+    "like": "Gefällt mir",
+    "sad": "Traurig",
+    "wow": "Wow"
   }
 }

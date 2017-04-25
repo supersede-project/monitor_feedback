@@ -1,13 +1,15 @@
 import i18n = require('i18next');
 import {MechanismView} from "../mechanism_view";
-import {mechanismTypes} from "../../js/config";
+import {mechanismTypes, applicationId} from "../../js/config";
 import {DialogView} from "./dialog_view";
 import {Configuration} from "../../models/configurations/configuration";
 import {TextView} from "../text/text_view";
 import {RatingView} from "../rating/rating_view";
+import {IconView} from '../icon/icon_view';
 import {AudioView} from "../audio/audio_view";
 import {AttachmentView} from "../attachment/attachment_view";
 import {RatingMechanism} from "../../models/mechanisms/rating_mechanism";
+import {IconMechanism} from '../../models/mechanisms/icon_mechanism';
 import {AttachmentMechanism} from "../../models/mechanisms/attachment_mechanism";
 import {ScreenshotView} from "../screenshot/screenshot_view";
 import {PageNavigation} from "../../js/helpers/page_navigation";
@@ -75,8 +77,12 @@ export class FeedbackDialogView extends DialogView {
             this.mechanismViews.push(new CategoryView(<CategoryMechanism>categoryMechanism));
         }
 
-        for (let screenshotMechanism of this.configuration.getActiveMechanismConfig(mechanismTypes.screenshotType)) {
-            let screenshotView = this.initScreenshot(screenshotMechanism, this.dialogId);
+        for (var iconMechanism of this.configuration.getMechanismConfig(mechanismTypes.iconType)) {
+            this.mechanismViews.push(new IconView(<IconMechanism>iconMechanism, this.dialogId));
+        }
+
+        for (var screenshotMechanism of this.configuration.getMechanismConfig(mechanismTypes.screenshotType)) {
+            var screenshotView = this.initScreenshot(screenshotMechanism, this.dialogId);
             this.mechanismViews.push(screenshotView);
         }
 
@@ -240,7 +246,7 @@ export class FeedbackDialogView extends DialogView {
 
         dialogView.resetMessageView();
 
-        var feedbackObject = new Feedback('Feedback', this.dialogContext.userId, this.dialogContext.language, this.context.applicationId, configuration.id, [], [], [], [], null, [], []);
+        var feedbackObject = new Feedback('Feedback', this.dialogContext.userId, this.dialogContext.language, applicationId, configuration.id, [], [], [], [], null, [], [], []);
         feedbackObject.contextInformation = ContextInformation.create();
 
         for (var mechanismView of dialogView.mechanismViews) {
@@ -248,6 +254,8 @@ export class FeedbackDialogView extends DialogView {
                 feedbackObject.textFeedbacks.push(mechanismView.getFeedback());
             } else if (mechanismView instanceof RatingView) {
                 feedbackObject.ratingFeedbacks.push(mechanismView.getFeedback());
+            } else if (mechanismView instanceof IconView) {
+                feedbackObject.iconFeedbacks.push(mechanismView.getFeedback());
             } else if (mechanismView instanceof AttachmentView) {
                 feedbackObject.attachmentFeedbacks = mechanismView.getFeedbacks();
                 for (let i = 0; i < mechanismView.getFiles(); i++) {
