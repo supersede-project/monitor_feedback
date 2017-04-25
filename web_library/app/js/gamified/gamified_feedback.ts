@@ -9,10 +9,23 @@ export class GamifiedFeedback {
     feedbackApp: FeedbackApp;
     imageReward: ImageReward;
 
+
+    loadGamifiedFlow() {
+        let gamifiedFlows = this.getGamifiedFlowConfigs();
+        this.createGamifiedFlows(gamifiedFlows);
+    }
+
+    private getGamifiedFlowConfigs() {
+        // load flows from config file
+    }
+
+    private createGamifiedFlows(gamifiedFlows: any) {
+
+    }
+
     configureGamifiedElement(feedbackApp: FeedbackApp) {
         this.feedbackApp = feedbackApp;
         this.configureCheekyButton();
-
         this.configureImageReward();
 
         let propertyKey = 'feedy_paperplaned';

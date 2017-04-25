@@ -18,11 +18,9 @@ export class ImageReward extends BaseReward {
         }
     }
 
-
     onSubmitcomplete() {
-        if (this.gamifiedFeedback.isPropertyActive("gamified-image-reward")) {
+        if (this.gamifiedFeedback.isPropertyActive(this.getPropertyKey())) {
             this.rewardElement.append("<img src=" + this.imageUrl + " />");
         }
-
     }
 }
