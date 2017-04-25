@@ -1,21 +1,19 @@
-/**
- * Created by rb25 on 04.04.2017.
- */
 import {BaseReward} from "./base_reward";
-/**
- * Created by rb25 on 04.04.2017.
- */
-export class RewardImage extends BaseReward {
+import {GamifiedFeedback} from "../../../gamified_feedback";
+
+export class ImageReward extends BaseReward {
 
     rewardElement: any;
     imageUrl: any;
 
+    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
+        super(gamifiedFeedback, propertyKey);
+    }
+
     configureImageReward() {
         let myVar = this;
-        let propertyKey = "gamified-image-reward";
-        if (this.gamifiedFeedback.isPropertyActive(propertyKey)) {
-            this.imageUrl = this.gamifiedFeedback.getPropertyParameterValue(propertyKey);
-            let dialogElement = $('#' + this.gamifiedFeedback.feedbackApp.dialogView.dialogId);
+        if (this.gamifiedFeedback.isPropertyActive(this.getPropertyKey())) {
+            this.imageUrl = this.gamifiedFeedback.getPropertyParameterValue(this.getPropertyKey());
             this.rewardElement = $('.gamified-image-reward');
         }
     }
