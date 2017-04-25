@@ -4,9 +4,6 @@ import {Trigger} from "./base_trigger";
  */
 export class PageVisitTrigger extends Trigger {
 
-
-    // properties are: number of page visits and action to trigger
-
     configurePageVisits() {
         let expectedPageVisits = this.gamifiedFeedback.getPropertyParameterValue(super.getPropertyKey());
         let actualPageVisits = parseInt(localStorage.getItem(super.getPropertyKey()));
