@@ -1,4 +1,3 @@
-///<reference path="../../base_flow_element.ts"/>
 import {Trigger} from "./base_trigger";
 /**
  * Created by rb25 on 04.04.2017.
