@@ -4,6 +4,7 @@
 import {GamifiedFlow} from "./gamified_flow";
 import {GamifiedFeedback} from "../gamified_feedback";
 import {ImageReward} from "./flow_element/reward/image_reward";
+import {QRCodeReward} from "./flow_element/reward/qrcode_reward";
 import {PageVisitTrigger} from "./flow_element/trigger/page_visit_trigger";
 import {ChangeButtonTextAffordance} from "./flow_element/affordance/change_button_text_affordance";
 import {MouseOverTrigger} from "./flow_element/trigger/mouse_over_trigger";
@@ -19,6 +20,7 @@ import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_r
 export class GamifiedFlowFactory {
 
     private REWARD_IMAGE = 'gamified-reward-image';
+    private REWARD_QRCODE = 'gamified-reward-qrcode';
     private REWARD_CHANGE_BUTTON_TEXT = "gamified-reward-change-button-text";
 
     private AFFORDANCE_CHANGE_BUTTON_TEXT = 'gamified-affordance-change-button-text';
@@ -96,6 +98,9 @@ export class GamifiedFlowFactory {
             }
             case this.REWARD_CHANGE_BUTTON_TEXT: {
                 return new ChangeButtonTextReward(this.gamifiedFeedback, flow.id, flow.reward.config);
+            }
+            case this.REWARD_QRCODE: {
+                return new QRCodeReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             default: {
                 return null;
