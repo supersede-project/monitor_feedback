@@ -1,13 +1,17 @@
 import {BaseTrigger} from "./base_trigger";
-/**
- * Created by rb25 on 04.04.2017.
- */
+import {GamifiedFeedback} from "../../../gamified_feedback";
+
 export class PageVisitTrigger extends BaseTrigger {
 
-    configurePageVisits() {
-        let expectedPageVisits = this.gamifiedFeedback.getPropertyParameterValue(super.getPropertyKey());
-        let actualPageVisits = parseInt(localStorage.getItem(super.getPropertyKey()));
-        this.executeActionByVisitNumbers(actualPageVisits, expectedPageVisits, super.getPropertyKey());
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
+        super(gamifiedFeedback, id);
+    }
+
+    configurePageVisits(expectedVisits) {
+        let pageVisitsKey = "page-visits";
+        let expectedPageVisits = 5; //expectedVisits
+        let actualPageVisits = parseInt(localStorage.getItem(pageVisitsKey));
+        this.executeActionByVisitNumbers(actualPageVisits, expectedPageVisits, pageVisitsKey);
     }
 
     executeActionByVisitNumbers(actualVisits, expectedVisits, propertyKey) {

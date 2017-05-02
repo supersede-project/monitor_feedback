@@ -11,4 +11,10 @@ export abstract class BaseReward extends BaseFlowElement {
     }
 
     abstract onSubmitcomplete();
+
+    private setFeedbackFormListener(id: number) {
+        let affordance = $("#reward" + id).on("reward" + id, function (event) {
+            // make something
+        })
+    }
 }

@@ -10,11 +10,26 @@ export class GamifiedFeedback {
 
     feedbackApp: FeedbackApp;
     imageReward: ImageReward;
-    gamifiedFlows: GamifiedFlow[];
+    gamifiedFlows: GamifiedFlow;
+    gamifiedFlowFactory: GamifiedFlowFactory;
 
     configureGamifiedElement(feedbackApp: FeedbackApp) {
         this.feedbackApp = feedbackApp;
-        this.tmpConfigFlow();
+        this.gamifiedFlowFactory = new GamifiedFlowFactory(this);
+        console.info('init flow factory');
+        let dummyFlow = {
+            id: 1,
+            affordance: 'gamified-affordance-change-button-text',
+            trigger: 'gamified-trigger-mouseover',
+            reward: '',
+            form: ''
+
+        };
+
+        this.gamifiedFlows = this.gamifiedFlowFactory.buildFlow(dummyFlow);
+
+
+        //this.tmpConfigFlow();
     }
 
     loadGamifiedFlow() {
@@ -30,7 +45,7 @@ export class GamifiedFeedback {
     }
 
     private createGamifiedFlow(flow: any) {
-        let gamifiedFlow = GamifiedFlowFactory.buildGamifiedFlow(flow);
+        let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
         this.gamifiedFlows.push(gamifiedFlow);
     }
 
