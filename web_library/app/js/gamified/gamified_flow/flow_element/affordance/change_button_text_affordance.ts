@@ -6,12 +6,26 @@ import {BaseAffordance} from "./base_affordancce";
 
 export class ChangeButtonTextAffordance extends BaseAffordance {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
-        super(gamifiedFeedback, propertyKey);
+    private triggered: boolean = false;
+
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
+        super(gamifiedFeedback, id);
+        this.addTriggerListener();
     }
 
-    changeButtonText() {
-        let app = this.gamifiedFeedback.feedbackApp;
-        app.setFeedbackButtonText("cheekyButton.mouseOver");
+    addTriggerListener() {
+        document.body.addEventListener("affordance_" + this.getFlowId(), this.executeAffordance, false);
+    }
+
+    executeAffordance() {
+        console.log("getriggert ey");
+        console.info(this.getGamifiedFeedback());
+        let app = this.getGamifiedFeedback().getFeedbackApp();
+
+        if (this.triggered) {
+            app.setFeedbackButtonText("cheekyButton.mouseOver");
+        } else {
+            app.setFeedbackButtonText("feedbackButton.text")
+        }
     }
 }

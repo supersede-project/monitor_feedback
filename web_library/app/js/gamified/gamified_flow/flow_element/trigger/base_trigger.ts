@@ -11,11 +11,10 @@ export abstract class BaseTrigger extends BaseFlowElement {
     }
 
     public triggerAffordance() {
-        //let affordance = $("#affordance_" + this.id);
-        //affordance.trigger("affordance_" + this.id);
-        console.log("trigger affordance");
-
-        let myEvent = new CustomEvent("myEventName");
-        document.body.dispatchEvent(myEvent);
+        console.info("trigger affordance");
+        let event = new CustomEvent("affordance_" + this.getFlowId());
+        document.body.dispatchEvent(event);
     }
+
+    abstract configureTrigger();
 }
