@@ -4,19 +4,11 @@ import {GamifiedFeedback} from "../gamified_feedback";
  */
 export abstract class BaseFlowElement {
 
-    propertyKey = '';
+    id: number;
     gamifiedFeedback: GamifiedFeedback;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
         this.gamifiedFeedback = gamifiedFeedback;
-        this.propertyKey = propertyKey;
-    }
-
-    getPropertyKey() {
-        return this.propertyKey;
-    }
-
-    isPropertyActive() {
-        return this.gamifiedFeedback.isPropertyActive(this.propertyKey)
+        this.id = id;
     }
 }

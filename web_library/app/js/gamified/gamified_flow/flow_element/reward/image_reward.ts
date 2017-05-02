@@ -11,16 +11,11 @@ export class ImageReward extends BaseReward {
     }
 
     configureImageReward() {
-        let myVar = this;
-        if (this.gamifiedFeedback.isPropertyActive(this.getPropertyKey())) {
-            this.imageUrl = this.gamifiedFeedback.getPropertyParameterValue(this.getPropertyKey());
-            this.rewardElement = $('.gamified-image-reward');
-        }
+        this.imageUrl = this.gamifiedFeedback.getPropertyParameterValue(this.getPropertyKey());
+        this.rewardElement = $('.gamified-image-reward');
     }
 
     onSubmitcomplete() {
-        if (this.gamifiedFeedback.isPropertyActive(this.getPropertyKey())) {
-            this.rewardElement.append("<img src=" + this.imageUrl + " />");
-        }
+        this.rewardElement.append("<img src=" + this.imageUrl + " />");
     }
 }
