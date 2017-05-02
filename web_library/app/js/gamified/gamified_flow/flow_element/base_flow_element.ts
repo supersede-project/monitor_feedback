@@ -4,11 +4,19 @@ import {GamifiedFeedback} from "../gamified_feedback";
  */
 export abstract class BaseFlowElement {
 
-    id: number;
-    gamifiedFeedback: GamifiedFeedback;
+    private id: number;
+    private gamifiedFeedback: GamifiedFeedback;
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
         this.gamifiedFeedback = gamifiedFeedback;
         this.id = id;
+    }
+
+    getFlowId(): number {
+        return this.id
+    }
+
+    getGamifiedFeedback(): GamifiedFeedback {
+        return this.gamifiedFeedback;
     }
 }

@@ -3,19 +3,24 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class ImageReward extends BaseReward {
 
-    rewardElement: any;
-    imageUrl: any;
+    imageUrl: string;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
-        super(gamifiedFeedback, propertyKey);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, imageUrl: string) {
+        super(gamifiedFeedback, id);
+        this.imageUrl = imageUrl;
+        this.addFeedbackFormListener()
     }
 
-    configureImageReward() {
-        this.imageUrl = this.gamifiedFeedback.getPropertyParameterValue(this.getPropertyKey());
-        this.rewardElement = $('.gamified-image-reward');
+    addFeedbackFormListener() {
+        document.body.addEventListener("reward" + this.getFlowId(), this.executeReward, false);
     }
 
+    executeReward() {
+        $('.gamified-image-reward').append("<img src=" + this.imageUrl + " />");
+    }
+
+    // TODO ersetzen mit event kanone
     onSubmitcomplete() {
-        this.rewardElement.append("<img src=" + this.imageUrl + " />");
+        this.executeReward();
     }
 }

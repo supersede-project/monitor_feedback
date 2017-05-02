@@ -18,6 +18,7 @@ export class GamifiedFlowFactory {
 
     private REWARD_IMAGE = 'gamified-reward-image';
     private AFFORDANCE_CHANGE_BUTTON_TEXT = 'gamified-affordance-change-button-text';
+    private AFFORDANCE_PAPER_PLANE_FEEDY = 'gamified-affordance-paper-plane-feedy';
 
     private TRIGGER_PAGE_VISIT = 'gamified-trigger-page-visit';
     private TRIGGER_MOUSE_OVER = 'gamified-trigger-mouseover';
@@ -43,7 +44,7 @@ export class GamifiedFlowFactory {
     private getTrigger(flow): BaseTrigger {
         switch (flow.trigger) {
             case this.TRIGGER_PAGE_VISIT: {
-                return new PageVisitTrigger(this.gamifiedFeedback, flow.id);
+                return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.numberOfPageVisits);
             }
             case this.TRIGGER_MOUSE_OVER: {
                 return new MouseOverTrigger(this.gamifiedFeedback, flow.id);
@@ -78,7 +79,7 @@ export class GamifiedFlowFactory {
     private getReward(flow): BaseReward {
         switch (flow.reward) {
             case this.REWARD_IMAGE: {
-                return new ImageReward(this.gamifiedFeedback, flow.id);
+                return new ImageReward(this.gamifiedFeedback, flow.id, flow.imageUrl);
             }
             default: {
                 return null;
