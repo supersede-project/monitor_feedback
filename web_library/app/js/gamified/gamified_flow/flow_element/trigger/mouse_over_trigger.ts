@@ -10,11 +10,11 @@ export class MouseOverTrigger extends BaseTrigger {
 
     configureTrigger() {
         let app = this;
-        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseover', function () {
-            app.triggerAffordance();
+        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseover', function (event) {
+            app.triggerAffordance(event);
         });
-        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseout', function () {
-            app.triggerAffordance();
+        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseout', function (event) {
+            app.triggerAffordance(event);
         });
     }
 }
