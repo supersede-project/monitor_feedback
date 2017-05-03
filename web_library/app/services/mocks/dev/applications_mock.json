@@ -47,6 +47,11 @@
         }
       ]
     },
+    "gamifiedFlowConfiguration": {
+      "id": 1,
+      "trigger": "gamified-trigger-mouseover",
+      "affordance": "gamified-affordance-change-button-text"
+    },
     "configurations": [
       {
         "id": 1,

@@ -13,7 +13,7 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
 
     addTriggerListener() {
         let myClass = this;
-        document.body.addEventListener("affordance_" + this.getFlowId(), function (event: CustomEvent) {
+        document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {
             myClass.executeAffordance(event)
         }, false);
     }

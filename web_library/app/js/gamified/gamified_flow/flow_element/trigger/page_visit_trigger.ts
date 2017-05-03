@@ -4,6 +4,7 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 export class PageVisitTrigger extends BaseTrigger {
 
     private numberOfPageVisits: number;
+    private pageVisitsKey = "trigger-page-visits";
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, numberOfPageVisits: number) {
         super(gamifiedFeedback, id);
@@ -12,24 +13,16 @@ export class PageVisitTrigger extends BaseTrigger {
     }
 
     configureTrigger() {
-        let pageVisitsKey = "trigger-page-visits";
-        let expectedPageVisits = this.numberOfPageVisits;
-        let actualPageVisits = parseInt(localStorage.getItem(pageVisitsKey));
-        this.checkVisitedNumbersOfPage(actualPageVisits, expectedPageVisits, pageVisitsKey);
+        let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
+        this.checkVisitedNumbersOfPage(actualPageVisits, this.numberOfPageVisits, this.pageVisitsKey);
     }
-
-    /*    configureTriggerOnElement() {
-     $("#elementId").on("click", function () {
-     // trigger
-     });
-     } */
 
     // TODO REFACTOR CODE
     private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
             if (expectedVisits <= actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
-                this.triggerAffordance();
+                this.triggerAffordance(new Event('pageVisits'));
             } else {
                 this.storeValueIntoLocalStorage(actualVisits + 1, propertyKey);
             }
