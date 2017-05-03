@@ -11,6 +11,7 @@ import {BaseAffordance} from "./flow_element/affordance/base_affordancce";
 import {BaseTrigger} from "./flow_element/trigger/base_trigger";
 import {BaseFeedbackForm} from "./flow_element/feedback_form/base_feedback_form";
 import {BaseReward} from "./flow_element/reward/base_reward";
+import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_feedy_affordance";
 /**
  * Created by rb25 on 25.04.2017.
  */
@@ -31,20 +32,25 @@ export class GamifiedFlowFactory {
 
     buildFlow(flow: any): GamifiedFlow {
         let reward = this.getReward(flow);
+        console.info("load reward");
         console.info(reward);
         let feedbackForm = this.getFeedbackForm(flow);
+        console.info("load feedbackform");
         console.info(feedbackForm);
         let affordance = this.getAffordance(flow);
+        console.info("load affordance");
         console.info(affordance);
         let trigger = this.getTrigger(flow);
+        console.info("load trigger");
         console.info(trigger);
         return new GamifiedFlow(flow.id, trigger, affordance, feedbackForm, reward);
     }
 
     private getTrigger(flow): BaseTrigger {
-        switch (flow.trigger) {
+        // TODO FINISH INIT FLOW ELEMENTS.
+        switch (flow.trigger.name) {
             case this.TRIGGER_PAGE_VISIT: {
-                return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.numberOfPageVisits);
+                return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.trigger.numberOfPageVisits);
             }
             case this.TRIGGER_MOUSE_OVER: {
                 return new MouseOverTrigger(this.gamifiedFeedback, flow.id);
@@ -60,14 +66,15 @@ export class GamifiedFlowFactory {
             case this.AFFORDANCE_CHANGE_BUTTON_TEXT: {
                 return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id);
             }
+            case this.AFFORDANCE_PAPER_PLANE_FEEDY: {
+                return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id, flow.numberOfPageVisits)
+            }
             default: {
                 return null;
             }
         }
     }
 
-    // needs trrigger build on event name, to trigger reward action.
-    // trigger reward when rest call is finished / feedback form was send.
     private getFeedbackForm(flow): BaseFeedbackForm {
         switch (flow.form) {
             default: {
