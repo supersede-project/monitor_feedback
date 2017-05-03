@@ -17,5 +17,5 @@ export abstract class BaseAffordance extends BaseFlowElement {
 
     abstract addTriggerListener();
 
-    abstract executeAffordance();
+    abstract executeAffordance(event ?: Event);
 }

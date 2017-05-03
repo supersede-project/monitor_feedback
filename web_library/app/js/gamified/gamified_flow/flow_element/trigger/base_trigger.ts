@@ -10,10 +10,12 @@ export abstract class BaseTrigger extends BaseFlowElement {
         super(gamifiedFeedback, id);
     }
 
-    public triggerAffordance() {
+    public triggerAffordance(event ?: Event) {
         console.info("trigger affordance");
-        let event = new CustomEvent("affordance_" + this.getFlowId());
-        document.body.dispatchEvent(event);
+        let customEvent = new CustomEvent("affordance_" + this.getFlowId(), {
+            'detail': event
+        });
+        document.body.dispatchEvent(customEvent);
     }
 
     abstract configureTrigger();
