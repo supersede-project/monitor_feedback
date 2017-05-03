@@ -3,40 +3,33 @@ import {BaseAffordance} from "./base_affordancce";
 
 export class PaperPlaneFeedyAffordance extends BaseAffordance {
 
-    private triggered: boolean = false;
-    private objectId: string = 'feedy_paperplaned';
+    private paperplane = $('#feedy_paperplaned');
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
         super(gamifiedFeedback, id);
         this.addTriggerListener();
-        this.configPaperPlanedFeed;
+        this.paperplane.hide();
     }
 
     addTriggerListener() {
-        document.body.addEventListener("affordance_" + this.getFlowId(), this.executeAffordance, false);
+        let myClass = this;
+        document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {
+            myClass.executeAffordance(event)
+        }, false);
     }
 
-    // TODO finish config and delete this method
-    private configPaperPlanedFeed() {
-        let propertyKey = 'feedy_paperplaned';
-        let paperplane = $('#' + propertyKey);
-        paperplane.hide();
-    }
-
-    executeAffordance() {
-        let app = this.getGamifiedFeedback().getFeedbackApp();
-        app.feedbackButton.css('z-index', '1500');
+    executeAffordance(event ?: Event) {
+        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.css('z-index', '1500');
         let windowWidth = $(window).width() + 'px';
         let startPosition = '800px';
         let imageWidth = '300px';
         let targetElement = $('#feedbackEntryPoint');
-        let paperplane = $('#' + this.objectId)
-            .css('z-index', '1000')
+        this.paperplane.css('z-index', '1000')
             .css('width', imageWidth)
             .css('position', 'absolute')
             .css('left', windowWidth)
             .css('top', startPosition);
-        this.animatePaperplaneTo(targetElement, paperplane);
+        this.animatePaperplaneTo(targetElement, this.paperplane);
     }
 
     animatePaperplaneTo(target, paperplane) {
