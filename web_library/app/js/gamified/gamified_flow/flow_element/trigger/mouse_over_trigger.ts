@@ -3,18 +3,18 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class MouseOverTrigger extends BaseTrigger {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
-        super(gamifiedFeedback, id);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
         this.configureTrigger();
     }
 
     configureTrigger() {
-        let app = this;
+        let myClass = this;
         this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseover', function (event) {
-            app.triggerAffordance(event);
+            myClass.triggerAffordance(event);
         });
         this.getGamifiedFeedback().getFeedbackApp().feedbackButton.on('mouseout', function (event) {
-            app.triggerAffordance(event);
+            myClass.triggerAffordance(event);
         });
     }
 }

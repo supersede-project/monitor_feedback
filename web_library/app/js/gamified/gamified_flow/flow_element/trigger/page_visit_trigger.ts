@@ -6,15 +6,14 @@ export class PageVisitTrigger extends BaseTrigger {
     private numberOfPageVisits: number;
     private pageVisitsKey = "trigger-page-visits";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, numberOfPageVisits: number) {
-        super(gamifiedFeedback, id);
-        this.numberOfPageVisits = numberOfPageVisits;
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
         this.configureTrigger();
     }
 
     configureTrigger() {
         let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
-        this.checkVisitedNumbersOfPage(actualPageVisits, this.numberOfPageVisits, this.pageVisitsKey);
+        this.checkVisitedNumbersOfPage(actualPageVisits, this.getFlowConfig().numberOfPageVisits, this.pageVisitsKey);
     }
 
     // TODO REFACTOR CODE
@@ -22,7 +21,7 @@ export class PageVisitTrigger extends BaseTrigger {
         if (!isNaN(actualVisits)) {
             if (expectedVisits <= actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
-                this.triggerAffordance(new Event('pageVisits'));
+                this.triggerAffordance(new Event(propertyKey));
             } else {
                 this.storeValueIntoLocalStorage(actualVisits + 1, propertyKey);
             }

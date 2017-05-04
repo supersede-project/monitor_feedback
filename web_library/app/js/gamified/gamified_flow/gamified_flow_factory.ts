@@ -31,19 +31,19 @@ export class GamifiedFlowFactory {
     }
 
     buildFlow(flow: any): GamifiedFlow {
-        let reward = this.getReward(flow);
+        let reward = this.getReward(flow[0]);
         console.info("load reward");
         console.info(reward);
-        let feedbackForm = this.getFeedbackForm(flow);
+        let feedbackForm = this.getFeedbackForm(flow[0]);
         console.info("load feedbackform");
         console.info(feedbackForm);
-        let affordance = this.getAffordance(flow);
+        let affordance = this.getAffordance(flow[0]);
         console.info("load affordance");
         console.info(affordance);
-        let trigger = this.getTrigger(flow);
+        let trigger = this.getTrigger(flow[0]);
         console.info("load trigger");
         console.info(trigger);
-        return new GamifiedFlow(flow.id, trigger, affordance, feedbackForm, reward);
+        return new GamifiedFlow(flow[0].id, trigger, affordance, feedbackForm, reward);
     }
 
     private getTrigger(flow): BaseTrigger {
@@ -62,12 +62,12 @@ export class GamifiedFlowFactory {
     }
 
     private getAffordance(flow): BaseAffordance {
-        switch (flow.affordance) {
+        switch (flow.affordance.name) {
             case this.AFFORDANCE_CHANGE_BUTTON_TEXT: {
-                return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id);
+                return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id, 'der');
             }
             case this.AFFORDANCE_PAPER_PLANE_FEEDY: {
-                return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id, flow.numberOfPageVisits)
+                return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id)
             }
             default: {
                 return null;
