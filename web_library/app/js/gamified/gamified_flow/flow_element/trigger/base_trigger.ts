@@ -6,17 +6,20 @@ import {BaseFlowElement} from "../base_flow_element";
  */
 export abstract class BaseTrigger extends BaseFlowElement {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
-        super(gamifiedFeedback, id);
+    private affordanceListener: string = "affordance_";
+
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
+        this.setEvenListenerId(this.affordanceListener);
     }
+
+    abstract configureTrigger();
 
     public triggerAffordance(event ?: Event) {
         console.info("trigger affordance");
-        let customEvent = new CustomEvent("affordance_" + this.getFlowId(), {
+        let customEvent = new CustomEvent(this.getEventListenerId(), {
             'detail': event
         });
         document.body.dispatchEvent(customEvent);
     }
-
-    abstract configureTrigger();
 }

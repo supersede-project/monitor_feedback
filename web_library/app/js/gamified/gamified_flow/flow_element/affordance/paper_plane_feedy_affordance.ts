@@ -3,11 +3,19 @@ import {BaseAffordance} from "./base_affordancce";
 
 export class PaperPlaneFeedyAffordance extends BaseAffordance {
 
-    private paperplane = $('#feedy_paperplaned');
+    private paperplane;
+    private targetElement;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
-        super(gamifiedFeedback, id);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
+        this.configureAffordance();
         this.addTriggerListener();
+    }
+
+    configureAffordance() {
+        this.paperplane = $('#feedy_paperplaned');
+        // $('#feedbackEntryPoint');
+        this.targetElement = $('#' + this.getFlowConfig().targetElementId);
         this.paperplane.hide();
     }
 
@@ -23,13 +31,12 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
         let windowWidth = $(window).width() + 'px';
         let startPosition = '800px';
         let imageWidth = '300px';
-        let targetElement = $('#feedbackEntryPoint');
         this.paperplane.css('z-index', '1000')
             .css('width', imageWidth)
             .css('position', 'absolute')
             .css('left', windowWidth)
             .css('top', startPosition);
-        this.animatePaperplaneTo(targetElement, this.paperplane);
+        this.animatePaperplaneTo(this.targetElement, this.paperplane);
     }
 
     animatePaperplaneTo(target, paperplane) {
@@ -45,5 +52,4 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
             paperplane.hide();
         });
     }
-
 }

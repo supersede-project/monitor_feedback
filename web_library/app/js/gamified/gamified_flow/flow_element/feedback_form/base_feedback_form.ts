@@ -3,17 +3,23 @@
  */
 import {GamifiedFeedback} from "../../../gamified_feedback";
 import {BaseFlowElement} from "../base_flow_element";
-/**
- * Created by rb25 on 04.04.2017.
- */
+
 export abstract class BaseFeedbackForm extends BaseFlowElement {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
-        super(gamifiedFeedback, id);
+    private rewardListener: string = "reward_";
+
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
+        this.setEvenListenerId(this.rewardListener);
     }
 
-    triggerReward() {
-        var reward = $("#reward" + this.getFlowId());
-        reward.trigger("reward_" + this.getFlowId());
+    abstract configureFeedbackForm();
+
+    triggerReward(event ?: Event) {
+        console.info("trigger reward");
+        let customEvent = new CustomEvent(this.getEventListenerId(), {
+            'detail': event
+        });
+        document.body.dispatchEvent(customEvent);
     }
 }
