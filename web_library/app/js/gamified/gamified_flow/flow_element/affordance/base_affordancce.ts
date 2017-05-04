@@ -8,16 +8,14 @@ import {BaseFlowElement} from "../base_flow_element";
  */
 export abstract class BaseAffordance extends BaseFlowElement {
 
-    private eventlistenerId = "affordance_";
+    private affordanceListener: string = "affordance_";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number) {
-        super(gamifiedFeedback, id);
-        this.eventlistenerId += id;
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+        super(gamifiedFeedback, id, flowConfig);
+        this.setEvenListenerId(this.affordanceListener);
     }
 
-    protected getEventListenerId() {
-        return this.eventlistenerId;
-    }
+    abstract configureAffordance();
 
     abstract addTriggerListener();
 
