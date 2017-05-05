@@ -8,53 +8,64 @@ import {GamifiedFlowFactory} from "./gamified_flow/gamified_flow_factory";
 export class GamifiedFeedback {
 
     private feedbackApp: FeedbackApp;
-    private gamifiedFlows: GamifiedFlow;
+    private gamifiedFlows: GamifiedFlow[];
     private gamifiedFlowFactory: GamifiedFlowFactory;
 
     configureGamifiedElement(feedbackApp: FeedbackApp) {
         this.feedbackApp = feedbackApp;
         this.gamifiedFlowFactory = new GamifiedFlowFactory(this);
-        let dummyFlow = this.loadGamifiedFlow();
-        this.gamifiedFlows = this.gamifiedFlowFactory.buildFlow(dummyFlow);
+        this.loadGamifiedFlow();
     }
 
     getFeedbackApp(): FeedbackApp {
         return this.feedbackApp;
     }
 
-    // TODO LOAD FLOWS FROM APPLICATION MOCK
+    // TODO CHANGE FLOW SRC TO APP_MOCK
     private loadGamifiedFlow() {
+        // let gamifiedFlowConfig = this.getGamifiedFlowConfigs();
+        let gamifiedFlowConfig = this.loadDummyFlowConfig();
+        for (let flow in gamifiedFlowConfig) {
+            let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
+            this.gamifiedFlows.push(gamifiedFlow);
+        }
+    }
+
+    private loadDummyFlowConfig() {
         return [
             {
                 id: 1,
                 trigger: {
-                    name: 'gamified-trigger-mouseover'
+                    name: 'gamified-trigger-mouseover',
+                    config: {
+                        // element
+                    }
                 },
                 affordance: {
-                    name: 'gamified-affordance-change-button-text'
+                    name: 'gamified-affordance-change-button-text',
+                    config: {
+                        // button
+                        // text i18n
+                    }
                 }
             },
             {
                 id: 2,
                 trigger: {
                     name: 'gamified-trigger-page-visit',
-                    numerOfPageVisits: 5
+                    config: {
+                        numerOfPageVisits: 5
+                    }
                 },
                 affordance: {
                     name: 'gamified-affordance-paper-plane-feedy',
+                    config: {
+                        // target element
+
+                    }
                 }
             }]
     }
 
     // imageUrl: 'app/assets/images/gamified/feedy_paperplaned.gif'
-
-    /*
-     private loadGamifiedFlow() {
-     let gamifiedFlowConfig = this.getGamifiedFlowConfigs();
-     for (let flow in gamifiedFlowConfig) {
-     let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
-     //        this.gamifiedFlows.push(gamifiedFlow);
-     }
-    }
-     */
 }
