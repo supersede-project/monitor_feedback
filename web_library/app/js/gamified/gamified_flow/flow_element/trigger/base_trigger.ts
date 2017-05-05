@@ -16,7 +16,6 @@ export abstract class BaseTrigger extends BaseFlowElement {
     abstract configureTrigger();
 
     public triggerAffordance(event ?: Event) {
-        console.info("trigger affordance");
         let customEvent = new CustomEvent(this.getEventListenerId(), {
             'detail': event
         });

@@ -17,7 +17,7 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
 
     configureAffordance() {
         this.button = $('#' + this.getFlowElementConfig().buttonId);
-        this.initButtonText = this.button.text;
+        this.initButtonText = this.button[0].text;
     }
 
     addTriggerListener() {

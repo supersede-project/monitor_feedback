@@ -35,17 +35,9 @@ export class GamifiedFlowFactory {
 
     buildFlow(flow: any): GamifiedFlow {
         let reward = this.getReward(flow);
-        console.info("load reward");
-        console.info(reward);
         let feedbackForm = this.getFeedbackForm(flow);
-        console.info("load feedbackform");
-        console.info(feedbackForm);
         let affordance = this.getAffordance(flow);
-        console.info("load affordance");
-        console.info(affordance);
         let trigger = this.getTrigger(flow);
-        console.info("load trigger");
-        console.info(trigger);
         return new GamifiedFlow(flow.id, trigger, affordance, feedbackForm, reward);
     }
 
@@ -98,11 +90,13 @@ export class GamifiedFlowFactory {
         if ( !flow.reward){
             return null;
         }
-        switch (flow.reward) {
+        switch (flow.reward.name) {
             case this.REWARD_IMAGE: {
+                console.info("load img reward");
                 return new ImageReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             case this.REWARD_CHANGE_BUTTON_TEXT: {
+                console.info("load btn change reward");
                 return new ChangeButtonTextReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             default: {

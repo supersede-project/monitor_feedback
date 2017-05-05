@@ -16,7 +16,6 @@ export abstract class BaseFeedbackForm extends BaseFlowElement {
     abstract configureFeedbackForm();
 
     triggerReward(event ?: Event) {
-        console.info("trigger reward");
         let customEvent = new CustomEvent(this.getEventListenerId(), {
             'detail': event
         });
