@@ -3,8 +3,6 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class ImageReward extends BaseReward {
 
-    imageUrl: string;
-
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
         this.configureReward();
