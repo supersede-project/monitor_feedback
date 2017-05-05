@@ -28,6 +28,8 @@ export class GamifiedFeedback {
         let gamifiedFlowConfig = this.loadDummyFlowConfig();
         for (let flow of gamifiedFlowConfig) {
             let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
+            console.info("loaded gamified flows");
+            console.info(gamifiedFlow);
             this.gamifiedFlows.push(gamifiedFlow);
         }
     }
@@ -51,14 +53,24 @@ export class GamifiedFeedback {
                     name: 'gamified-affordance-change-button-text',
                     config: {
                         buttonId: "feedbackEntryPoint",
-                        text: "Give Feedback"
+                        text: "Feedback geben"
                     }
                 },
                 reward: {
                     name: 'gamified-reward-change-button-text',
                     config: {
                         buttonId: "feedbackEntryPoint",
-                        text: "You are a hero"
+                        text: "Du bist ein Held"
+
+                        /*
+                         "feedbackButton": {
+                         "text": "Sei ein Held"
+                         },
+                         "cheekyButton": {
+                         "mouseOver": "Feedback geben",
+                         "afterSubmit": "Du bist ein Held"
+                         }
+                         */
                     }
                 }
             },
@@ -67,7 +79,7 @@ export class GamifiedFeedback {
                 trigger: {
                     name: 'gamified-trigger-page-visit',
                     config: {
-                        numerOfPageVisits: 5
+                        numberOfPageVisits: 5
                     }
                 },
                 affordance: {
