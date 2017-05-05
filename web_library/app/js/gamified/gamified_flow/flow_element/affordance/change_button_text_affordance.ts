@@ -7,16 +7,17 @@ import {BaseAffordance} from "./base_affordancce";
 export class ChangeButtonTextAffordance extends BaseAffordance {
 
     private button;
+    private initButtonText;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.configureAffordance();
         this.addTriggerListener();
     }
 
     configureAffordance() {
-        //'feedbackEntryPoint';
-        this.button = $('#' + this.getFlowConfig().buttonId);
+        this.button = $('#' + this.getFlowElementConfig().buttonId);
+        this.initButtonText = this.button.text;
     }
 
     addTriggerListener() {
@@ -28,9 +29,9 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
 
     executeAffordance(event: CustomEvent) {
         if (event.detail.type == 'mouseover') {
-            this.button[0].text = this.getFlowConfig().mouseoverText;
+            this.button[0].text = this.getFlowElementConfig().text;
         } else if (event.detail.type == 'mouseout') {
-            this.button[0].text = this.getFlowConfig().mouseoutText;
+            this.button[0].text = this.initButtonText;
         }
     }
 }

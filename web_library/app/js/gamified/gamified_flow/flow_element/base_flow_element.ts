@@ -4,19 +4,19 @@ import {GamifiedFeedback} from "../gamified_feedback";
  */
 export abstract class BaseFlowElement {
 
-    private flowConfig: any;
+    private flowElementConfig: any;
     private gamifiedFlowId: number;
     private eventlistenerId: string;
     private gamifiedFeedback: GamifiedFeedback;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         this.gamifiedFeedback = gamifiedFeedback;
         this.gamifiedFlowId = id;
-        this.flowConfig = flowConfig;
+        this.flowElementConfig = flowElementConfig;
     }
 
-    protected getFlowConfig() {
-        return this.flowConfig;
+    protected getFlowElementConfig() {
+        return this.flowElementConfig;
     }
 
     protected getGamifiedFlowId(): number {

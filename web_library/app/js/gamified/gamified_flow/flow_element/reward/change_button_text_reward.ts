@@ -8,8 +8,8 @@ export class ChangeButtonTextReward extends BaseReward {
 
     private button;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.configureReward();
         this.addFeedbackFormListener();
     }
@@ -20,7 +20,7 @@ export class ChangeButtonTextReward extends BaseReward {
     }
 
     configureReward() {
-        this.button = $('#' + this.getFlowConfig().buttonId);
+        this.button = $('#' + this.getFlowElementConfig().buttonId);
     }
 
 
@@ -32,6 +32,6 @@ export class ChangeButtonTextReward extends BaseReward {
     }
 
     executeReward(event?: Event) {
-        this.button[0].text = this.getFlowConfig().mouseoverText;
+        this.button[0].text = this.getFlowElementConfig().text;
     }
 }

@@ -6,16 +6,18 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
     private paperplane;
     private targetElement;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.configureAffordance();
         this.addTriggerListener();
     }
 
+    // TODO SET FEEDY TO DOM WITH JS CODE
+// <img id="feedy_paperplaned" src="app/assets/images/gamified/feedy_paperplaned.gif"/>
+
     configureAffordance() {
         this.paperplane = $('#feedy_paperplaned');
-        // $('#feedbackEntryPoint');
-        this.targetElement = $('#' + this.getFlowConfig().targetElementId);
+        this.targetElement = $('#' + this.getFlowElementConfig().targetElementId);
         this.paperplane.hide();
     }
 
