@@ -12,12 +12,15 @@ import {BaseTrigger} from "./flow_element/trigger/base_trigger";
 import {BaseFeedbackForm} from "./flow_element/feedback_form/base_feedback_form";
 import {BaseReward} from "./flow_element/reward/base_reward";
 import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_feedy_affordance";
+import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
 /**
  * Created by rb25 on 25.04.2017.
  */
 export class GamifiedFlowFactory {
 
     private REWARD_IMAGE = 'gamified-reward-image';
+    private REWARD_CHANGE_BUTTON_TEXT = "gamified-reward-change-button-text";
+
     private AFFORDANCE_CHANGE_BUTTON_TEXT = 'gamified-affordance-change-button-text';
     private AFFORDANCE_PAPER_PLANE_FEEDY = 'gamified-affordance-paper-plane-feedy';
 
@@ -47,13 +50,12 @@ export class GamifiedFlowFactory {
     }
 
     private getTrigger(flow): BaseTrigger {
-        // TODO FINISH INIT FLOW ELEMENTS.
         switch (flow.trigger.name) {
             case this.TRIGGER_PAGE_VISIT: {
-                return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.trigger.numberOfPageVisits);
+                return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.trigger.config);
             }
             case this.TRIGGER_MOUSE_OVER: {
-                return new MouseOverTrigger(this.gamifiedFeedback, flow.id);
+                return new MouseOverTrigger(this.gamifiedFeedback, flow.id, flow.trigger.config);
             }
             default: {
                 return null;
@@ -64,10 +66,10 @@ export class GamifiedFlowFactory {
     private getAffordance(flow): BaseAffordance {
         switch (flow.affordance.name) {
             case this.AFFORDANCE_CHANGE_BUTTON_TEXT: {
-                return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id, 'der');
+                return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config);
             }
             case this.AFFORDANCE_PAPER_PLANE_FEEDY: {
-                return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id)
+                return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config)
             }
             default: {
                 return null;
@@ -86,7 +88,10 @@ export class GamifiedFlowFactory {
     private getReward(flow): BaseReward {
         switch (flow.reward) {
             case this.REWARD_IMAGE: {
-                return new ImageReward(this.gamifiedFeedback, flow.id, flow.imageUrl);
+                return new ImageReward(this.gamifiedFeedback, flow.id, flow.reward.config);
+            }
+            case this.REWARD_CHANGE_BUTTON_TEXT: {
+                return new ChangeButtonTextReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             default: {
                 return null;
