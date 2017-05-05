@@ -5,8 +5,8 @@ export class ImageReward extends BaseReward {
 
     imageUrl: string;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.configureReward();
         this.addFeedbackFormListener()
     }
@@ -19,7 +19,7 @@ export class ImageReward extends BaseReward {
     }
 
     executeReward() {
-        $('.gamified-image-reward').append("<img src=" + this.getFlowConfig().imageUrl + " />");
+        $('.gamified-image-reward').append("<img src=" + this.getFlowElementConfig().imageUrl + " />");
     }
 
     // TODO ersetzen mit event kanone
