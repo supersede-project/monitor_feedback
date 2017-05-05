@@ -42,7 +42,7 @@ export class GamifiedFlowFactory {
     }
 
     private getTrigger(flow): BaseTrigger {
-        if ( !flow.trigger){
+        if (!flow.trigger) {
             return null;
         }
         switch (flow.trigger.name) {
@@ -59,7 +59,7 @@ export class GamifiedFlowFactory {
     }
 
     private getAffordance(flow): BaseAffordance {
-        if ( !flow.affordance){
+        if (!flow.affordance) {
             return null;
         }
         switch (flow.affordance.name) {
@@ -76,7 +76,7 @@ export class GamifiedFlowFactory {
     }
 
     private getFeedbackForm(flow): BaseFeedbackForm {
-        if ( !flow.form){
+        if (!flow.form) {
             return null;
         }
         switch (flow.form) {
@@ -87,16 +87,14 @@ export class GamifiedFlowFactory {
     }
 
     private getReward(flow): BaseReward {
-        if ( !flow.reward){
+        if (!flow.reward) {
             return null;
         }
         switch (flow.reward.name) {
             case this.REWARD_IMAGE: {
-                console.info("load img reward");
                 return new ImageReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             case this.REWARD_CHANGE_BUTTON_TEXT: {
-                console.info("load btn change reward");
                 return new ChangeButtonTextReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             default: {
