@@ -19,10 +19,7 @@ export class PageVisitTrigger extends BaseTrigger {
     // TODO REFACTOR CODE
     private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
-            console.log('actual visits: ' + actualVisits);
-            console.log('expected visits: ' + expectedVisits);
             if (expectedVisits <= actualVisits) {
-                console.log('page visit triggered affordance');
                 this.storeValueIntoLocalStorage(0, propertyKey);
                 this.triggerAffordance(new Event(propertyKey));
             } else {

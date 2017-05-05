@@ -28,8 +28,6 @@ export class GamifiedFeedback {
         let gamifiedFlowConfig = this.loadDummyFlowConfig();
         for (let flow of gamifiedFlowConfig) {
             let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
-            console.info("loaded gamified flows");
-            console.info(gamifiedFlow);
             this.gamifiedFlows.push(gamifiedFlow);
         }
     }
