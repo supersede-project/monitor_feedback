@@ -17,6 +17,7 @@ export class GamifiedFeedback {
         this.loadGamifiedFlow();
     }
 
+    // TODO REMOVE AFTER IMAGE REWARD REFACTORING
     getFeedbackApp(): FeedbackApp {
         return this.feedbackApp;
     }
@@ -31,6 +32,11 @@ export class GamifiedFeedback {
         }
     }
 
+    /*
+     <a id="feedbackEntryPoint" href="#"></a>
+
+     */
+
     private loadDummyFlowConfig() {
         return [
             {
@@ -38,14 +44,21 @@ export class GamifiedFeedback {
                 trigger: {
                     name: 'gamified-trigger-mouseover',
                     config: {
-                        // element
+                        elementId: "feedbackEntryPoint"
                     }
                 },
                 affordance: {
                     name: 'gamified-affordance-change-button-text',
                     config: {
-                        // button
-                        // text i18n
+                        buttonId: "feedbackEntryPoint",
+                        text: "Give Feedback"
+                    }
+                },
+                reward: {
+                    name: 'gamified-reward-change-button-text',
+                    config: {
+                        buttonId: "feedbackEntryPoint",
+                        text: "You are a hero"
                     }
                 }
             },
@@ -60,12 +73,15 @@ export class GamifiedFeedback {
                 affordance: {
                     name: 'gamified-affordance-paper-plane-feedy',
                     config: {
-                        // target element
-
+                        targetElementId: "feedbackEntryPoint"
+                    }
+                },
+                reward: {
+                    name: 'gamified-reward-image',
+                    config: {
+                        imageUrl: 'app/assets/images/gamified/feedy_paperplaned.gif'
                     }
                 }
-            }]
+            }];
     }
-
-    // imageUrl: 'app/assets/images/gamified/feedy_paperplaned.gif'
 }

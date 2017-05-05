@@ -8,8 +8,8 @@ export abstract class BaseFeedbackForm extends BaseFlowElement {
 
     private rewardListener: string = "reward_";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.setEvenListenerId(this.rewardListener);
     }
 

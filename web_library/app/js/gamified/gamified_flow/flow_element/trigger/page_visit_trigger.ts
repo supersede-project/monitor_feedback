@@ -6,14 +6,14 @@ export class PageVisitTrigger extends BaseTrigger {
     private numberOfPageVisits: number;
     private pageVisitsKey = "trigger-page-visits";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowConfig: any) {
-        super(gamifiedFeedback, id, flowConfig);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
         this.configureTrigger();
     }
 
     configureTrigger() {
         let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
-        this.checkVisitedNumbersOfPage(actualPageVisits, this.getFlowConfig().numberOfPageVisits, this.pageVisitsKey);
+        this.checkVisitedNumbersOfPage(actualPageVisits, this.getFlowElementConfig().numberOfPageVisits, this.pageVisitsKey);
     }
 
     // TODO REFACTOR CODE
