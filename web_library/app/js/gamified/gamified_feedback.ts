@@ -8,7 +8,7 @@ import {GamifiedFlowFactory} from "./gamified_flow/gamified_flow_factory";
 export class GamifiedFeedback {
 
     private feedbackApp: FeedbackApp;
-    private gamifiedFlows: GamifiedFlow[];
+    private gamifiedFlows: GamifiedFlow[] = [];
     private gamifiedFlowFactory: GamifiedFlowFactory;
 
     configureGamifiedElement(feedbackApp: FeedbackApp) {
@@ -25,7 +25,7 @@ export class GamifiedFeedback {
     private loadGamifiedFlow() {
         // let gamifiedFlowConfig = this.getGamifiedFlowConfigs();
         let gamifiedFlowConfig = this.loadDummyFlowConfig();
-        for (let flow in gamifiedFlowConfig) {
+        for (let flow of gamifiedFlowConfig) {
             let gamifiedFlow = this.gamifiedFlowFactory.buildFlow(flow);
             this.gamifiedFlows.push(gamifiedFlow);
         }

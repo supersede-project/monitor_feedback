@@ -34,22 +34,25 @@ export class GamifiedFlowFactory {
     }
 
     buildFlow(flow: any): GamifiedFlow {
-        let reward = this.getReward(flow[0]);
+        let reward = this.getReward(flow);
         console.info("load reward");
         console.info(reward);
-        let feedbackForm = this.getFeedbackForm(flow[0]);
+        let feedbackForm = this.getFeedbackForm(flow);
         console.info("load feedbackform");
         console.info(feedbackForm);
-        let affordance = this.getAffordance(flow[0]);
+        let affordance = this.getAffordance(flow);
         console.info("load affordance");
         console.info(affordance);
-        let trigger = this.getTrigger(flow[0]);
+        let trigger = this.getTrigger(flow);
         console.info("load trigger");
         console.info(trigger);
-        return new GamifiedFlow(flow[0].id, trigger, affordance, feedbackForm, reward);
+        return new GamifiedFlow(flow.id, trigger, affordance, feedbackForm, reward);
     }
 
     private getTrigger(flow): BaseTrigger {
+        if ( !flow.trigger){
+            return null;
+        }
         switch (flow.trigger.name) {
             case this.TRIGGER_PAGE_VISIT: {
                 return new PageVisitTrigger(this.gamifiedFeedback, flow.id, flow.trigger.config);
@@ -64,6 +67,9 @@ export class GamifiedFlowFactory {
     }
 
     private getAffordance(flow): BaseAffordance {
+        if ( !flow.affordance){
+            return null;
+        }
         switch (flow.affordance.name) {
             case this.AFFORDANCE_CHANGE_BUTTON_TEXT: {
                 return new ChangeButtonTextAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config);
@@ -78,6 +84,9 @@ export class GamifiedFlowFactory {
     }
 
     private getFeedbackForm(flow): BaseFeedbackForm {
+        if ( !flow.form){
+            return null;
+        }
         switch (flow.form) {
             default: {
                 return null;
@@ -86,6 +95,9 @@ export class GamifiedFlowFactory {
     }
 
     private getReward(flow): BaseReward {
+        if ( !flow.reward){
+            return null;
+        }
         switch (flow.reward) {
             case this.REWARD_IMAGE: {
                 return new ImageReward(this.gamifiedFeedback, flow.id, flow.reward.config);
