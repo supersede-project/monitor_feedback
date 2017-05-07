@@ -32,11 +32,6 @@ export class GamifiedFeedback {
         }
     }
 
-    /*
-     <a id="feedbackEntryPoint" href="#"></a>
-
-     */
-
     private loadDummyFlowConfig() {
         return [
             {
@@ -51,24 +46,15 @@ export class GamifiedFeedback {
                     name: 'gamified-affordance-change-button-text',
                     config: {
                         buttonId: "feedbackEntryPoint",
-                        text: "Feedback geben"
+                        initButtonText: "Be a hero",
+                        triggeredText: "Give Feedback"
                     }
                 },
                 reward: {
                     name: 'gamified-reward-change-button-text',
                     config: {
                         buttonId: "feedbackEntryPoint",
-                        text: "Du bist ein Held"
-
-                        /*
-                         "feedbackButton": {
-                         "text": "Sei ein Held"
-                         },
-                         "cheekyButton": {
-                         "mouseOver": "Feedback geben",
-                         "afterSubmit": "Du bist ein Held"
-                         }
-                         */
+                        text: "You are a hero"
                     }
                 }
             },
