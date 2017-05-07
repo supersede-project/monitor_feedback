@@ -3,12 +3,19 @@ import {BaseFlowElement} from "../base_flow_element";
 
 export abstract class BaseReward extends BaseFlowElement {
 
-    gamifiedFeedback: GamifiedFeedback;
+    private rewardListener: string = "reward_";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
-        super(gamifiedFeedback, propertyKey);
-        this.gamifiedFeedback.feedbackApp.dialogView.addSubmitCallback(this);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
+        this.setEvenListenerId(this.rewardListener);
+        gamifiedFeedback.getFeedbackApp().dialogView.addSubmitCallback(this);
     }
 
     abstract onSubmitcomplete();
+
+    abstract configureReward();
+
+    abstract addFeedbackFormListener();
+
+    abstract executeReward(event ?: Event);
 }

@@ -1,23 +1,27 @@
-import {Trigger} from "./base_trigger";
-/**
- * Created by rb25 on 04.04.2017.
- */
-export class PageVisitTrigger extends Trigger {
+import {BaseTrigger} from "./base_trigger";
+import {GamifiedFeedback} from "../../../gamified_feedback";
 
-    configurePageVisits() {
-        let expectedPageVisits = this.gamifiedFeedback.getPropertyParameterValue(super.getPropertyKey());
-        let actualPageVisits = parseInt(localStorage.getItem(super.getPropertyKey()));
-        this.executeActionByVisitNumbers(actualPageVisits, expectedPageVisits, super.getPropertyKey());
+export class PageVisitTrigger extends BaseTrigger {
+
+    private numberOfPageVisits: number;
+    private pageVisitsKey = "trigger-page-visits";
+
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
+        this.configureTrigger();
     }
 
-    executeActionByVisitNumbers(actualVisits, expectedVisits, propertyKey) {
+    configureTrigger() {
+        let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
+        this.checkVisitedNumbersOfPage(actualPageVisits, this.getFlowElementConfig().numberOfPageVisits, this.pageVisitsKey);
+    }
+
+    // TODO REFACTOR CODE
+    private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
             if (expectedVisits <= actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
-                // TODO this is a showcase for the assesment and will be changed after the presentation.
-                // trigger certain action
-                alert("trigger page visits");
-                //this.configurePaperplaneFeedy(this);
+                this.triggerAffordance(new Event(propertyKey));
             } else {
                 this.storeValueIntoLocalStorage(actualVisits + 1, propertyKey);
             }
@@ -26,7 +30,7 @@ export class PageVisitTrigger extends Trigger {
         }
     }
 
-    storeValueIntoLocalStorage(value, propertyKey) {
+    private storeValueIntoLocalStorage(value, propertyKey) {
         localStorage.setItem(propertyKey, (value).toString());
     }
 }

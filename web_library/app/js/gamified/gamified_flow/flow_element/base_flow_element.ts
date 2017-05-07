@@ -4,19 +4,34 @@ import {GamifiedFeedback} from "../gamified_feedback";
  */
 export abstract class BaseFlowElement {
 
-    propertyKey = '';
-    gamifiedFeedback: GamifiedFeedback;
+    private flowElementConfig: any;
+    private gamifiedFlowId: number;
+    private eventlistenerId: string;
+    private gamifiedFeedback: GamifiedFeedback;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         this.gamifiedFeedback = gamifiedFeedback;
-        this.propertyKey = propertyKey;
+        this.gamifiedFlowId = id;
+        this.flowElementConfig = flowElementConfig;
     }
 
-    getPropertyKey() {
-        return this.propertyKey;
+    protected getFlowElementConfig() {
+        return this.flowElementConfig;
     }
 
-    isPropertyActive() {
-        return this.gamifiedFeedback.isPropertyActive(this.propertyKey)
+    protected getGamifiedFlowId(): number {
+        return this.gamifiedFlowId
+    }
+
+    protected getEventListenerId() {
+        return this.eventlistenerId;
+    }
+
+    protected setEvenListenerId(listener: string) {
+        this.eventlistenerId = listener + "_" + this.gamifiedFlowId
+    }
+
+    protected getGamifiedFeedback(): GamifiedFeedback {
+        return this.gamifiedFeedback;
     }
 }

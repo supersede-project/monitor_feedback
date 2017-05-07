@@ -4,11 +4,21 @@ import {BaseFlowElement} from "../base_flow_element";
 /**
  * Created by rb25 on 04.04.2017.
  */
-export class Trigger extends BaseFlowElement {
+export abstract class BaseTrigger extends BaseFlowElement {
 
-    gamifiedFeedback: GamifiedFeedback;
+    private affordanceListener: string = "affordance_";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, propertyKey) {
-        super(gamifiedFeedback, propertyKey);
+    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
+        super(gamifiedFeedback, id, flowElementConfig);
+        this.setEvenListenerId(this.affordanceListener);
+    }
+
+    abstract configureTrigger();
+
+    public triggerAffordance(event ?: Event) {
+        let customEvent = new CustomEvent(this.getEventListenerId(), {
+            'detail': event
+        });
+        document.body.dispatchEvent(customEvent);
     }
 }
