@@ -33,5 +33,6 @@ export class ChangeButtonTextReward extends BaseReward {
 
     executeReward(event?: Event) {
         this.button[0].text = this.getFlowElementConfig().text;
+        this.button.unbind('mouseover').unbind('mouseout');
     }
 }
