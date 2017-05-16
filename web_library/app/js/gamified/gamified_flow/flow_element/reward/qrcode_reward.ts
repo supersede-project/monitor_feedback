@@ -18,7 +18,7 @@ export class QRCodeReward extends BaseReward {
 
     executeReward() {
         let dataParam = "";
-        let data = this.getFlowElementConfig().dataString;
+        let data = this.getFlowElementConfig().data;
         if(Array.isArray(data)){
             let index = Math.floor((Math.random() * data.length));
             dataParam = data[index];
