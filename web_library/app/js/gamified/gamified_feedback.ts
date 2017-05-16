@@ -52,10 +52,12 @@ export class GamifiedFeedback {
                     }
                 },
                 reward: {
-                    name: 'gamified-reward-change-button-text',
+                    name: 'gamified-reward-qrcode',
                     config: {
-                        buttonId: "feedbackEntryPoint",
-                        text: "You are a hero"
+                        data: [
+                            "http://www.google.ch",
+                            "http://www.20min.ch"
+                        ]
                     }
                 }
             },
@@ -79,6 +81,7 @@ export class GamifiedFeedback {
                         imageUrl: 'app/assets/images/gamified/feedy_paperplaned.gif'
                     }
                 }
-            }];
+            }
+        ];
     }
 }

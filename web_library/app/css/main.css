@@ -601,6 +601,10 @@
   padding-right: 20px;
   box-sizing: border-box; }
 
+.gamified-qrcode-reward {
+  text-align: center;
+  display: block; }
+
 #feedbackEntryPoint {
   position: fixed;
   top: 300px;
