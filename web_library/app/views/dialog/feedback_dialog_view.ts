@@ -26,7 +26,7 @@ import {InfoView} from "../info/info_view";
 import {InfoMechanism} from "../../models/mechanisms/info_mechanism";
 import {CategoryMechanism} from "../../models/mechanisms/category_mechanism";
 import {QuestionDialogView} from "./question_dialog_view";
-import {Reward} from "../../js/gamified/gamified_flow/model/reward/reward_base";
+import {BaseReward} from "../../js/gamified/gamified_flow/flow_element/reward/base_reward";
 
 
 /**
@@ -37,7 +37,7 @@ export class FeedbackDialogView extends DialogView {
     pageNavigation: PageNavigation;
     paginationContainer: PaginationContainer;
     audioView: AudioView;
-    submitCallbacks: Reward[];
+    submitCallbacks: BaseReward[];
 
     constructor(public dialogId: string, public template: any, public configuration: Configuration, public context: any, public openCallback?: () => void,
                 public closeCallback?: () => void) {
@@ -104,7 +104,7 @@ export class FeedbackDialogView extends DialogView {
         this.addEvents(this.dialogId, this.configuration);
     }
 
-    addSubmitCallback(submitCallback?: Reward) {
+    addSubmitCallback(submitCallback?: BaseReward) {
         if (this.submitCallbacks == null)
             this.submitCallbacks = [];
         this.submitCallbacks.push(submitCallback);

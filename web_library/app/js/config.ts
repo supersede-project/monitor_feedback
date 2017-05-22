@@ -24,7 +24,8 @@ export const mechanismTypes = {
 export const configurationTypes = {
     push: 'PUSH',
     pull: 'PULL',
-    elementSpecificPush: 'ELEMENT_SPECIFIC_PUSH'
+    elementSpecificPush: 'ELEMENT_SPECIFIC_PUSH',
+    gamifiedFlow: 'GAMIFIED_FLOW'
 };
 export const cookieNames = {
     lastTriggered: 'lastTriggered'

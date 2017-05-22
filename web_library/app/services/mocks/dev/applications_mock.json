@@ -47,11 +47,7 @@
         }
       ]
     },
-    "gamifiedFlowConfiguration": {
-      "id": 1,
-      "trigger": "gamified-trigger-mouseover",
-      "affordance": "gamified-affordance-change-button-text"
-    },
+
     "configurations": [
       {
         "id": 1,
@@ -713,6 +709,59 @@
                 ]
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": 993,
+        "type": "GAMIFIED_FLOW",
+        "active": true,
+
+        "parameters": [
+          {
+            "id": 1,
+            "trigger": {
+              "name": "gamified-trigger-mouseover",
+              "config": {
+                "elementId": "feedbackEntryPoint"
+              }
+            },
+            "affordance": {
+              "name": "gamified-affordance-change-button-text",
+              "config": {
+                "buttonId": "feedbackEntryPoint",
+                "initButtonText": "Be a hero",
+                "triggeredText": "Give Feedback"
+              }
+            },
+            "reward": {
+              "name": "gamified-reward-change-button-text",
+              "config": {
+                "buttonId": "feedbackEntryPoint",
+                "text": "You are a hero"
+              }
+            }
+          },
+          {
+            "id": 2,
+            "trigger": {
+              "name": "gamified-trigger-page-visit",
+              "config": {
+                "numberOfPageVisits": 5
+              }
+            },
+            "affordance": {
+              "name": "gamified-affordance-paper-plane-feedy",
+              "config": {
+                "targetElementId": "feedbackEntryPoint"
+              }
+            },
+            "reward": {
+              "name": "gamified-reward-image",
+              "config": {
+                "imageUrl": "app/assets/images/gamified/feedy_paperplaned.gif"
+              }
+            }
           }
         ]
       }

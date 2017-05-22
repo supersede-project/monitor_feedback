@@ -5,6 +5,7 @@ import {PushConfiguration} from "../configurations/push_configuration";
 import {ConfigurationFactory} from "../configurations/configuration_factory";
 import {configurationTypes} from "../../js/config";
 import {ParameterValuePropertyPair} from "../parameters/parameter_value_property_pair";
+import {GamifiedFlowConfiguration} from "../configurations/gamified_flow_configuration";
 
 
 export class Application {
@@ -44,6 +45,10 @@ export class Application {
 
     getPullConfigurations(): PullConfiguration[] {
         return <PullConfiguration[]>this.configurations.filter(configuration => configuration.type === configurationTypes.pull);
+    }
+
+    getGamifiedFlowConfigurations() : GamifiedFlowConfiguration[] {
+        return <GamifiedFlowConfiguration[]>this.configurations.filter(configuration => configuration.type === configurationTypes.gamifiedFlow);
     }
 
     /**
