@@ -1,22 +1,25 @@
-import {ApplicationService} from '../services/application_service';
-import {Application} from '../models/applications/application';
-import {shuffle} from './helpers/array_shuffle';
-import {FeedbackDialogView} from '../views/dialog/feedback_dialog_view';
-
+import {ApplicationService} from "../services/application_service";
+import {Application} from "../models/applications/application";
+import {shuffle} from "./helpers/array_shuffle";
+import {FeedbackDialogView} from "../views/dialog/feedback_dialog_view";
+import {GamifiedFeedback} from "./gamified/gamified_feedback";
+import i18n = require('i18next');
 
 export class FeedbackApp {
-    applicationService:ApplicationService;
-    application:Application;
-    applicationId:number;
-    options:any;
-    feedbackButton:JQuery;
-    dialogView:FeedbackDialogView;
+    applicationService: ApplicationService;
+    application: Application;
+    applicationId: number;
+    options: any;
+    feedbackButton: JQuery;
+    dialogView: FeedbackDialogView;
+    gamified: GamifiedFeedback;
 
     constructor(applicationService: ApplicationService, applicationId: number, options: {}, feedbackButton: JQuery) {
         this.applicationService = applicationService;
         this.applicationId = applicationId;
         this.options = options;
         this.feedbackButton = feedbackButton;
+        this.gamified = new GamifiedFeedback();
     }
 
     loadApplicationConfiguration() {
@@ -26,10 +29,16 @@ export class FeedbackApp {
                 this.feedbackButton.hide();
             }
             this.checkPullConfigurations(loadedApplication);
-            this.configureDialog(loadedApplication);
-            this.configureFeedbackButton();
+
+            if ( null != loadedApplication.getPushConfiguration()){
+                this.configureDialog(loadedApplication);
+                this.configureFeedbackButton();
+                this.feedbackButton.show();
+            }
+
             this.configureElementSpecificPush(loadedApplication);
-            this.feedbackButton.show();
+
+            this.gamified.configureGamifiedElement(this);
         }, errorData => {
             console.warn('SERVER ERROR ' + errorData.status + ' ' + errorData.statusText + ': ' + errorData.responseText);
             this.feedbackButton.hide();
@@ -66,21 +75,66 @@ export class FeedbackApp {
 
     configureElementSpecificPush(application: Application) {
         for (let elementSpecificPushConfiguration of application.getElementSpecificPushConfigurations()) {
-            let template_name = elementSpecificPushConfiguration.generalConfiguration.getParameterValue('baloonTemplate');
-            let baloonTemplate = require('../templates/baloons/' + template_name + '.handlebars');
-            let baloonTemplateContext = {
-                'linkTitle': elementSpecificPushConfiguration.generalConfiguration.getParameterValue('linkTitle'),
-                'linkText': elementSpecificPushConfiguration.generalConfiguration.getParameterValue('linkText')
-            };
+            let dialogId: string = "baloon-dialog" + elementSpecificPushConfiguration.id;
+            var context = $.extend({}, application.getContextForView(), elementSpecificPushConfiguration.getContext());
+            context = $.extend({}, context, this.options);
 
             let elementSelector = elementSpecificPushConfiguration.generalConfiguration.getParameterValue('element');
-            let html = baloonTemplate(baloonTemplateContext);
+            context.dialogPositionMy = "left top+15",
+            context.dialogPositionAt = elementSpecificPushConfiguration.generalConfiguration.getParameterValue('position');
+            context.dialogPositionOf = elementSelector;
 
-            // TODO initialize a dialog view with the configuration, an example configuration is in applications_mock.json (see configuration of type ELEMENT_SPECIFIC_PUSH)
-            // TODO position the baloon template html near the element (maybe parameters for x and y offsets or something like bottom, left, right, top)
-            // TODO create other baloon templates if needed
-            // TODO maybe add some animation to the baloon template
-            // TODO event: baloon click --> open dialog
+            var dialogTemplate = require('../templates/feedback_dialog.handlebars');
+            var dView = new FeedbackDialogView(dialogId, dialogTemplate, elementSpecificPushConfiguration, context);
+
+            let overlayColor = elementSpecificPushConfiguration.generalConfiguration.getParameterValue('overlayColor');
+
+            let overlay:any = $(document.createElement("div"))
+                .css("position", "absolute")
+                .css("width" , "100%")
+                .css("height", $(elementSelector).height() + "px")
+                .css("top", "0px")
+                .css("left", "0px")
+                .css("background-color", overlayColor ? overlayColor : "rgba(120,120,120, 0.9)")
+                .css("z-index", "1000")
+                .attr("class", "baloon-highlighter")
+                .hide()
+                .click(function(ev){
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    dView.toggleDialog();
+                });
+
+            $(elementSelector).prepend(overlay);
+
+            //append close button to page
+            let _that = this;
+            let btn = $(document.createElement('button'))
+                .css("position", "fixed")
+                .css("right", "15px")
+                .css("top", $(window).height() - 60 + "px")
+                .text("Close Highlighting")
+                .attr("id", "btn-close-highlighting")
+                .hide()
+                .click(function(ev){
+                    _that.hideElementSepcificPushElements();
+                });
+            $("body").append(btn);
+
+            if(elementSpecificPushConfiguration.generalConfiguration.getParameterValue('autoshow')) {
+                this.showElementSpecificPushElements();
+            }
         }
+    }
+
+    // TODO: trigger the display of the highlighted elements from within a trigger
+    showElementSpecificPushElements(){
+        $(".baloon-highlighter").show();
+        $("#btn-close-highlighting").show();
+    }
+
+    hideElementSepcificPushElements(){
+        $(".baloon-highlighter").hide();
+        $("#btn-close-highlighting").hide();
     }
 }

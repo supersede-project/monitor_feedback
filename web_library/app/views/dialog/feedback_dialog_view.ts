@@ -226,11 +226,11 @@ export class FeedbackDialogView extends DialogView {
             }
 
             $('button.submit-feedback').prop('disabled', false);
-            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
+            $('button.submit-feedback').text().replace('...', '');
         }, function (error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
             $('button.submit-feedback').prop('disabled', false);
-            $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
+            $('button.submit-feedback').text().replace('...', '');
         });
     }
 
