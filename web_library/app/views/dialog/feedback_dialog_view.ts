@@ -26,21 +26,21 @@ import {InfoView} from "../info/info_view";
 import {InfoMechanism} from "../../models/mechanisms/info_mechanism";
 import {CategoryMechanism} from "../../models/mechanisms/category_mechanism";
 import {QuestionDialogView} from "./question_dialog_view";
-import {Reward} from "../../js/gamified/gamified_flow/model/reward/reward_base";
+import {BaseReward} from "../../js/gamified/gamified_flow/flow_element/reward/base_reward";
 
 
 /**
  * Acts as a wrapper to the jquery UI dialog
  */
 export class FeedbackDialogView extends DialogView {
-    mechanismViews:MechanismView[];
-    pageNavigation:PageNavigation;
+    mechanismViews: MechanismView[];
+    pageNavigation: PageNavigation;
     paginationContainer: PaginationContainer;
-    audioView:AudioView;
-    submitCallbacks:Reward[];
+    audioView: AudioView;
+    submitCallbacks: BaseReward[];
 
     constructor(public dialogId: string, public template: any, public configuration: Configuration, public context: any, public openCallback?: () => void,
-                public closeCallback?:() => void) {
+                public closeCallback?: () => void) {
         super(dialogId, template, context, openCallback, closeCallback);
         this.dialogContext = $.extend({}, this.dialogContext, this.configuration.getContext());
         this.initMechanismViews();
@@ -104,8 +104,8 @@ export class FeedbackDialogView extends DialogView {
         this.addEvents(this.dialogId, this.configuration);
     }
 
-    addSubmitCallback(submitCallback?:Reward) {
-        if(this.submitCallbacks == null)
+    addSubmitCallback(submitCallback?: BaseReward) {
+        if (this.submitCallbacks == null)
             this.submitCallbacks = [];
         this.submitCallbacks.push(submitCallback);
     }
@@ -115,7 +115,7 @@ export class FeedbackDialogView extends DialogView {
         this.paginationContainer = new PaginationContainer(jQuery('#' + this.dialogId + '.feedback-container .pages-container'), this.pageNavigation);
     }
 
-    addEvents(containerId, configuration:ConfigurationInterface) {
+    addEvents(containerId, configuration: ConfigurationInterface) {
         let myThis = this;
         let generalConfiguration = configuration.generalConfiguration;
         var container = $('#' + containerId);
@@ -193,11 +193,11 @@ export class FeedbackDialogView extends DialogView {
         }
     }
 
-    sendFeedback(feedbackService:FeedbackService, formData:any, generalConfiguration:GeneralConfiguration) {
+    sendFeedback(feedbackService: FeedbackService, formData: any, generalConfiguration: GeneralConfiguration) {
         var feedbackDialogView = this;
         var url = this.context.apiEndpointRepository + 'feedback_repository/' + this.context.lang + '/applications/' + this.context.applicationId + '/feedbacks/';
 
-        feedbackService.sendFeedback(url, formData, function(data) {
+        feedbackService.sendFeedback(url, formData, function (data) {
             if (generalConfiguration && generalConfiguration.getParameterValue('successDialog')) {
                 feedbackDialogView.discardFeedback();
                 feedbackDialogView.paginationContainer.showFirstPage();
@@ -220,14 +220,14 @@ export class FeedbackDialogView extends DialogView {
 
                 if (feedbackDialogView.submitCallbacks != null) {
                     for (let reward of feedbackDialogView.submitCallbacks) {
-
                         reward.onSubmitcomplete();
                     }
                 }
             }
+
             $('button.submit-feedback').prop('disabled', false);
             $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
-        }, function(error) {
+        }, function (error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
             $('button.submit-feedback').prop('disabled', false);
             $('button.submit-feedback').text($('button.submit-feedback').text().replace(/...$/, ''));
@@ -237,7 +237,7 @@ export class FeedbackDialogView extends DialogView {
     /**
      * Creates the multipart form data containing the data of the active mechanisms.
      */
-    prepareFormData(configuration:ConfigurationInterface, callback?:any) {
+    prepareFormData(configuration: ConfigurationInterface, callback?: any) {
         // TODO refactoring: the mechanism views should return their feedback data
         var dialogView = this;
         var formData = new FormData();
@@ -310,7 +310,7 @@ export class FeedbackDialogView extends DialogView {
         }
     };
 
-    initScreenshot(screenshotMechanism, containerId):ScreenshotView {
+    initScreenshot(screenshotMechanism, containerId): ScreenshotView {
         if (screenshotMechanism == null) {
             return;
         }

@@ -6,6 +6,7 @@ import {PullConfiguration} from './pull_configuration';
 import {Mechanism} from '../mechanisms/mechanism';
 import {ConfigurationInterface} from './configuration_interface';
 import {ElementSpecificPushConfiguration} from './element_specific_push_configuration';
+import {GamifiedFlowConfiguration} from "./gamified_flow_configuration";
 
 
 export class ConfigurationFactory {
@@ -16,16 +17,18 @@ export class ConfigurationFactory {
      * @returns ConfigurationInterface
      *  The mechanism object parsed from json.
      */
-    static createByData(data:any): PushConfiguration | PullConfiguration {
+    static createByData(data:any): PushConfiguration | PullConfiguration | GamifiedFlowConfiguration {
         if(!data.hasOwnProperty('type')) {
             return null;
         }
         var generalConfiguration:GeneralConfiguration = GeneralConfiguration.initByData(data.generalConfiguration);
         var mechanisms = [];
-        for(var mechanism of data.mechanisms) {
-            var mechanismObject:Mechanism = MechanismFactory.createByData(mechanism);
-            if(mechanismObject !== null) {
-                mechanisms.push(mechanismObject);
+        if(data.mechanisms != null) {
+            for (var mechanism of data.mechanisms) {
+                var mechanismObject: Mechanism = MechanismFactory.createByData(mechanism);
+                if (mechanismObject !== null) {
+                    mechanisms.push(mechanismObject);
+                }
             }
         }
 
@@ -35,7 +38,10 @@ export class ConfigurationFactory {
             return new PullConfiguration(data.id, mechanisms, generalConfiguration);
         } else if (data.type === configurationTypes.elementSpecificPush) {
             return new ElementSpecificPushConfiguration(data.id, mechanisms, generalConfiguration);
-        } else {
+        } else if (data.type === configurationTypes.gamifiedFlow) {
+            return new GamifiedFlowConfiguration(data.id,data.parameters,generalConfiguration);
+        }
+        else {
             return null;
         }
     }
