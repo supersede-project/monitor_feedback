@@ -764,6 +764,341 @@
             }
           }
         ]
+      },
+      {
+        "id": 1,
+        "type": "ELEMENT_SPECIFIC_PUSH",
+        "userGroup": {
+          "id": 1,
+          "name": "Group of motivated users",
+          "users": [
+            {
+              "id": 1,
+              "name": "U0239402342034"
+            },
+            {
+              "id": 2,
+              "name": "U2304923492224"
+            },
+            {
+              "id": 3,
+              "name": "U8239820392403"
+            }
+          ]
+        },
+        "generalConfiguration": {
+          "parameters": [
+            {
+              "id": 1,
+              "key": "baloonTemplate",
+              "value": "default"
+            },
+            {
+              "id": 2,
+              "key": "element",
+              "value": ".householdMenu"
+            },
+            {
+              "id": 3,
+              "key": "autoshow",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "position",
+              "value": "left bottom"
+            }
+          ]
+        },
+        "mechanisms": [
+          {
+            "id": 1,
+            "type": "TEXT_TYPE",
+            "active": true,
+            "order": 1,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "maxLength",
+                "value": 200
+              },
+              {
+                "key": "title",
+                "value": "Feedback"
+              },
+              {
+                "key": "hint",
+                "value": "Please enter your feedback"
+              },
+              {
+                "key": "label",
+                "value": "Please write about your problem"
+              },
+              {
+                "key": "labelPositioning",
+                "value": "left"
+              },
+              {
+                "key": "labelColor",
+                "value": "#353535"
+              },
+              {
+                "key": "labelFontSize",
+                "value": 15
+              },
+              {
+                "key": "textareaFontColor",
+                "value": "#7A7A7A"
+              },
+              {
+                "key": "mandatory",
+                "value": 1
+              },
+              {
+                "key": "mandatoryReminder",
+                "value": "Please fill in the text field"
+              },
+              {
+                "key": "undoEnabled",
+                "value": 1
+              },
+              {
+                "key": "undoSteps",
+                "value": 1
+              },
+              {
+                "key": "clearInput",
+                "value": 0
+              },
+              {
+                "key": "borderWidth",
+                "value": 2
+              },
+              {
+                "key": "borderColor",
+                "value": "#000000"
+              },
+              {
+                "key": "fieldWidth",
+                "value": 200
+              },
+              {
+                "key": "fieldHeight",
+                "value": 50
+              },
+              {
+                "key": "fieldFontSize",
+                "value": 13
+              },
+              {
+                "key": "fieldFontType",
+                "value": "italic"
+              },
+              {
+                "key": "fieldTextAlignment",
+                "value": "left"
+              },
+              {
+                "key": "fieldBackgroundColor",
+                "value": "#ffffff"
+              },
+              {
+                "key": "maxLengthVisible",
+                "value": 1
+              },
+              {
+                "key": "validationRegex",
+                "value": "."
+              },
+              {
+                "key": "validateOnSkip",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "id": 222,
+            "type": "ATTACHMENT_TYPE",
+            "active": true,
+            "order": 3,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "You can also attach some files to your feedback"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "type": "AUDIO_TYPE",
+            "active": true,
+            "order": 2,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "maxTime",
+                "value": 30,
+                "defaultValue": 30,
+                "editableByUser": false
+              },
+              {
+                "key": "title",
+                "value": "Please record an audio to tell us about your feedback"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "type": "SCREENSHOT_TYPE",
+            "active": true,
+            "order": 3,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "Title for screenshot feedback"
+              },
+              {
+                "key": "defaultPicture",
+                "value": "lastScreenshot",
+                "defaultValue": "noImage",
+                "editableByUser": true
+              },
+              {
+                "key": "autoTake",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "type": "RATING_TYPE",
+            "active": true,
+            "order": 2,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "Rate your user experience on this page"
+              },
+              {
+                "key": "ratingIcon",
+                "value": "star"
+              },
+              {
+                "key": "maxRating",
+                "value": 5
+              },
+              {
+                "key": "defaultRating",
+                "value": 3,
+                "defaultValue": 0,
+                "editableByUser": false
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "type": "CATEGORY_TYPE",
+            "active": false,
+            "order": 3,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "How likely are you to recommend this website to your friends? (1 = not very likely, 5 = very likely)"
+              },
+              {
+                "key": "ownAllowed",
+                "value": 1
+              },
+              {
+                "key": "ownLabel",
+                "value": "Other:"
+              },
+              {
+                "key": "multiple",
+                "value": 0
+              },
+              {
+                "key": "breakAfterOption",
+                "value": 0
+              },
+              {
+                "key": "options",
+                "value": [
+                  {
+                    "key": "1",
+                    "value": "1"
+                  },
+                  {
+                    "key": "2",
+                    "value": "2"
+                  },
+                  {
+                    "key": "3",
+                    "value": "3"
+                  },
+                  {
+                    "key": "4",
+                    "value": "4"
+                  },
+                  {
+                    "key": "5",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 991,
+            "type": "CATEGORY_TYPE",
+            "active": true,
+            "order": 3,
+            "canBeActivated": false,
+            "parameters": [
+              {
+                "key": "title",
+                "value": "Which feature should we work on next?"
+              },
+              {
+                "key": "ownAllowed",
+                "value": 1
+              },
+              {
+                "key": "ownLabel",
+                "value": "Other:"
+              },
+              {
+                "key": "multiple",
+                "value": 0
+              },
+              {
+                "key": "breakAfterOption",
+                "value": 0
+              },
+              {
+                "key": "options",
+                "value": [
+                  {
+                    "key": "FEATURE_1",
+                    "value": "Twitter Login"
+                  },
+                  {
+                    "key": "FEATURE_2",
+                    "value": "Google Login"
+                  },
+                  {
+                    "key": "FEATURE_3",
+                    "value": "Registration"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
