@@ -15,7 +15,7 @@ It provides the following features:
 
 # Start static application
 
-1. npm install -g webpack 
+1. npm install -g webpack gulp-cli typescript
 2. Clone project to your local machine
 3. Install node modules by executing "npm install"
 4. Execute command "gulp build.dev" to compile and build project
