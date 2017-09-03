@@ -59,33 +59,9 @@ export class GamifiedFeedback {
                     }
                 },
                 reward: {
-                    name: 'gamified-reward-qrcode',
+                    name: 'gamified-reward-badges',
                     config: {
-                        data: [
-                            "http://www.google.ch",
-                            "http://www.20min.ch"
-                        ]
-                    }
-                }
-            },
-            {
-                id: 2,
-                trigger: {
-                    name: 'gamified-trigger-page-visit',
-                    config: {
-                        numberOfPageVisits: 5
-                    }
-                },
-                affordance: {
-                    name: 'gamified-affordance-paper-plane-feedy',
-                    config: {
-                        targetElementId: "feedbackEntryPoint"
-                    }
-                },
-                reward: {
-                    name: 'gamified-reward-image',
-                    config: {
-                        imageUrl: 'app/assets/images/gamified/feedy_paperplaned.gif'
+                        points: 10
                     }
                 }
             }
