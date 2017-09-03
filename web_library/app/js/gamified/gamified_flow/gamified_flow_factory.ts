@@ -14,6 +14,7 @@ import {BaseFeedbackForm} from "./flow_element/feedback_form/base_feedback_form"
 import {BaseReward} from "./flow_element/reward/base_reward";
 import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_feedy_affordance";
 import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
+import {BadgeReward} from "./flow_element/reward/badge_reward";
 import {EventTrigger} from "./flow_element/trigger/event_trigger";
 import {BadgeReward} from "./flow_element/reward/badge_reward";
 import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
