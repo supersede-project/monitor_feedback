@@ -67,6 +67,7 @@
     -->
     <link rel="stylesheet" href="/dist/jqueryui/jquery-ui.min.css"/>
     <link rel="stylesheet" href="/dist/main.min.css"/>
+    <link rel="stylesheet" href="app/assets/gamified/gamified-css.css"/>
 </head>
 
   <body class="co2online secure cmd_content action_bereichePage">
@@ -306,6 +307,30 @@
 
 
         </nav>
+      </div>
+
+      <button id="myBtn">Open Modal</button>
+
+
+      <!-- Modal content -->
+      <div id="gamified-modal" style="display:none; z-index:1000;">
+        <div id="gamified-modal-content">
+
+          <div id="gamified-modal-header">
+            <span id="gamified-modal-close">&times;</span>
+            <h2>Badges Reward</h2>
+          </div>
+
+          <div id="gamified-modal-body">
+            <p>Some text in the Modal Body</p>
+            <p>Some other text...</p>
+          </div>
+
+          <div id="gamified-modal-footer">
+            <h3>Be a hero, send Feedback</h3>
+          </div>
+
+        </div>
       </div>
 
 
