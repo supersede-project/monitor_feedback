@@ -23,9 +23,7 @@ export class GamifiedFeedback {
         return this.feedbackApp;
     }
 
-    // TODO CHANGE FLOW SRC TO APP_MOCK
     private loadGamifiedFlow() {
-        // let gamifiedFlowConfig = this.getGamifiedFlowConfigs();
         let gamifiedFlowConfig = this.feedbackApp.application.getGamifiedFlowConfigurations();
         console.log(gamifiedFlowConfig);
         if(gamifiedFlowConfig != null) {
@@ -38,33 +36,5 @@ export class GamifiedFeedback {
             }
         }
         console.log(this.gamifiedFlows);
-    }
-
-    private loadDummyFlowConfig() {
-        return [
-            {
-                id: 1,
-                trigger: {
-                    name: 'gamified-trigger-mouseover',
-                    config: {
-                        elementId: "feedbackEntryPoint"
-                    }
-                },
-                affordance: {
-                    name: 'gamified-affordance-change-button-text',
-                    config: {
-                        buttonId: "feedbackEntryPoint",
-                        initButtonText: "Be a hero",
-                        triggeredText: "Give Feedback"
-                    }
-                },
-                reward: {
-                    name: 'gamified-reward-badges',
-                    config: {
-                        points: 10
-                    }
-                }
-            }
-        ];
     }
 }
