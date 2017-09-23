@@ -14,6 +14,7 @@ import {BaseFeedbackForm} from "./flow_element/feedback_form/base_feedback_form"
 import {BaseReward} from "./flow_element/reward/base_reward";
 import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_feedy_affordance";
 import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
+import {EventTrigger} from "./flow_element/trigger/event_trigger";
 import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
 /**
  * Created by rb25 on 25.04.2017.
@@ -30,6 +31,7 @@ export class GamifiedFlowFactory {
 
     private TRIGGER_PAGE_VISIT = 'gamified-trigger-page-visit';
     private TRIGGER_MOUSE_OVER = 'gamified-trigger-mouseover';
+    private TRIGGER_EVENT = 'gamified-trigger-event';
 
     private gamifiedFeedback: GamifiedFeedback;
 
@@ -55,6 +57,9 @@ export class GamifiedFlowFactory {
             }
             case this.TRIGGER_MOUSE_OVER: {
                 return new MouseOverTrigger(this.gamifiedFeedback, flow.id, flow.trigger.config);
+            }
+            case this.TRIGGER_EVENT: {
+                return new EventTrigger(this.gamifiedFeedback, flow.id, flow.trigger.config);
             }
             default: {
                 return null;
