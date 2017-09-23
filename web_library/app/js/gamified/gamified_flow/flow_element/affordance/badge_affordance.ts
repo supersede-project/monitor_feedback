@@ -7,6 +7,7 @@ import {BaseAffordance} from "./base_affordancce";
 export class BadgeAffordance extends BaseAffordance {
 
     private badges = [];
+    private GAMIFIED_RESOURCE_BADGES_URL = "app/assets/gamified/badges/";
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
@@ -15,7 +16,6 @@ export class BadgeAffordance extends BaseAffordance {
     }
 
     configureAffordance() {
-        this.modalDialog();
         this.badges = this.getFlowElementConfig().badges;
     }
 
@@ -27,14 +27,14 @@ export class BadgeAffordance extends BaseAffordance {
     }
 
     executeAffordance(event: CustomEvent) {
-        let gamifiedBadgesResourceUrl = "app/assets/gamified/badges/";
+        this.modalDialogConfig();
         let totalPoints = this.mockedBackendRestCallToRetrieveSpcificUserPoints();
         let modalBody = $("#gamified-modal-body");
         modalBody.empty();
 
         for (let i = 0; this.badges.length; i++) {
             let badge = this.badges[i];
-            let badgeUrl = gamifiedBadgesResourceUrl + badge.imageUrl;
+            let badgeUrl = this.GAMIFIED_RESOURCE_BADGES_URL + badge.imageUrl;
             if (totalPoints >= badge.points) {
                 let badgeHtml = '<div><img class="gamified-modal-badge" src="' + badgeUrl +
                     '"><span <img class="gamified-modal-text" > ' + badge.text + ' </span></div>';
@@ -47,14 +47,11 @@ export class BadgeAffordance extends BaseAffordance {
         return 70;
     }
 
-    modalDialog() {
+    modalDialogConfig() {
         let modal = document.getElementById('gamified-modal');
-        let btn = document.getElementById("myBtn");
         let span = document.getElementById("gamified-modal-close");
 
-        btn.onclick = function () {
-            modal.style.display = "block";
-        };
+        modal.style.display = "block";
 
         span.onclick = function () {
             modal.style.display = "none";
