@@ -6,6 +6,8 @@ import {BaseAffordance} from "./base_affordancce";
 
 export class BadgeAffordance extends BaseAffordance {
 
+    private badges = [];
+
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
         this.configureAffordance();
@@ -14,6 +16,7 @@ export class BadgeAffordance extends BaseAffordance {
 
     configureAffordance() {
         this.modalDialog();
+        this.badges = this.getFlowElementConfig().badges;
     }
 
     addTriggerListener() {
@@ -24,32 +27,24 @@ export class BadgeAffordance extends BaseAffordance {
     }
 
     executeAffordance(event: CustomEvent) {
-        /*
-         mabru show badges
-         1. check make rest call to check how many points the user has
-         2. load badges and config that show the fuckn badges
-         3. show badges on dialog that is displayed. the user has to click on it to close the dialog.
-
-         */
-
+        let gamifiedBadgesResourceUrl = "app/assets/gamified/badges/";
         let totalPoints = this.mockedBackendRestCallToRetrieveSpcificUserPoints();
-        let x = document.createElement("IMG");
-        x.setAttribute("src", "app/assets/images/gamified/badges/ba_scatch_" + totalPoints);
-        x.setAttribute("width", "200");
-        x.setAttribute("height", "200");
-        document.body.appendChild(x);
+        let modalBody = $("#gamified-modal-body");
+        modalBody.empty();
 
-        /**
-         *
-         * this.button[0].text = this.getFlowElementConfig().text;
-         this.button.unbind('mouseover').unbind('mouseout');
-         */
-
-
+        for (let i = 0; this.badges.length; i++) {
+            let badge = this.badges[i];
+            let badgeUrl = gamifiedBadgesResourceUrl + badge.imageUrl;
+            if (totalPoints >= badge.points) {
+                let badgeHtml = '<div><img class="gamified-modal-badge" src="' + badgeUrl +
+                    '"><span <img class="gamified-modal-text" > ' + badge.text + ' </span></div>';
+                modalBody.append(badgeHtml);
+            }
+        }
     }
 
     mockedBackendRestCallToRetrieveSpcificUserPoints() {
-        return 1;
+        return 70;
     }
 
     modalDialog() {
