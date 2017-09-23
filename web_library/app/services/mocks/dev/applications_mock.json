@@ -1340,11 +1340,28 @@
               }
             },
             "affordance": {
-              "name": "gamified-affordance-change-button-text",
+              "name": "gamified-affordance-badge-reward",
               "config": {
-                "buttonId": "feedbackEntryPoint",
-                "initButtonText": "Be a hero",
-                "triggeredText": "Give Feedback"
+                "badges": [
+                  {
+                    "id": 1,
+                    "points": 20,
+                    "imageUrl": "ba_scatch_1.png",
+                    "text": "Good job!"
+                  },
+                  {
+                    "id": 2,
+                    "points": 50,
+                    "imageUrl": "ba_scatch_3.png",
+                    "text": "Amazing work!"
+                  },
+                  {
+                    "id": 3,
+                    "points": 100,
+                    "imageUrl": "ba_scatch_2.png",
+                    "text": "Quality Feedback!"
+                  }
+                ]
               }
             },
             "reward": {

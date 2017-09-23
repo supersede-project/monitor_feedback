@@ -1,3 +1,13 @@
+.gamified-modal-badge {
+    border-radius: 100px;
+    width: 100px;
+}
+
+.gamified-modal-text {
+    font-size: xx-large;
+    color: #5cb85c;
+}
+
 #gamified-modal {
     z-index: 1000;
 }
@@ -32,9 +42,10 @@
     animation-duration: 0.4s
 }
 
-#gamified-modal-close {
+#gamified-modal-close, #gamified-modal-close:link, #gamified-modal-close:visited {
     float: right;
     font-size: xx-large;
+    color: white;
 }
 
 @-webkit-keyframes animatetop {
