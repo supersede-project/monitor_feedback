@@ -27,20 +27,26 @@ export class BadgeAffordance extends BaseAffordance {
     }
 
     executeAffordance(event: CustomEvent) {
+        this.appendModalHtml();
         this.modalDialogConfig();
+
         let totalPoints = this.mockedBackendRestCallToRetrieveSpcificUserPoints();
         let modalBody = $("#gamified-modal-body");
         modalBody.empty();
 
         for (let i = 0; this.badges.length; i++) {
             let badge = this.badges[i];
+            console.info(badge.imageUrl);
             let badgeUrl = this.GAMIFIED_RESOURCE_BADGES_URL + badge.imageUrl;
+            console.info(badgeUrl);
             if (totalPoints >= badge.points) {
                 let badgeHtml = '<div><img class="gamified-modal-badge" src="' + badgeUrl +
                     '"><span <img class="gamified-modal-text" > ' + badge.text + ' </span></div>';
                 modalBody.append(badgeHtml);
             }
         }
+
+
     }
 
     mockedBackendRestCallToRetrieveSpcificUserPoints() {
@@ -62,5 +68,20 @@ export class BadgeAffordance extends BaseAffordance {
                 modal.style.display = "none";
             }
         }
+    }
+
+    appendModalHtml() {
+        let modalBody = $("body");
+        let modalHtml =
+            '<div id="gamified-modal">' +
+            '<div id="gamified-modal-content">' +
+            '<div id="gamified-modal-header">' +
+            '<a id="gamified-modal-close">&times;</a>' +
+            '<h2>Badges Reward</h2>' +
+            '</div><div id="gamified-modal-body"></div>' +
+            '<div id="gamified-modal-footer">' +
+            '<h3>Be a hero, send Feedback</h3>' +
+            '</div></div></div>';
+        modalBody.append(modalHtml);
     }
 }
