@@ -10,6 +10,10 @@
 
 #gamified-modal {
     display: none;
+    position: absolute;
+    top: 50px;
+    width: 60%;
+    margin: 0 20%;
     z-index: 1000;
 }
 
