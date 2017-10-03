@@ -16,6 +16,7 @@ import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_f
 import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
 import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
 import {EventTrigger} from "./flow_element/trigger/event_trigger";
+import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
 /**
  * Created by rb25 on 25.04.2017.
  */
