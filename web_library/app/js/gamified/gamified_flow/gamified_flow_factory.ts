@@ -14,7 +14,9 @@ import {BaseFeedbackForm} from "./flow_element/feedback_form/base_feedback_form"
 import {BaseReward} from "./flow_element/reward/base_reward";
 import {PaperPlaneFeedyAffordance} from "./flow_element/affordance/paper_plane_feedy_affordance";
 import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
+import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
 import {EventTrigger} from "./flow_element/trigger/event_trigger";
+import {BadgeAffordance} from "./flow_element/affordance/badge_affordance";
 /**
  * Created by rb25 on 25.04.2017.
  */
@@ -26,6 +28,7 @@ export class GamifiedFlowFactory {
 
     private AFFORDANCE_CHANGE_BUTTON_TEXT = 'gamified-affordance-change-button-text';
     private AFFORDANCE_PAPER_PLANE_FEEDY = 'gamified-affordance-paper-plane-feedy';
+    private AFFORDANCE_BADGE_REWARD = 'gamified-affordance-badge-reward';
 
     private TRIGGER_PAGE_VISIT = 'gamified-trigger-page-visit';
     private TRIGGER_MOUSE_OVER = 'gamified-trigger-mouseover';
@@ -75,6 +78,9 @@ export class GamifiedFlowFactory {
             }
             case this.AFFORDANCE_PAPER_PLANE_FEEDY: {
                 return new PaperPlaneFeedyAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config)
+            }
+            case this.AFFORDANCE_BADGE_REWARD: {
+                return new BadgeAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config);
             }
             default: {
                 return null;
