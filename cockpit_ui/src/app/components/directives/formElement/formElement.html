@@ -1,0 +1,62 @@
+<div class="cp-form-element-wrapper container-fluid">
+  <!-- TOOLBAR -->
+  <ng-transclude></ng-transclude>
+
+  <!-- TEXT -->
+  <div class="form-group" ng-if="vm.data.type ==='text'">
+    <label>{{vm.data.title}}</label>
+    <textarea class="form-control cp-form-text-area"></textarea>
+  </div>
+
+  <!-- CATEGORY -->
+  <div class="form-group" ng-if="vm.data.type ==='category'">
+    <label>{{vm.data.title}}</label>
+    <select class="form-control">
+      <option ng-if="vm.getConf('emptyOption')" value=""></option>
+      <option ng-if="vm.getConf('noneOption')" value="none">None</option>
+      <option ng-repeat="opt in vm.getConf('optionsMap')" value="{{opt}}">{{opt.label}}</option>
+    </select>
+  </div>
+
+  <!-- SCREENSHOT -->
+  <div class="form-group" ng-if="vm.data.type ==='screenshot'">
+    <label>{{vm.data.title}}</label>
+    <!-- TODO: Figure out actual content display-->
+    {{vm.data}}
+  </div>
+
+  <!-- SELECTION -->
+  <div class="form-group" ng-if="vm.data.type ==='select'">
+    <label>{{vm.data.title}}</label><br ng-if="!vm.getConf('inline')">
+    <div class="btn-group" ng-class="vm.getConf('inline') ? 'pull-right' : ''">
+      <label class="btn btn-primary" ng-if="vm.getConf('noneOption')" ng-model="vm.radioModel" uib-btn-radio="'none'" >None</label>
+      <label class="btn btn-primary" ng-model="vm.radioModel" ng-repeat="opt in vm.getConf('optionsMap')" uib-btn-radio="opt.value" >{{opt.label}}</label>
+    </div>
+  </div>
+
+  <!-- RATING -->
+  <div class="form-group" ng-if="vm.data.type ==='rating'">
+    <label>{{vm.data.title}}</label><br ng-if="!vm.getConf('inline')">
+    <div ng-init="vm.ratingModel = vm.getConf('initialValue') || 0" ng-class="vm.getConf('inline') ? 'pull-right' : ''" ng-style="{'font-size': vm.getConf('iconSize') + 'px'}" >
+      <span uib-rating ng-model="vm.ratingModel" max="vm.getConf('maxRating')" state-on="vm.getConf('iconActive')" state-off="vm.getConf('iconInactive')" aria-labelledby="custom-icons-1"></span>
+    </div>
+  </div>
+
+  <!-- ATTACHMENT -->
+  <div class="form-group" ng-if="vm.data.type ==='attachment'">
+    <label>{{vm.data.title}}</label>
+    <!-- TODO: Figure out actual content display-->
+    {{vm.data}}
+  </div>
+
+  <!-- Audio -->
+  <div class="form-group" ng-if="vm.data.type ==='audio'">
+    <label>{{vm.data.title}}</label>
+    <!-- TODO: Figure out actual content display-->
+    {{vm.data}}
+  </div>
+
+
+
+
+</div>

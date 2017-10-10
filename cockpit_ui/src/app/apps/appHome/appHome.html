@@ -1,0 +1,48 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- PALETTE PLACEHOLDER -->
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <!-- PALETTE TODO:Maybe some contextual information here? if not we cant just delete this ssection-->
+    <div class="col-md-3 tab-sheet container-fluid" >
+
+      <!-- TODO: MAYBE SHOW ALERT / MESSAGES HERE? -->
+    </div>
+
+    <div class="col-md-6" >
+      <div class="container-fluid sheet">
+      <div class="row ">
+        <div class="col-md-12" >
+          <form ng-submit="appHome.save()">
+            <div class="form-group">
+              <label>Name</label>
+              <input class="form-control" required ng-model="appHome.app.name"
+              placeholder="Name">
+            </div>
+            <div class="form-group">
+              <label>ID</label>
+              <input class="form-control" disabled ng-model="appHome.app.unid">
+            </div>
+            <div class="form-group">
+              <label>URL</label>
+              <input class="form-control" type="url" required ng-model="appHome.app.url"
+              placeholder="http://someurl.com">
+            </div>
+            <button type="submit" class="btn btn-success" title="Save">
+              <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <div class="col-md-3 tab-sheet container-fluid " style="right: 0px;">
+
+    </div>
+  </div>
+</div>

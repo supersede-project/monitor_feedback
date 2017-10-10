@@ -1,0 +1,35 @@
+#cp-form-designer-container > .row{
+  margin-bottom: 15px;
+}
+
+.cp-draggable-helper {
+  z-index: 10000;
+}
+
+#cp-form-designer-container {
+  min-height: 400px;
+}
+
+
+.cp-element-palette-item {
+    border-radius: 4px;
+    display: block;
+    padding: 10px 15px;
+    background-color: #337ab7;
+    margin: 5px auto;
+    cursor:pointer;
+    width: 95%;
+    min-width: 200px;
+    max-width: 230px;
+    text-align: center;
+    color: white;
+}
+
+.cp-form-drop-point {
+  background-color: #337AB7;
+  text-align: center;
+  line-height: 100px;
+  font-size: 25px;
+  font-weight: bold;
+  color: white;
+}

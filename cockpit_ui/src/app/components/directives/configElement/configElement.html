@@ -1,0 +1,91 @@
+<!-- iconSizeChooser -->
+<div class="container-fluid form-group" ng-if="vm.data.type === 'iconSizeChooser'">
+  <label>{{vm.data.label}}</label>
+  <div class="btn-group pull-right">
+      <label class="btn glyphicon glyphicon-chevron-down" ng-click="vm.binding.value= vm.binding.value-2;" style="border: 1px solid #CECECE"> </label>
+      <label class="btn glyphicon glyphicon-chevron-up" ng-click="vm.binding.value= vm.binding.value+2;" style="border: 1px solid #CECECE"> </label>
+      <label class="btn glyphicon glyphicon-ok-sign" ng-style="{'font-size': vm.binding.value + 'px'}"> </label>
+  </div>
+</div>
+
+<!-- iconChooser -->
+<div class="container-fluid form-group" ng-if="vm.data.type === 'iconChooser'">
+    <label>{{vm.data.label}}</label>
+    <div class="btn-group pull-right">
+        <label class="btn glyphicon" ng-model="vm.binding.value" ng-class="option.name" ng-repeat="option in vm.data.options" uib-btn-radio="option.name"></label>
+    </div>
+</div>
+
+<!-- CHECKBOX -->
+<div class="container-fluid" ng-if="vm.data.type === 'checkbox'">
+  <label>{{vm.data.label}}</label>
+  <button type="button" class="btn pull-right" ng-class="vm.binding.value ? 'btn-success' : ''" ng-model="vm.binding.value" uib-btn-checkbox >
+    <span ng-if="vm.binding.value" class="glyphicon glyphicon-ok"></span>
+    <!-- keeps button size without icon -->
+    <span ng-if="!vm.binding.value" class="glyphicon">&nbsp;</span>
+  </button>
+</div>
+
+<!-- INPUTNUM -->
+<div class="container-fluid form-group" ng-if="vm.data.type === 'inputNum'">
+  <label>{{vm.data.label}}</label>
+  <button type="button" class="btn pull-right" ng-click="vm.binding.value = 1" ng-if="vm.binding.value < 1 || vm.binding.value == null">
+    <span class="glyphicon glyphicon-ok"></span>
+  </button>
+  <input ng-if="vm.binding.value > 0 && vm.binding.value != null" class="form-control" ng-model="vm.binding.value" type="number"/>
+</div>
+
+<!-- INPUT -->
+<div class="container-fluid form-group" ng-if="vm.data.type === 'input'">
+  <label>{{vm.data.label}}</label>
+  <input class="form-control" ng-model="vm.binding.value" type="text"/>
+</div>
+
+<!-- RADIO -->
+<div class="container-fluid form-group" ng-if="vm.data.type === 'radio'">
+  <label>{{vm.data.label}}</label>
+  <div class="btn-group pull-right">
+      <label class="btn" ng-class="vm.binding.value === option.name ? 'btn-success' : ''" ng-model="vm.binding.value" ng-repeat="option in vm.data.options" uib-btn-radio="option.name">{{option.label}}</label>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="form-group" ng-if="vm.data.type === 'map'">
+  <label style="margin-left: 17px;">{{vm.data.label}}</label>
+  <ul class="list-group">
+    <li class="list-group-item" ng-repeat="option in vm.binding.value">
+      <div class="row">
+        <div class="col-md-6">
+          <label style="margin-left: 17px;">{{option.label}}</label>
+        </div>
+        <div class="col-md-4">
+            <label style="margin-left: 17px;">{{option.value}}</label>
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-danger" ng-click="vm.removeEntry($index)">
+            <span class="glyphicon glyphicon-minus"></span>
+          </button>
+        </div>
+      </div>
+    </li>
+    <li class="list-group-item">
+      <div class="row">
+        <div class="col-md-6">
+          <input class="form-control" ng-model="vm.newLabel" placeholder="Label" type="text"/>
+        </div>
+        <div class="col-md-4">
+          <input class="form-control" ng-model="vm.newValue" placeholder="Value" type="text"/>
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-success" ng-click="vm.addEntry()">
+            <span class="glyphicon glyphicon-plus"></span>
+          </button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+
+<!-- element spacer in ng-repeat -->
+<hr>

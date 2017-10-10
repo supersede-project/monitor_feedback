@@ -1,0 +1,38 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- PALETTE PLACEHOLDER -->
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <!-- PALETTE TODO:Maybe some contextual information here? if not we cant just delete this ssection-->
+    <div class="col-md-3 tab-sheet container-fluid" >
+
+      <!-- TODO: MAYBE SHOW ALERT / MESSAGES HERE? -->
+    </div>
+
+    <div class="col-md-6" >
+      <div class="container-fluid sheet">
+      <div class="row ">
+        <!-- VERSIONING -->
+        <div class="col-md-12" >
+          <ul class="list-group" id="cp-app-list-container">
+            <li class="list-group-item" ng-repeat="app in appList.apps" ui-sref="app.home({appid: app.unid})">
+              {{app.name}}
+            </li>
+            <li class="list-group-item text-center" ng-click="appList.createApp()">
+              <i class="glyphicon glyphicon-plus"></i>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <div class="col-md-3 tab-sheet container-fluid " style="right: 0px;">
+
+    </div>
+  </div>
+</div>

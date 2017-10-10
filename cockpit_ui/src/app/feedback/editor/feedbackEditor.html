@@ -1,0 +1,60 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- PALETTE PLACEHOLDER -->
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <!-- PALETTE TODO:Maybe some contextual information here? if not we cant just delete this ssection-->
+    <div class="col-md-3 sheet tab-sheet container-fluid" >
+      <div class="row">
+        <div class="col-md-12">
+          ASSEMBLE PROPERTIES OF FEEDBACK HERE<br>
+          -> Tabs again -> History! -> Versioning?
+          <br>
+          ACTIONS?!?!
+      </div>
+    </div>
+    <!-- PALETTE ACTIONS -->
+    <div class="row">
+      <div class="col-md-12  tab-sheet-content">
+          <button type="button" class="btn btn-success" title="Save" ng-click="feedback.save()">
+            <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-danger" title="Remove" ng-click="feedback.remove()">
+            <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-primary" title="Exit" ng-click="feedback.exit()">
+            <span class="glyphicon glyphicon-share-alt" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <!-- TODO: MAYBE SHOW ALERT / MESSAGES HERE? -->
+    </div>
+
+    <div class="col-md-6" >
+      <div class="container-fluid sheet">
+        <div class="row ">
+          <!-- VERSIONING -->
+          <div class="col-md-12" >
+            <h2 style="margin-top:0px;">Triggers</h2>
+            <cp-trigger-editor data="feedback.design.triggers"></cp-trigger-editor>
+          </div>
+          <div class="col-md-12" >
+            <h2 style="margin-top:0px;">Control</h2>
+            <cp-control-editor binding="feedback.design.control"></cp-control-editor>
+          </div>
+          <div class="col-md-12" >
+            FORM
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+    </div>
+    <div class="col-md-3 tab-sheet container-fluid " style="right: 0px;">
+
+    </div>
+  </div>
+</div>

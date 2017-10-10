@@ -1,0 +1,44 @@
+<nav class="navbar navbar-default" ng-if="!vm.isActive('login')">
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" ui-sref="home">Cockpit?</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse"  id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav" ng-if="!vm.stateIncludes('app')">
+        <li ng-class="{'active': vm.isActive('home')}"><a ui-sref="home" >Home</a></li>
+        <li ng-class="{'active': vm.stateIncludes('applist')}"><a ui-sref="applist" >Applications</a></li>
+      </ul>
+
+      <ul class="nav navbar-nav" ng-if="!vm.isActive('app.list') && vm.stateIncludes('app')" style="border-left: 1px solid #CECECE">
+        <li><a ui-sref="home" class="glyphicon glyphicon-menu-left"></a></li>
+        <li ng-class="{'active': vm.isActive('app.home')}"><a ui-sref="app.home" >Application</a></li>
+        <li ng-class="{'active': vm.isActive('app.feedbackEditor') || vm.isActive('app.feedbackList')}"><a ui-sref="app.feedbackList">Feedback</a></li>
+        <li ng-class="{'active': vm.isActive('app.formEditor') || vm.isActive('app.formList')}"><a ui-sref="app.formList">Form</a></li>
+      </ul>
+
+
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="http://ec2-54-175-37-30.compute-1.amazonaws.com/examples/orchestrator_gui/src/index.html">Reference</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Action</a></li>
+            <li><a href="#">Another action</a></li>
+            <li><a href="#">Something else here</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="#">Separated link</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>

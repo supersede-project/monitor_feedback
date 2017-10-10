@@ -1,0 +1,87 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- PALETTE PLACEHOLDER -->
+    <div class="col-md-3">
+      <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
+      <button ng-if="form.preview" class="btn btn-danger" ng-click="form.preview = !form.preview" title="Preview Mode" style="margin-top: 25px;">
+          <span class="glyphicon glyphicon-eye-close"></span>
+      </button>
+    </div>
+    <!-- PALETTE -->
+    <div class="col-md-3 sheet tab-sheet container-fluid" ng-if="!form.preview">
+        <!-- PALETTE CONTENTS -->
+        <div class="row">
+          <div class="col-md-12">
+            <button class="btn pull-right" ng-if="!form.preview" ng-click="form.preview = !form.preview" title="Preview Mode">
+                <span class="glyphicon glyphicon-eye-open"></span>
+            </button>
+            <uib-tabset active="form.activeTab" type="pills">
+              <uib-tab index="0" heading="Static title" select="form.activate(0)">
+                <uib-tab-heading>
+                  Style
+                </uib-tab-heading>
+                  <div class="col-md-12 tab-sheet-content">
+                    <ng-form>
+                      <div class="form-group">
+                        <label>Title</label>
+                        <input class="form-control" ng-required ng-model="form.general.title"
+                        placeholder="{{form.general.title}}">
+                      </div>
+                      <div class="form-group">
+                        <label>Submit Text</label>
+                        <input class="form-control" ng-required ng-model="form.general['submit-text']"
+                        placeholder="{{form.general['submit-text']}}">
+                      </div>
+                      <div class="form-group">
+                        <label>Font</label>
+                        <select class="form-control" ng-model="form.general.font">
+                          <option ng-repeat="opt in form.getAvailableFonts()" value="{{opt}}"> {{opt}}</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputFile">Font Color</label>
+                        <color-picker ng-model="form.general.color" options="form.colorPickerOptions"></color-picker>
+                      </div>
+                      <div class="form-group">
+                        <label>Font Size</label>
+                          <input class="form-control" type="number" ng-required ng-model="form.general['font-size']"
+                          placeholder="{{form.general['font-size']}}">
+                      </div>
+                    </ng-form>
+                  </div>
+              </uib-tab>
+              <uib-tab index="1"  select="form.activate(1)">
+                <uib-tab-heading>Elements</uib-tab-heading>
+                <div class="col-md-12 tab-sheet-content">
+                    <div id="fb-element-palette" class="col-md-12">
+                      <div role="presentation" class="cp-element-palette-item" ng-repeat="element in form.elementModels"
+                      cp-draggable-data="{{element}}" cp-draggable>
+                        {{element.label}}
+                      </div>
+                    </div>
+                  </div>
+              </uib-tab>
+            </uib-tabset>
+        </div>
+      </div>
+      <!-- PALETTE ACTIONS -->
+      <div class="row">
+        <div class="col-md-12  tab-sheet-content">
+            <button type="button" class="btn btn-success" title="Save" ng-click="form.save()">
+              <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn btn-danger" title="Remove" ng-click="form.remove()">
+              <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn btn-primary" title="Exit" ng-click="form.exit()">
+              <span class="glyphicon glyphicon-share-alt" aria-hidden="true"></span>
+            </button>
+        </div>
+      </div>
+      <!-- TODO: MAYBE SHOW ALERT / MESSAGES HERE? -->
+    </div>
+    <div class="col-md-9">
+      <cp-form-designer preview="form.preview" data="form.design"></cp-form-designer>
+    </div>
+  </div>
+</div>

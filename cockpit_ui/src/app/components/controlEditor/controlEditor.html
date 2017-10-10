@@ -1,0 +1,37 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="btn-group">
+          <label class="btn btn-primary" ng-model="vm.binding.type" ng-repeat="def in vm.definitions" uib-btn-radio="def.type" ng-change="vm.changeType(def)">{{def.label}}</label>
+      </div>
+      <!-- BUTTON & HEROBUTTON -->
+      <div class="form-group" ng-if="vm.binding.type === 'button' || vm.binding.type === 'heroButton'">
+        <label>Text</label>
+        <input class="form-control" ng-model="vm.binding.text" type="text"/>
+
+        <!-- NESTED HEROBUTTON FIELDS -->
+        <div class="form-group" ng-if="vm.binding.type === 'heroButton'">
+          <div class="form-group">
+            <label>Hero Text</label>
+            <input class="form-control" ng-model="vm.binding.heroText" type="text"/>
+          </div>
+          <div class="form-group">
+            <label>After Submit Text</label>
+            <input class="form-control" ng-model="vm.binding.afterSubmit" type="text"/>
+          </div>
+        </div>
+        <!-- BUTTON LOCATION -->
+        <div class="btn-group">
+            <label class="btn btn-info" ng-model="vm.binding.location" ng-repeat="loc in vm.currType.config.locations" uib-btn-radio="loc.value">{{loc.label}}</label>
+        </div>
+      </div>
+      <!-- HIGHLIGHT -->
+      <div class="form-group" ng-if="vm.binding.type === 'highlight'">
+        <div class="form-group">
+          <label for="exampleInputFile">HighlightColor</label>
+          <color-picker ng-model="vm.binding.color" options="vm.colorPickerOptions"></color-picker>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

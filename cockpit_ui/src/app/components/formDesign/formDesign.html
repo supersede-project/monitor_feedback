@@ -1,0 +1,85 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- FORM SECTION -->
+    <div class="col-md-8" ng-style="form.getStyleSettings()">
+      <div id="cp-form-designer-container" class="container-fluid sheet designer-sheet">
+        <!-- TITLE SECTION TODO: related to ELEMENT RENDERER-->
+        <div class="row" ng-if="form.preview">
+          <div class="col-md-12 cp-form-drop-point">
+            {{form.properties.title}}
+          </div>
+        </div>
+        <!-- DROP LOCATION, ONLY IF NOT EMPTY-->
+        <div class="row" ng-if="form.showDrop && form.data.elements.length > 0 && !form.preview">
+          <div class="col-md-12 cp-form-drop-point" style="height : 100px;" cp-droppable="{{form.drop}}" cp-droppable-id="head">
+            <i class="glyphicon glyphicon-hand-down"></i> DROP NEW ELEMENT HERE
+          </div>
+        </div>
+        <!-- ELEMENT RENDERER TODO: if preview is on maybe take another renderer? a native one or perhaps a jquery implementation so it can be used in the lib as well-->
+        <div class="row" ng-repeat="element in form.data.elements">
+          <div class="col-md-12">
+            <!-- ELEMENT RENDERER -->
+            <cp-form-element data="element">
+              <!-- ELEMENT MENU -->
+              <div class="btn-group pull-right" ng-if="!form.preview">
+                <button class="btn btn-default btn-xs button-options" ng-click="form.sort($index, 'up')" >
+                  <i class="glyphicon glyphicon-chevron-up"></i>
+                </button>
+                <button class="btn btn-default btn-xs button-options" ng-click="form.sort($index, 'down')">
+                  <i class="glyphicon glyphicon-chevron-down"></i>
+                </button>
+                <button class="btn btn-default btn-xs" ng-class="{'active': form.configElement != null && form.configElement.unid === element.unid}" ng-click="form.openConfig(element)">
+                  <i class="glyphicon glyphicon-wrench"></i>
+                </button>
+                <button class="btn btn-danger btn-xs" ng-click="form.remove(element.unid)">
+                    <i class="glyphicon glyphicon-remove"></i>
+                </button>
+              </div>
+            </cp-form-element>
+          </div>
+        </div>
+        <!-- DROP LOCATION-->
+        <div class="row" ng-if="form.showDrop && !form.preview">
+          <div class="col-md-12 cp-form-drop-point" style="height : 100px;" cp-droppable="{{form.drop}}" cp-droppable-id="foot">
+              <i class="glyphicon glyphicon-hand-down"></i> DROP NEW ELEMENT HERE
+          </div>
+        </div
+        <!-- BUTTON SECTION-->
+        <div class="row">
+          <div class="col-md-12">
+            <div class="container-fluid">
+              <button type="button" class="btn btn-primary" title="Exit" ng-click="form.exit()">
+                <span class="glyphicon glyphicon-upload" aria-hidden="true"></span> Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- PROPERTIES SECTION -->
+    <div class="col-md-4 sheet" ng-if="form.configElement != null && !form.preview" style="posititon:relative;">
+      <div>
+        <button type="button" class="btn btn-success" title="Save" ng-click="form.saveConfig()">
+          <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn-danger" title="Cancel" ng-click="form.cancelConfig()">
+          <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="form-group tab-sheet-content">
+        <label>Title</label>
+        <input class="form-control" ng-model="form.configElement.title"/>
+      </div>
+      <hr>
+      <cp-config-element ng-repeat="configDef in form.configElement.configDef" data="configDef" binding="form.configElement.config[$index]" ></cp-config-element>
+      <div>
+        <button type="button" class="btn btn-success" title="Save" ng-click="form.saveConfig()">
+          <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn-danger" title="Cancel" ng-click="form.cancelConfig()">
+          <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

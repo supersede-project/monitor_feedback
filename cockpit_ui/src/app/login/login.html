@@ -1,0 +1,24 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12" style="min-height: 100px;">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-md-offset-4 sheet">
+      <h3 style="margin-top: 0px;"> Login </h3>
+      <label for="username">Username</label>
+      <div class="input-group" style="width:100%;">
+        <input type="text" class="form-control" id="username" aria-describedby="basic-addon3" ng-model="login.user.name">
+      </div>
+      <label for="basic-url">Password</label>
+      <div class="input-group"  style="width:100%;">
+        <input type="password" class="form-control" id="basic-url" aria-describedby="basic-addon3" ng-model="login.user.password">
+      </div>
+      <div style="margin-top: 15px;">
+        <button type="button" class="btn btn-primary" ng-click="login.doLogin()">Login</button>
+        <button type="button" class="btn btn-danger" ng-click="login.doLogout()">Logout</button>
+        <button type="button" class="btn btn-info pull-right">Signup</button>
+      </div>
+    </div>
+  </div>
+</div>
