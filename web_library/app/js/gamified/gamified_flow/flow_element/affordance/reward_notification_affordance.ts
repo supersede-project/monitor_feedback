@@ -27,22 +27,22 @@ export class RewardNotificationAffordance extends BaseAffordance {
         let modalBody = $("body");
         let modalHtml =
             '<div id="gamified-modal">' +
-            '<div id="gamified-modal-content">' +
-            '<div id="gamified-modal-header">' +
+            '<div id="gamified-modal-notification">' +
             '<a id="gamified-modal-close">&times;</a>' +
-            '<h2>'+this.getFlowElementConfig().notificationTitle+'</h2>' +
+            '<h2>'+this.getFlowElementConfig().title+'</h2>' +
             '</div><div id="gamified-modal-body"></div>' +
-            '<div id="gamified-modal-footer">' +
-            '<h3>'+this.getFlowElementConfig().notificationDescription+'</h3>' +
-            '</div></div></div>';
+            '</div></div>';
         modalBody.append(modalHtml);
     }
 
     modalDialogConfig() {
         let modal = document.getElementById('gamified-modal');
+        let modalNotification = document.getElementById('gamified-modal-notification');
+        let background = this.getFlowElementConfig().backgroundColor || '#5cb85c';
         let span = document.getElementById("gamified-modal-close");
 
         modal.style.display = "block";
+        modalNotification.style.backgroundColor = background;
 
         span.onclick = function () {
             modal.style.display = "none";
