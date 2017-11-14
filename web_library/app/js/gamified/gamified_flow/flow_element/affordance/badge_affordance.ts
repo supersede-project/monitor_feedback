@@ -36,9 +36,7 @@ export class BadgeAffordance extends BaseAffordance {
 
         for (let i = 0; this.badges.length; i++) {
             let badge = this.badges[i];
-            console.info(badge.imageUrl);
             let badgeUrl = this.GAMIFIED_RESOURCE_BADGES_URL + badge.imageUrl;
-            console.info(badgeUrl);
             if (totalPoints >= badge.points) {
                 let badgeHtml = '<div><img class="gamified-modal-badge" src="' + badgeUrl +
                     '"><span <img class="gamified-modal-text" > ' + badge.text + ' </span></div>';
