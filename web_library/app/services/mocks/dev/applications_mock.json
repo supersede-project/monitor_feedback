@@ -729,8 +729,8 @@
             "affordance": {
               "name": "gamified-affordance-reward-notification",
               "config": {
-                "notificationTitle": "Sie erhalten einen Reward!",
-                "notificationDescription" : "Sie erhalten einen Reward."
+                "title": "Wenn Sie jetzt Feedback geben, erhalten Sie einen Reward!",
+                "backgroundColor": "#888"
               }
             },
             "reward": {
