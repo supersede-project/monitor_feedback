@@ -8,15 +8,23 @@
     <div class="col-md-3 sheet tab-sheet container-fluid" >
       <div class="row">
         <div class="col-md-12">
-          ASSEMBLE PROPERTIES OF FEEDBACK HERE<br>
-          -> Tabs again -> History! -> Versioning?
-          <br>
-          ACTIONS?!?!
+            <div class="container-fluid form-group">
+              <label>Name</label>
+              <input class="form-control" ng-model="feedback.design.name" type="text"/>
+            </div>
+        </div>
       </div>
-    </div>
-    <!-- PALETTE ACTIONS -->
-    <div class="row">
-      <div class="col-md-12  tab-sheet-content">
+      <div class="row">
+          <div class="col-md-12">
+              <div class="container-fluid form-group">
+                <label>ID</label>
+                <input class="form-control" disabled="true" ng-model="feedback.design.unid" type="text"/>
+              </div>
+          </div>
+        </div>
+      <!-- PALETTE ACTIONS -->
+      <div class="row">
+        <div class="col-md-12  tab-sheet-content">
           <button type="button" class="btn btn-success" title="Save" ng-click="feedback.save()">
             <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
           </button>
@@ -34,7 +42,6 @@
     <div class="col-md-6" >
       <div class="container-fluid sheet">
         <div class="row ">
-          <!-- VERSIONING -->
           <div class="col-md-12" >
             <h2 style="margin-top:0px;">Triggers</h2>
             <cp-trigger-editor data="feedback.design.triggers"></cp-trigger-editor>
@@ -44,7 +51,12 @@
             <cp-control-editor binding="feedback.design.control"></cp-control-editor>
           </div>
           <div class="col-md-12" >
-            FORM
+            <h2 style="margin-top:0px;">Reward</h2>
+            <cp-reward-editor binding="feedback.design.reward"></cp-reward-editor>
+          </div>
+          <div class="col-md-12" >
+            <h2 style="margin-top:0px;">FORM</h2>
+            Folgt nach dem Form Editor.
           </div>
         </div>
       </div>
@@ -54,7 +66,6 @@
       <!-- placeholder for the fixed position tabcontainer -> dont remove, layout will collapse -->
     </div>
     <div class="col-md-3 tab-sheet container-fluid " style="right: 0px;">
-
     </div>
   </div>
 </div>

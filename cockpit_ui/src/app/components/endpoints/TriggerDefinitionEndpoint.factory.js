@@ -9,29 +9,41 @@
         var TriggerDefinitionEndpoint = {
           data: [
 									{
-										"type" : "repeatVisitor",
-										"label" : "Repeated Visits",
+										"type" : "gamified-trigger-page-visit",
+										"label" : "On Page Visit",
 										"configDef": [{
-											"name" : "visitsNeeded",
+											"name" : "numberOfPageVisits ",
 											"label": "Amount of visits",
 											"type" : "inputNum",
 											"defaultValue" : 5,
 											"unid" : "visitsNeeded-Un1id1"
 										}]
 									},{
-										"type" : "pageOpen",
-										"label" : "On Page Open",
+										"type" : "gamified-trigger-event",
+										"label" : "On Page Visit",
 										"configDef": [{
-											"name" : "repeatVisitors",
-											"label": "Trigger for repeat visitors",
-											"type" : "checkbox",
-											"defaultValue" : false,
-											"unid" : "repeatVisitors-Un1id1"
+											"name" : "elementId",
+											"label": "Element ID",
+											"type" : "input",
+											"defaultValue" : "",
+											"unid" : "elementId-Un1id1"
+										},{
+											"name" : "event",
+											"label": "Event",
+											"type" : "input",
+											"defaultValue" : "",
+											"unid" : "event -Un1id1"
 										}]
 									},{
-										"type" : "manual",
-										"label" : "Manual (Page Developer)",
-										"configDef": []
+										"type" : "gamified-trigger-mouseover",
+										"label" : "On Page Visit",
+										"configDef": [{
+											"name" : "elementId",
+											"label": "Element ID",
+											"type" : "input",
+											"defaultValue" : "",
+											"unid" : "elementId-Un1id5"
+										}]
 									}]
 								};
 

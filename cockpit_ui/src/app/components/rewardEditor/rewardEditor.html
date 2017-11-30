@@ -1,0 +1,11 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="btn-group">
+          <label class="btn btn-primary active"  ng-model="vm.binding.type" ng-repeat="def in vm.definitions" uib-btn-radio="def.type" ng-change="vm.changeType(def)">{{def.label}}</label>
+      </div>
+      <hr>
+      <cp-config-element ng-repeat="configDef in vm.getTypeConfig(vm.binding)" data="configDef" binding="vm.binding.config[configDef.name]" ></cp-config-element>
+    </div>
+  </div>
+</div>

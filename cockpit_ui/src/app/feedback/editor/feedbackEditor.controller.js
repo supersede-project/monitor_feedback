@@ -20,6 +20,7 @@
     };
 
     vm.remove = function(){
+      FeedbackDesignEndpoint.remove(vm.design);
       $state.go("feedbackList");
     };
 

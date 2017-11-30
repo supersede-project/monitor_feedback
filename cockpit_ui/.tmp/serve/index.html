@@ -19,10 +19,11 @@
     <!-- build:css({.tmp/serve,src}) styles/app.css -->
     <!-- inject:css -->
     <link rel="stylesheet" href="app/index.css">
+    <link rel="stylesheet" href="app/apps/appList/appList.css">
     <link rel="stylesheet" href="app/components/controlEditor/controlEditor.css">
     <link rel="stylesheet" href="app/components/formDesign/formDesign.css">
+    <link rel="stylesheet" href="app/components/rewardEditor/rewardEditor.css">
     <link rel="stylesheet" href="app/components/triggerEditor/triggerEditor.css">
-    <link rel="stylesheet" href="app/apps/appList/appList.css">
     <link rel="stylesheet" href="app/components/directives/configElement/configElement.css">
     <link rel="stylesheet" href="app/components/directives/formElement/formElement.css">
     <!-- endinject -->
@@ -66,14 +67,16 @@
     <script src="app/components/directives/droppable/droppable.service.js"></script>
     <script src="app/components/directives/droppable/droppable.directive.js"></script>
     <script src="app/components/directives/configElement/configElement.directive.js"></script>
-    <script src="app/apps/appList/appList.controller.js"></script>
-    <script src="app/apps/appHome/appHome.controller.js"></script>
     <script src="app/form/editor/formEditor.controller.js"></script>
     <script src="app/form/overview/formOverview.controller.js"></script>
+    <script src="app/feedback/editor/feedbackEditor.controller.js"></script>
+    <script src="app/feedback/overview/feedbackOverview.controller.js"></script>
     <script src="app/components/triggerEditor/triggerEditor.directive.js"></script>
+    <script src="app/components/rewardEditor/rewardEditor.directive.js"></script>
     <script src="app/components/navBar/navBar.directive.js"></script>
     <script src="app/components/formDesign/formDesign.directive.js"></script>
     <script src="app/components/endpoints/TriggerDefinitionEndpoint.factory.js"></script>
+    <script src="app/components/endpoints/RewardDefinitionEndpoint.factory.js"></script>
     <script src="app/components/endpoints/FormDesignVersioningEndpoint.factory.js"></script>
     <script src="app/components/endpoints/FormDesignEndpoint.factory.js"></script>
     <script src="app/components/endpoints/FeedbackDesignVersioningEndpoint.factory.js"></script>
@@ -86,11 +89,8 @@
     <script src="app/components/directives/focus.directive.js"></script>
     <script src="app/components/directives/draggable.directive.js"></script>
     <script src="app/components/controlEditor/controlEditor.directive.js"></script>
-    <script src="app/feedback/overview/feedbackOverview.controller.js"></script>
-    <script src="app/feedback/editor/feedbackEditor.controller.js"></script>
-    <script src="app/apps/apps.route.js"></script>
-    <script src="app/apps/apps.form.route.js"></script>
-    <script src="app/apps/apps.feedback.route.js"></script>
+    <script src="app/apps/appList/appList.controller.js"></script>
+    <script src="app/apps/appHome/appHome.controller.js"></script>
     <script src="app/login/login.controller.js"></script>
     <script src="app/home/home.controller.js"></script>
     <script src="app/components/shadowArray.factory.js"></script>
@@ -99,6 +99,9 @@
     <script src="app/components/PouchConfig.service.js"></script>
     <script src="app/components/Elements.service.js"></script>
     <script src="app/components/AuthService.service.js"></script>
+    <script src="app/apps/apps.route.js"></script>
+    <script src="app/apps/apps.form.route.js"></script>
+    <script src="app/apps/apps.feedback.route.js"></script>
     <script src="app/index.run.js"></script>
     <script src="app/index.route.js"></script>
     <script src="app/index.constants.js"></script>

@@ -21,14 +21,41 @@
 
 						vm.removeEntry = function(idx){
 							vm.binding.value.splice(idx,1);
+						}; 
+
+						vm.addListEntry = function(){
+							vm.binding = vm.binding || {};
+							vm.binding.value = vm.binding.value || vm.data.defaultValue;
+							if ( vm.data.type === 'list'){
+								vm.binding.value.push(vm.newLabel);
+								vm.newLabel = null;
+							} else if ( vm.data.type === 'objectList'){
+								vm.binding.value.push({});
+							} 
+						}
+
+						vm.getTypeConfig = function(){
+							if (vm.data.type === 'list') {
+								return [{
+									"name" : "text",
+									"label": "Text",
+									"type" : "input",
+									"defaultValue" : "",
+									"unid" : "text-Un1id1"
+								}];
+							} else if ( vm.data.type === 'objectList'){
+								return vm.data.configDef;
+							} else {
+								return [];
+							}
 						};
 
-						// icon
-						// iconChooser ACTIONS
-
-
-						// iconSizeChooser ACTIONS
-
+						vm.colorPickerOptions = {
+							required : true,
+							swatchOnly: false,
+							format: 'hex',
+							swatchPos: 'right'
+						};
 
 						return vm;
   			  };

@@ -9,12 +9,16 @@
 						var vm = this;
 
 						vm.definitions = TriggerDefinitionEndpoint.data;
-
+ 
 						vm.addTrigger = function(){
 							vm.data.push({
 								"type" : "",
 								"config" : {}
-							});
+							}); 
+						};
+
+						vm.getTypeConfig = function(type){
+							return vm.definitions.filter( function(tr){return tr.type === type})[0].configDef;
 						};
 
 						return vm;

@@ -4,16 +4,14 @@
       <ul class="list-group">
         <li class="list-group-item" ng-repeat="trigger in vm.data">
           <div class="form-group">
-            <div class="btn-group" style="float:left;">
+            <div class="btn-group">
                 <label class="btn btn-primary" ng-model="trigger.type" ng-repeat="def in vm.definitions" uib-btn-radio="def.type">{{def.label}}</label>
             </div>
-            <div style="float:right;" ng-if="trigger.type === 'repeatVisitor'">
-              <input class="form-control" ng-model="trigger.visitsNeeded" type="number"/>
-            </div>
+            <hr>
+            <cp-config-element ng-repeat="configDef in vm.getTypeConfig(trigger.type)" data="configDef" binding="trigger.config[configDef.name]" ></cp-config-element>
             <div class="clear"></div>
           </div>
           <!-- PLACEHOLDER FOR LEFT AND RIGHT PULL-->
-          <span class="glyphicon"></span>
         </li>
         <li class="list-group-item text-center" ng-click="vm.addTrigger()" ng-if="vm.definitions.length > vm.data.length">
           <span class="glyphicon glyphicon-plus"></span>

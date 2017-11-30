@@ -48,6 +48,47 @@
       <label class="btn" ng-class="vm.binding.value === option.name ? 'btn-success' : ''" ng-model="vm.binding.value" ng-repeat="option in vm.data.options" uib-btn-radio="option.name">{{option.label}}</label>
   </div>
 </div>
+      
+<!-- COLOR -->
+<div class="form-group" ng-if="vm.data.type === 'color'">
+    <label>{{vm.data.label}}</label>
+    <color-picker ng-model="vm.binding.value" options="vm.colorPickerOptions"></color-picker>
+</div>
+<!-- LIST & OBJECTLIST-->
+<div class="form-group" ng-if="vm.data.type === 'list' || vm.data.type === 'objectList'">
+  <label style="margin-left: 17px;">{{vm.data.label}}</label>
+  <ul class="list-group">
+    <li class="list-group-item" ng-repeat="option in vm.binding.value track by $index">
+      <div class="row">
+        <div class="col-md-11" ng-show="vm.data.type === 'list'">
+            <input class="form-control" disabled="true" ng-model="option" placeholder="" type="text"/>
+        </div>
+
+        <div class="col-md-11" ng-if="vm.data.type === 'objectList'"></div>
+          <cp-config-element ng-repeat="configDef in vm.data.configDef"
+            data="configDef" binding="option[configDef.name]" ></cp-config-element>
+        <div class="col-md-1">
+          <button class="btn btn-danger" ng-click="vm.removeEntry($index)">
+            <span class="glyphicon glyphicon-minus"></span>
+          </button>
+        </div>
+      </div>
+    </li>
+    <li class="list-group-item">
+      <div class="row">
+        <div class="col-md-6" ng-show="vm.data.type === 'list'">
+          <input class="form-control" ng-model="vm.newLabel" placeholder="Label" type="text"/>
+        </div>
+        <div class="col-md-6">
+          <button class="btn btn-success" ng-click="vm.addListEntry()">
+            <span class="glyphicon glyphicon-plus"></span>
+          </button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+
 
 <!-- MAP -->
 <div class="form-group" ng-if="vm.data.type === 'map'">

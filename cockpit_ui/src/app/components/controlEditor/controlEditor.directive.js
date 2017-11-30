@@ -10,17 +10,16 @@
 
 						vm.definitions = ControlDefinitionEndpoint.data;
 						vm.currType = null;
-						vm.changeType = function(type){
-							vm.currType = type;
-							angular.extend(vm.binding, type);
-							delete vm.binding.config;
+						vm.changeType = function(def){
+							vm.binding = {
+								"type" : def.type,
+								"config" : {}
+							}
 						};
-
-						vm.colorPickerOptions = {
-							required : true,
-							swatchOnly: false,
-							format: 'hex',
-							swatchPos: 'right'
+						vm.getTypeConfig = function(def){
+							if ( !def || !def.type) return [];
+							var arr = vm.definitions.filter( function(tr){return tr.type === def.type});
+							return arr.length > 0 ? arr[0].configDef : [];
 						};
 
 						return vm;
