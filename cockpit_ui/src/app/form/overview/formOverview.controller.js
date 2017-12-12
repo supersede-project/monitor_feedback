@@ -13,7 +13,7 @@
 
     FormDesignVersioning.get({}, function(docs){
       $scope.$apply(function(){
-        vm.formsVersioning = docs;
+        vm.formsVersioning = docs.filter(function(e){return e.appid === $state.params.appid;});
       });
     });
 

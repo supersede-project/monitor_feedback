@@ -18,7 +18,8 @@
 						};
 
 						vm.getTypeConfig = function(type){
-							return vm.definitions.filter( function(tr){return tr.type === type})[0].configDef;
+							var cd = vm.definitions.filter( function(tr){return tr.type === type})[0];
+							return cd == null ? [] : cd.configDef;
 						};
 
 						return vm;

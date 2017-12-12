@@ -17,7 +17,7 @@
 
     FeedbackDesignVersioning.get({}, function(all){
         $scope.$apply(function(){
-          vm.feedbackVersionings = all;
+          vm.feedbackVersionings = all.filter(function(e){return e.appid === $state.params.appid;});
         });
     });
 

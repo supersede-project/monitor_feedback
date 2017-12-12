@@ -11,6 +11,9 @@
             doc.name = FeedbackDesign.name;
             doc.triggers = FeedbackDesign.triggers;
             doc.control = FeedbackDesign.control;
+            doc.form = FeedbackDesign.form;
+            doc.formVersioningId = FeedbackDesign.formVersioningId;
+            doc.reward = FeedbackDesign.reward;
             //save doc
             return db.put(doc);
           }).catch(function(err){

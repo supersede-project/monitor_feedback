@@ -25,6 +25,12 @@
 						//Model variables!
 						vm.title = vm.data.general.title || "New Form";
 
+						if ( vm.data && vm.data.elements){
+							vm.data.elements.forEach(function( el){
+								elementsShadow.value.push(el);
+							});
+						}
+
 						vm.showDrop = true;
 						vm.configElement = null;
 

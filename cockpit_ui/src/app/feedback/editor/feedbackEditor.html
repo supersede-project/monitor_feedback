@@ -43,8 +43,31 @@
       <div class="container-fluid sheet">
         <div class="row ">
           <div class="col-md-12" >
+            <h2 style="margin-top:0px;">FORM</h2>
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-6">
+                  <select class="form-control" 
+                    ng-model="feedback.design.formVersioningId"  ng-change="feedback.onFormVersioningSelectionChange()">
+                    <option value="">Keine Auswahl</option>
+                    <option ng-repeat="fv in feedback.formVersionings track by fv.unid" value="{{fv.unid}}">{{fv.name}}</option>
+                  </select> 
+                </div>
+                <div class="col-md-6">
+                  <select class="form-control" 
+                    ng-model="feedback.design.form">
+                    <option value="">Keine Auswahl</option>
+                    <option ng-repeat="fv in feedback.formSelectionList track by fv.unid" value="{{fv.unid}}">{{fv.name}}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <hr>
+          </div>
+          <div class="col-md-12" >
             <h2 style="margin-top:0px;">Triggers</h2>
             <cp-trigger-editor data="feedback.design.triggers"></cp-trigger-editor>
+            <hr>
           </div>
           <div class="col-md-12" >
             <h2 style="margin-top:0px;">Control</h2>
@@ -53,10 +76,6 @@
           <div class="col-md-12" >
             <h2 style="margin-top:0px;">Reward</h2>
             <cp-reward-editor binding="feedback.design.reward"></cp-reward-editor>
-          </div>
-          <div class="col-md-12" >
-            <h2 style="margin-top:0px;">FORM</h2>
-            Folgt nach dem Form Editor.
           </div>
         </div>
       </div>
