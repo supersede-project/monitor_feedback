@@ -764,7 +764,7 @@
             "trigger": {
               "name": "gamified-trigger-page-visit",
               "config": {
-                "numberOfPageVisits": 5
+                "numberOfPageVisits": 3
               }
             },
             "affordance": {

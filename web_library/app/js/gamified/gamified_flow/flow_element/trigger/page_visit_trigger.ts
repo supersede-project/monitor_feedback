@@ -3,7 +3,6 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class PageVisitTrigger extends BaseTrigger {
 
-    private numberOfPageVisits: number;
     private pageVisitsKey = "trigger-page-visits";
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
@@ -13,13 +12,19 @@ export class PageVisitTrigger extends BaseTrigger {
 
     configureTrigger() {
         let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
-        this.checkVisitedNumbersOfPage(actualPageVisits, this.getFlowElementConfig().numberOfPageVisits, this.pageVisitsKey);
+
+        let numberOfPageVistis = this.getFlowElementConfig().numberOfPageVisits
+
+        if (numberOfPageVistis == undefined || isNaN(numberOfPageVistis)) {
+            console.error("gamified-flow page visit trigger number of page visits not defined.")
+        }
+
+        this.checkVisitedNumbersOfPage(actualPageVisits, numberOfPageVistis, this.pageVisitsKey);
     }
 
-    // TODO REFACTOR CODE
     private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
-            if (expectedVisits <= actualVisits) {
+            if (expectedVisits -1 <= actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
                 this.triggerAffordance(new Event(propertyKey));
             } else {
