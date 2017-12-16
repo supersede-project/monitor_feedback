@@ -770,7 +770,7 @@
             "affordance": {
               "name": "gamified-affordance-paper-plane-feedy",
               "config": {
-                "targetElementId": "feedbackEntryPoint"
+                "imageUrl": "feedy_paperplaned.gif"
               }
             },
             "reward": {
