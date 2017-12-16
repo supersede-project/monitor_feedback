@@ -9,8 +9,15 @@ export class RewardNotificationAffordance extends BaseAffordance {
         this.addTriggerListener();
     }
 
-    configureAffordance() {}
+    configureAffordance() {
+        if (this.getFlowElementConfig().title == undefined) {
+            console.error("gamified-flow reward notification affordance titel not defiend.")
 
+        }
+        if (this.getFlowElementConfig().backgroundColor == undefined) {
+            console.error("gamified-flow reward notification affordance background color not defined.")
+        }
+    }
     addTriggerListener() {
         let myClass = this;
         document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {

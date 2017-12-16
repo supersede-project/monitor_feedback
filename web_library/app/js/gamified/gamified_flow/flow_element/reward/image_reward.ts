@@ -10,18 +10,22 @@ export class ImageReward extends BaseReward {
     }
 
     configureReward() {
+        if (this.getFlowElementConfig().imageUrl == undefined) {
+            console.error("gamified-flow image reward data is not defined.")
+        }
     }
 
     addFeedbackFormListener() {
         document.body.addEventListener(this.getEventListenerId(), this.executeReward, false);
     }
 
-    executeReward() {
-        $('.gamified-image-reward').append("<img src=" + this.getFlowElementConfig().imageUrl + " />");
-    }
 
     // TODO ersetzen mit event kanone
     onSubmitcomplete() {
         this.executeReward();
+    }
+
+    executeReward() {
+        $('.gamified-image-reward').append("<img src=" + this.getFlowElementConfig().imageUrl + " />");
     }
 }
