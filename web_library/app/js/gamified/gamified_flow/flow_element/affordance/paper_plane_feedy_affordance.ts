@@ -5,6 +5,7 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
 
     private GAMIFIED_RESOURCE_PAPERPLANE_URL = "app/assets/gamified/paperplane/";
     private imageURL;
+    private targetElement = $('#feedbackEntryPoint');
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
@@ -15,8 +16,13 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
     configureAffordance() {
         this.imageURL = this.getFlowElementConfig().imageUrl;
         if (this.imageURL == undefined) {
-            console.error("gamified-flow paperplane feedy url not defined.")
+            console.error("gamified-flow paperplane feedy imageUrl not defined.")
         }
+
+        if (this.targetElement == undefined) {
+            console.error("gamified-flow paperplane feedy feedbackButton with Id 'feedbackEntryPoint' not found.")
+        }
+
     }
 
     addTriggerListener() {
