@@ -14,13 +14,21 @@ export class ChangeButtonTextReward extends BaseReward {
         this.addFeedbackFormListener();
     }
 
-    // TODO ersetzen mit event kanone
-    onSubmitcomplete() {
-        this.executeReward();
-    }
-
     configureReward() {
         this.button = $('#' + this.getFlowElementConfig().buttonId);
+
+        if (this.getFlowElementConfig().buttonId == undefined) {
+            console.error("gamified-flow change button text reward button id not defined.")
+        }
+
+        if (this.button == undefined) {
+            console.error("gamified-flow change button text reward button with specified Id not found.")
+        }
+
+        if (this.getFlowElementConfig().text == undefined) {
+            console.error("gamified-flow change button text reward text not defined.")
+        }
+
     }
 
 
@@ -31,8 +39,15 @@ export class ChangeButtonTextReward extends BaseReward {
         }, false);
     }
 
+
+    // TODO ersetzen mit event kanone
+    onSubmitcomplete() {
+        this.executeReward();
+    }
+
     executeReward(event?: Event) {
         this.button[0].text = this.getFlowElementConfig().text;
         this.button.unbind('mouseover').unbind('mouseout');
     }
+
 }

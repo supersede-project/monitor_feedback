@@ -21,16 +21,6 @@ project_utils.loadTasks(project_config.PROJECT_TASKS_DIR);
 
 var jqueryUIPath = 'app/assets/jquery-ui-1.12.1.custom/';
 
-var gulpSSH = new SSH({
-    ignoreErrors: false,
-    sshConfig: {
-        "host": config.host,
-        "port": config.port,
-        "username": config.username,
-        "privateKey": fs.readFileSync(config.privateKeyPath)
-    }
-});
-
 var copyright = function () {
     var copyrightString = fs.readFileSync('copyright.txt');
     return '/*' + copyrightString + '*/';
@@ -45,15 +35,25 @@ var getFileContent = function (path) {
     return fs.readFileSync(path);
 };
 
-gulp.task('webpack.dev', function() {
+gulp.task('webpack.dev', function () {
     exec('webpack');
 });
 
-gulp.task('webpack.prod', function() {
+gulp.task('webpack.prod', function () {
     exec('webpack -p');
 });
 
 gulp.task('deploy', function (done) {
+    var gulpSSH = new SSH({
+        ignoreErrors: false,
+        sshConfig: {
+            "host": config.host,
+            "port": config.port,
+            "username": config.username,
+            "privateKey": fs.readFileSync(config.privateKeyPath)
+        }
+    });
+
     runSequence(
         gulp.src(['index.html']).pipe(gulpSSH.dest(config.serverDest)),
         gulp.src(['dist/**']).pipe(gulpSSH.dest(config.serverDest + '/dist')),

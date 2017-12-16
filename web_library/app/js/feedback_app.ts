@@ -59,14 +59,19 @@ export class FeedbackApp {
         this.feedbackButton.css('background-color', this.options.backgroundColor);
         this.feedbackButton.css('color', this.options.color);
         this.feedbackButton.attr('title', this.application.generalConfiguration.getParameterValue('quickInfo'));
+        this.setFeedbackButtonText("feedbackButton.text");
         this.feedbackButton.on('click', function (event) {
             event.preventDefault();
             event.stopPropagation();
             myThis.dialogView.toggleDialog();
         });
     }
+ 
+    setFeedbackButtonText(i18nProperty) {
+        this.feedbackButton[0].text = i18n.t(i18nProperty);
+    }
 
-    checkPullConfigurations(application:Application) {
+    checkPullConfigurations(application: Application) {
         var alreadyTriggeredOne = false;
         for (let pullConfiguration of shuffle(application.getPullConfigurations())) {
             alreadyTriggeredOne = pullConfiguration.checkTrigger(alreadyTriggeredOne);
@@ -74,6 +79,7 @@ export class FeedbackApp {
     }
 
     configureElementSpecificPush(application: Application) {
+
         for (let elementSpecificPushConfiguration of application.getElementSpecificPushConfigurations()) {
             let dialogId: string = "baloon-dialog" + elementSpecificPushConfiguration.id;
             var context = $.extend({}, application.getContextForView(), elementSpecificPushConfiguration.getContext());
@@ -104,7 +110,7 @@ export class FeedbackApp {
                     ev.stopPropagation();
                     dView.toggleDialog();
                 });
-
+                
             $(elementSelector).prepend(overlay);
 
             //append close button to page
