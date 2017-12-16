@@ -12,7 +12,7 @@
 										"type" : "gamified-trigger-page-visit",
 										"label" : "On Page Visit",
 										"configDef": [{
-											"name" : "numberOfPageVisits ",
+											"name" : "numberOfPageVisits",
 											"label": "Amount of visits",
 											"type" : "inputNum",
 											"defaultValue" : 5,

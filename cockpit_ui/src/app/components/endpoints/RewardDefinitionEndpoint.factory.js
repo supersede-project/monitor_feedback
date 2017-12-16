@@ -12,7 +12,7 @@
 				"type" : "gamified-reward-image",
 				"label" : "Reward Image",
 				"configDef": [{
-					"name" : "imageUrl ",
+					"name" : "imageUrl",
 					"label": "Image URL",
 					"type" : "input",
 					"defaultValue" : "",

@@ -167,8 +167,11 @@
 							config: {}
 						};
 						for ( let key in def.config){
+							// those devs are a hilarious mess
 							part.config[key] = def.config[key].value;
+							part[key] = def.config[key].value;
 						}
+						console.log(part);
 						return part;
 					}
 				};
