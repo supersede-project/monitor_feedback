@@ -20,7 +20,7 @@
 										}]
 									},{
 										"type" : "gamified-trigger-event",
-										"label" : "On Page Visit",
+										"label" : "Event",
 										"configDef": [{
 											"name" : "elementId",
 											"label": "Element ID",
@@ -36,7 +36,7 @@
 										}]
 									},{
 										"type" : "gamified-trigger-mouseover",
-										"label" : "On Page Visit",
+										"label" : "Mouse Over",
 										"configDef": [{
 											"name" : "elementId",
 											"label": "Element ID",
