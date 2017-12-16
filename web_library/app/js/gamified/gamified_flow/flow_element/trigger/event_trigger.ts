@@ -9,10 +9,26 @@ export class EventTrigger extends BaseTrigger {
     }
 
     configureTrigger() {
-        let myClass = this;
-        let element = $('#' + this.getFlowElementConfig().elementId);
-        let event = $('#' + this.getFlowElementConfig().event);
+        if (this.getFlowElementConfig().event == undefined) {
 
+            console.error("gamified-flow event trigger event not defined.");
+        }
+
+        if (this.getFlowElementConfig().elementId == undefined) {
+
+            console.error("gamified-flow event trigger element Id not defined.");
+        }
+
+        let element = $('#' + this.getFlowElementConfig().elementId);
+
+        let eventHandler = element.attr(this.getFlowElementConfig().event);
+        let event = $('#' + this.getFlowElementConfig().event);
+        if (eventHandler != undefined || eventHandler == null) {
+
+            console.error("gamified-flow event trigger spcecified event does not exist on this element.");
+        }
+
+        let myClass = this;
         element.on(event, function (event) {
             myClass.triggerAffordance(event);
         });
