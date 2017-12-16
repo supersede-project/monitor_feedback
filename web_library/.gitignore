@@ -22,6 +22,6 @@ app/js/helpers/*.js
 !app/js/lib/*.js
 !app/js/lib/**/*.js
 !app/assets/**/*.js
-
+*iml
 
 
