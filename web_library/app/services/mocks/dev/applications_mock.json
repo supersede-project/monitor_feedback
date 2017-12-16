@@ -678,7 +678,9 @@
               {
                 "key": "title",
                 "value": "Please choose from the following categories"
-              },
+              },      case this.AFFORDANCE_BADGE_REWARD: {
+                return new BadgeAffordance(this.gamifiedFeedback, flow.id, flow.affordance.config);
+            }
               {
                 "key": "ownAllowed",
                 "value": 1

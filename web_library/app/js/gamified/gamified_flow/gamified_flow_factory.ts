@@ -17,6 +17,7 @@ import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_r
 import {BadgeReward} from "./flow_element/reward/badge_reward";
 import {EventTrigger} from "./flow_element/trigger/event_trigger";
 import {RewardNotificationAffordance} from "./flow_element/affordance/reward_notification_affordance";
+
 /**
  * Created by rb25 on 25.04.2017.
  */
