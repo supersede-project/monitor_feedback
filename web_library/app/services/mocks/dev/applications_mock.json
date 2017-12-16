@@ -746,13 +746,13 @@
             "trigger": {
               "name": "gamified-trigger-page-visit",
               "config": {
-                "numberOfPageVisits": 5
+                "numberOfPageVisits": 3
               }
             },
             "affordance": {
               "name": "gamified-affordance-paper-plane-feedy",
               "config": {
-                "targetElementId": "feedbackEntryPoint"
+                "imageUrl": "feedy_paperplaned.gif"
               }
             },
             "reward": {

@@ -3,8 +3,9 @@ import {BaseAffordance} from "./base_affordancce";
 
 export class PaperPlaneFeedyAffordance extends BaseAffordance {
 
-    private paperplane;
-    private targetElement;
+    private GAMIFIED_RESOURCE_PAPERPLANE_URL = "app/assets/gamified/paperplane/";
+    private imageURL;
+    private targetElement = $('#feedbackEntryPoint');
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
@@ -12,13 +13,16 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
         this.addTriggerListener();
     }
 
-    // TODO SET FEEDY TO DOM WITH JS CODE
-// <img id="feedy_paperplaned" src="app/assets/images/gamified/feedy_paperplaned.gif"/>
-
     configureAffordance() {
-        this.paperplane = $('#feedy_paperplaned');
-        this.targetElement = $('#' + this.getFlowElementConfig().targetElementId);
-        this.paperplane.hide();
+        this.imageURL = this.getFlowElementConfig().imageUrl;
+        if (this.imageURL == undefined) {
+            console.error("gamified-flow paperplane feedy imageUrl not defined.")
+        }
+
+        if (this.targetElement == undefined) {
+            console.error("gamified-flow paperplane feedy feedbackButton with Id 'feedbackEntryPoint' not found.")
+        }
+
     }
 
     addTriggerListener() {
@@ -29,20 +33,26 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
     }
 
     executeAffordance(event ?: Event) {
-        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.css('z-index', '1500');
+        this.appendModalHtml();
+        this.modalDialogConfig();
+    }
+
+    modalDialogConfig() {
+        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.css('z-index', '9999');
+        let targetElement = $('#feedbackEntryPoint');
+        let paperplane = $("#feedy_paperplaned");
         let windowWidth = $(window).width() + 'px';
         let startPosition = '800px';
         let imageWidth = '300px';
-        this.paperplane.css('z-index', '1000')
+        paperplane.css('z-index', '9999')
             .css('width', imageWidth)
             .css('position', 'absolute')
             .css('left', windowWidth)
             .css('top', startPosition);
-        this.animatePaperplaneTo(this.targetElement, this.paperplane);
+        this.animatePaperplaneTo(targetElement, paperplane);
     }
 
     animatePaperplaneTo(target, paperplane) {
-        paperplane.show();
         let newTop = target.offset().top;
         let newLeft = target.offset().left + target.width();
         let animationDuration = 5000;
@@ -53,5 +63,13 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
         }, animationDuration, function () {
             paperplane.hide();
         });
+    }
+
+    appendModalHtml() {
+        let paperplane = this.GAMIFIED_RESOURCE_PAPERPLANE_URL + this.imageURL;
+        let modalBody = $("body");
+        let modalHtml =
+            '<img id="feedy_paperplaned" src="' + paperplane + '"/>';
+        modalBody.append(modalHtml);
     }
 }

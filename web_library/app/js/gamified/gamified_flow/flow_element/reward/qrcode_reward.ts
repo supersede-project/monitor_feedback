@@ -10,10 +10,18 @@ export class QRCodeReward extends BaseReward {
     }
 
     configureReward() {
+        if (this.getFlowElementConfig().data == undefined || this.getFlowElementConfig().data[0] == undefined) {
+            console.error("gamified-flow qrcode reward data is not defined.")
+        }
     }
 
     addFeedbackFormListener() {
         document.body.addEventListener(this.getEventListenerId(), this.executeReward, false);
+    }
+
+    // TODO ersetzen mit event kanone
+    onSubmitcomplete() {
+        this.executeReward();
     }
 
     executeReward() {
@@ -26,10 +34,5 @@ export class QRCodeReward extends BaseReward {
             dataParam = data;
         }
         $('.gamified-qrcode-reward').append("<img src=https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + dataParam + " />");
-    }
-
-    // TODO ersetzen mit event kanone
-    onSubmitcomplete() {
-        this.executeReward();
     }
 }

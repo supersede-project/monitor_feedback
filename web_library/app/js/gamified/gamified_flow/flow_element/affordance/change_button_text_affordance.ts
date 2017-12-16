@@ -17,6 +17,26 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
     configureAffordance() {
         this.button = $('#' + this.getFlowElementConfig().buttonId);
         this.button[0].text = this.getFlowElementConfig().initButtonText;
+
+        if (this.getFlowElementConfig().initButtonText == undefined) {
+            console.error("gamified-flow change button text affordance init button text not defined.")
+
+        }
+
+        if (this.getFlowElementConfig().triggeredText == undefined) {
+            console.error("gamified-flow change button text affordance triggered text not defined.")
+
+        }
+
+        if (this.getFlowElementConfig().buttonId == undefined) {
+            console.error("gamified-flow change button text affordance button id not defined.")
+
+        }
+
+        if (this.button == undefined) {
+            console.error("gamified-flow change button text affordance button not found.")
+        }
+
     }
 
     addTriggerListener() {
