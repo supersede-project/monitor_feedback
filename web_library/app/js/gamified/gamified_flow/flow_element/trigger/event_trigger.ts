@@ -10,12 +10,10 @@ export class EventTrigger extends BaseTrigger {
 
     configureTrigger() {
         if (this.getFlowElementConfig().event == undefined) {
-
             console.error("gamified-flow event trigger event not defined.");
         }
 
         if (this.getFlowElementConfig().elementId == undefined) {
-
             console.error("gamified-flow event trigger element Id not defined.");
         }
 
