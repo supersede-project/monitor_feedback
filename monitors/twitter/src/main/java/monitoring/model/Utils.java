@@ -9,6 +9,7 @@ import org.json.JSONObject;
 
 public class Utils {
 	
+
 	public static String[] generateKeywordExp(String keywordExpression) {
 		String[] blocks = keywordExpression.split(" AND ");
 		for (int i = 0; i < blocks.length; ++i) {
