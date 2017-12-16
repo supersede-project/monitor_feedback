@@ -19,6 +19,12 @@
         templateUrl: 'app/login/login.html',
         controller: 'LoginController',
         controllerAs: 'login'
+      })
+      .state('preview', {
+        url: '/preview/:feedbackId',
+        templateUrl: 'app/preview/preview.html',
+        controller: 'PreviewController',
+        controllerAs: 'preview'
       });
 
     $urlRouterProvider.otherwise('/login');

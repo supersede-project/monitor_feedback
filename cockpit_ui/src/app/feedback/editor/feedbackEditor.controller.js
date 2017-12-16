@@ -54,6 +54,12 @@
     vm.exit = function(){
       $state.go("feedbackList");
     };
+
+    vm.preview = function(){
+      vm.save();
+      $state.go('preview', {feedbackId: vm.design.unid});
+    };
+
     return vm;
   }
 })();

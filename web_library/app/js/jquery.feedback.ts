@@ -9,6 +9,8 @@ import {I18nHelper} from "./helpers/i18n";
 import {ApplicationService} from "../services/application_service";
 import {FeedbackApp} from "./feedback_app";
 import {MockBackend} from "../services/backends/mock_backend";
+import {CockpitBackend} from "../services/backends/cockpit_backend";
+
 import i18n = require('i18next');
 var mockData = require('json!../services/mocks/dev/applications_mock.json');
 
@@ -32,10 +34,9 @@ export var feedbackPluginModule = function ($, window, document) {
         }
         let button = this;
         var options = $.extend({}, $.fn.feedbackPlugin.defaults, options);
-        let mockBackend: MockBackend = new MockBackend(mockData);
-
+		var backend = new CockpitBackend();
         I18nHelper.initializeI18n(options, function (language) {
-            let applicationService = new ApplicationService(options.apiEndpointOrchestrator, language, mockBackend);
+            let applicationService = new ApplicationService(options.apiEndpointOrchestrator, language, backend);
             feedbackApp = new FeedbackApp(applicationService, options.applicationId, options, button);
             feedbackApp.loadApplicationConfiguration();
         });
