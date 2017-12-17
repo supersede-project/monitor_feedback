@@ -3,28 +3,25 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class MouseOverTrigger extends BaseTrigger {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
+    private element: JQuery;
+
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
         this.configureTrigger();
     }
 
     configureTrigger() {
-        let myClass = this;
-        let element = $('#' + this.getFlowElementConfig().elementId);
-
         if (this.getFlowElementConfig().elementId == undefined) {
             console.error("gamified-flow mouse over trigger element Id not defined.")
-        }
-        if (element == undefined) {
+        }  
+        this.element = $(this.getFlowElementConfig().elementId);
+        if (this.element == undefined || this.element.size() === 0) {
             console.error("gamified-flow mouse over trigger element to trigger not found.")
         }
+    }
 
-        element.on('mouseover', function (event) {
-            myClass.triggerAffordance(event);
-        });
-
-        element.on('mouseout', function (event) {
-            myClass.triggerAffordance(event);
-        });
+    init() {
+        let _that = this;
+        this.element.mouseover( ev => _that.triggerFlow());
     }
 }

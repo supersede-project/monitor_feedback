@@ -3,10 +3,8 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class QRCodeReward extends BaseReward {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureReward();
-        this.addFeedbackFormListener()
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureReward() {
@@ -15,16 +13,7 @@ export class QRCodeReward extends BaseReward {
         }
     }
 
-    addFeedbackFormListener() {
-        document.body.addEventListener(this.getEventListenerId(), this.executeReward, false);
-    }
-
-    // TODO ersetzen mit event kanone
-    onSubmitcomplete() {
-        this.executeReward();
-    }
-
-    executeReward() {
+    show() {
         let dataParam = "";
         let data = this.getFlowElementConfig().data;
         if(Array.isArray(data)){

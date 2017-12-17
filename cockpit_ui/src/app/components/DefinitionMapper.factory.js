@@ -146,6 +146,19 @@
 					
 					let affordance = mapFlowPart(json.control);
 					let reward = mapFlowPart(json.reward);
+					if ( json.reward.type === "gamified-reward-badge"){
+						console.log(reward.config.badges);
+						reward.config.badges = reward.config.badges.map( b => {
+							return {
+								id : b.id.value,
+								imageUrl: b.imageUrl.value,
+								points: b.points.value,
+								text: b.text.value
+							};
+						})
+						console.log(reward.config.badges);
+					}
+
 					var counter = 0;
 					
 					json.triggers.map(mapFlowPart).forEach(function(trigger){
@@ -167,9 +180,7 @@
 							config: {}
 						};
 						for ( let key in def.config){
-							// those devs are a hilarious mess
 							part.config[key] = def.config[key].value;
-							part[key] = def.config[key].value;
 						}
 						return part;
 					}

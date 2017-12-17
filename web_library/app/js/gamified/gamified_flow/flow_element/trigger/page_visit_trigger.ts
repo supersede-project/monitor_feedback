@@ -5,30 +5,36 @@ export class PageVisitTrigger extends BaseTrigger {
 
     private pageVisitsKey = "trigger-page-visits";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureTrigger();
+    private actualPageVisits;
+    private numberOfPageVisits;
+
+
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureTrigger() {
-        let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey)) + 1;
+        this.actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey)) || 0;
+        this.actualPageVisits+=1;
 
-        let numberOfPageVistis = this.getFlowElementConfig().numberOfPageVisits
+        this.numberOfPageVisits = this.getFlowElementConfig().numberOfPageVisits
 
-        if (numberOfPageVistis == undefined || isNaN(numberOfPageVistis)) {
+        if (this.numberOfPageVisits == undefined || isNaN(this.numberOfPageVisits)) {
             console.error("gamified-flow page visit trigger number of page visits not defined.")
         }
+    }
 
-        this.checkVisitedNumbersOfPage(actualPageVisits, numberOfPageVistis, this.pageVisitsKey);
+    init():void {
+        this.checkVisitedNumbersOfPage(this.actualPageVisits, this.numberOfPageVisits, this.pageVisitsKey);
     }
 
     private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
             if (expectedVisits === actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
-                this.triggerAffordance(new Event(propertyKey));
+                this.triggerFlow();
             } else {
-                this.storeValueIntoLocalStorage(actualVisits + 1, propertyKey);
+                this.storeValueIntoLocalStorage(actualVisits, propertyKey);
             }
         } else {
             this.storeValueIntoLocalStorage(1, propertyKey);

@@ -55,7 +55,7 @@
 					"unid" : "text-Un1id1"
 				}]
 			},{
-				"type" : "gamified-affordance-badge-reward",
+				"type" : "gamified-reward-badge",
 				"label" : "Badges",
 				"configDef": [{
 					"name" : "badges",

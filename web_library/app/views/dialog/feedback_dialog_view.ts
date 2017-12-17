@@ -197,6 +197,14 @@ export class FeedbackDialogView extends DialogView {
         var feedbackDialogView = this;
         var url = this.context.apiEndpointRepository + 'feedback_repository/' + this.context.lang + '/applications/' + this.context.applicationId + '/feedbacks/';
 
+        let afterSend = () => {
+            if (feedbackDialogView.submitCallbacks != null) {
+                for (let reward of feedbackDialogView.submitCallbacks) {
+                    reward.onSubmitcomplete();
+                }
+            }
+        };
+
         feedbackService.sendFeedback(url, formData, function (data) {
             if (generalConfiguration && generalConfiguration.getParameterValue('successDialog')) {
                 feedbackDialogView.discardFeedback();
@@ -217,20 +225,16 @@ export class FeedbackDialogView extends DialogView {
             } else {
                 feedbackDialogView.resetDialog();
                 $('.server-response').addClass('success').text(i18n.t('general.success_message'));
-
-                if (feedbackDialogView.submitCallbacks != null) {
-                    for (let reward of feedbackDialogView.submitCallbacks) {
-                        reward.onSubmitcomplete();
-                    }
-                }
             }
 
             $('button.submit-feedback').prop('disabled', false);
             $('button.submit-feedback').text().replace('...', '');
+            afterSend();
         }, function (error) {
             $('.server-response').addClass('error').text('Failure: ' + JSON.stringify(error));
             $('button.submit-feedback').prop('disabled', false);
             $('button.submit-feedback').text().replace('...', '');
+            afterSend();
         });
     }
 

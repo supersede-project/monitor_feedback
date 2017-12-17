@@ -8,17 +8,16 @@ export abstract class BaseFeedbackForm extends BaseFlowElement {
 
     private rewardListener: string = "reward_";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.setEvenListenerId(this.rewardListener);
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
+        this.configureFeedbackForm();
     }
 
     abstract configureFeedbackForm();
 
-    triggerReward(event ?: Event) {
-        let customEvent = new CustomEvent(this.getEventListenerId(), {
-            'detail': event
-        });
-        document.body.dispatchEvent(customEvent);
+    abstract show();
+
+    triggerReward(): void {
+        this.getFlow().reward.show();
     }
 }

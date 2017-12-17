@@ -1,24 +1,22 @@
 import {GamifiedFeedback} from "../../../gamified_feedback";
 import {BaseFlowElement} from "../base_flow_element";
+import {GamifiedFlow} from "../../gamified_flow";
 
 /**
  * Created by rb25 on 04.04.2017.
  */
 export abstract class BaseTrigger extends BaseFlowElement {
 
-    private affordanceListener: string = "affordance_";
-
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.setEvenListenerId(this.affordanceListener);
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
+        this.configureTrigger();
     }
 
     abstract configureTrigger();
 
-    public triggerAffordance(event ?: Event) {
-        let customEvent = new CustomEvent(this.getEventListenerId(), {
-            'detail': event
-        });
-        document.body.dispatchEvent(customEvent);
+    abstract init();
+
+    public triggerFlow() {
+        this.getFlow().triggerFlow();
     }
 }

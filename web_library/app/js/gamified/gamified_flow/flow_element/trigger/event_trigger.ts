@@ -3,8 +3,11 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class EventTrigger extends BaseTrigger {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
+    private element:JQuery;
+    private event:String;
+
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
         this.configureTrigger();
     }
 
@@ -17,18 +20,14 @@ export class EventTrigger extends BaseTrigger {
             console.error("gamified-flow event trigger element Id not defined.");
         }
 
-        let element = $('#' + this.getFlowElementConfig().elementId);
+        this.element = $(this.getFlowElementConfig().elementId);
+        this.event = this.getFlowElementConfig().event;
+    }
 
-        let eventHandler = element.attr(this.getFlowElementConfig().event);
-        let event = $('#' + this.getFlowElementConfig().event);
-        if (eventHandler != undefined || eventHandler == null) {
-
-            console.error("gamified-flow event trigger spcecified event does not exist on this element.");
-        }
-
-        let myClass = this;
-        element.on(event, function (event) {
-            myClass.triggerAffordance(event);
+    init():void {
+        let _that = this;
+        this.element.on(_that.event, function (event) {
+            _that.triggerFlow();
         });
     }
 }

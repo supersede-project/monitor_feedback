@@ -1,16 +1,14 @@
 import {GamifiedFeedback} from "../../../gamified_feedback";
-import {BaseAffordance} from "./base_affordancce";
+import {BaseAffordance} from "./base_affordance";
 
 export class PaperPlaneFeedyAffordance extends BaseAffordance {
 
     private GAMIFIED_RESOURCE_PAPERPLANE_URL = "app/assets/gamified/paperplane/";
     private imageURL;
-    private targetElement = $('#feedbackEntryPoint');
+    private targetElement;
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureAffordance();
-        this.addTriggerListener();
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureAffordance() {
@@ -18,28 +16,26 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
         if (this.imageURL == undefined) {
             console.error("gamified-flow paperplane feedy imageUrl not defined.")
         }
-
+        
+        this.targetElement = $(this.getFlowElementConfig().targetElementId)
         if (this.targetElement == undefined) {
             console.error("gamified-flow paperplane feedy feedbackButton with Id 'feedbackEntryPoint' not found.")
         }
-
     }
-
-    addTriggerListener() {
-        let myClass = this;
-        document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {
-            myClass.executeAffordance(event)
-        }, false);
-    }
-
-    executeAffordance(event ?: Event) {
+    
+    show() {
         this.appendModalHtml();
         this.modalDialogConfig();
+        let _that = this;
+        $(this.getFlowElementConfig().targetElementId).eq(0).click(function(event){
+            event.preventDefault();
+            event.stopPropagation();
+            _that.getFlow().feedbackForm.show();
+        });
+
     }
 
     modalDialogConfig() {
-        this.getGamifiedFeedback().getFeedbackApp().feedbackButton.css('z-index', '9999');
-        let targetElement = $('#feedbackEntryPoint');
         let paperplane = $("#feedy_paperplaned");
         let windowWidth = $(window).width() + 'px';
         let startPosition = '800px';
@@ -47,9 +43,9 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
         paperplane.css('z-index', '9999')
             .css('width', imageWidth)
             .css('position', 'absolute')
-            .css('left', windowWidth)
+            .css('left', windowWidth) 
             .css('top', startPosition);
-        this.animatePaperplaneTo(targetElement, paperplane);
+        this.animatePaperplaneTo( $(this.getFlowElementConfig().targetElementId).eq(0), paperplane);
     }
 
     animatePaperplaneTo(target, paperplane) {
@@ -61,7 +57,7 @@ export class PaperPlaneFeedyAffordance extends BaseAffordance {
             top: newTop,
             left: newLeft,
         }, animationDuration, function () {
-            paperplane.hide();
+            paperplane.remove();
         });
     }
 

@@ -3,10 +3,8 @@ import {GamifiedFeedback} from "../../../gamified_feedback";
 
 export class ImageReward extends BaseReward {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureReward();
-        this.addFeedbackFormListener()
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureReward() {
@@ -14,18 +12,7 @@ export class ImageReward extends BaseReward {
             console.error("gamified-flow image reward data is not defined.")
         }
     }
-
-    addFeedbackFormListener() {
-        document.body.addEventListener(this.getEventListenerId(), this.executeReward, false);
-    }
-
-
-    // TODO ersetzen mit event kanone
-    onSubmitcomplete() {
-        this.executeReward();
-    }
-
-    executeReward() {
+    show() {
         $('.gamified-image-reward').append("<img src=" + this.getFlowElementConfig().imageUrl + " />");
     }
 }

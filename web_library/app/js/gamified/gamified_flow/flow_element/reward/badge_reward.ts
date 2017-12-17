@@ -10,15 +10,12 @@ export class BadgeReward extends BaseReward {
     private badges = [];
     private GAMIFIED_RESOURCE_BADGES_URL = "app/assets/gamified/badges/";
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureReward();
-        this.addFeedbackFormListener(); 
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureReward() {
         this.badges = this.getFlowElementConfig().badges;
-
         if (this.badges == undefined || this.badges[0] == undefined) {
             console.error("gamified-flow badge reward badges are not defined.")
         }
@@ -36,57 +33,33 @@ export class BadgeReward extends BaseReward {
         }
     }
 
-    addFeedbackFormListener() {
-        document.body.addEventListener(this.getEventListenerId(), this.executeReward, false);
-    }
-
-    // TODO ersetzen mit event kanone
-    onSubmitcomplete() {
-        this.executeReward();
-    }
-
-    executeReward() {
-        this.appendModalHtml();
-        this.modalDialogConfig();
-
+    show() { 
         let totalPoints = this.mockedBackendRestCallToRetrieveSpcificUserPoints();
-        let modalBody = $("#gamified-modal-body");
-        modalBody.empty();
-
-        for (let i = 0; this.badges.length; i++) {
-            let badge = this.badges[i];
-            let badgeUrl = this.GAMIFIED_RESOURCE_BADGES_URL + badge.imageUrl;
-            if (totalPoints >= badge.points) {
-                let badgeHtml = '<div><img class="gamified-modal-badge" src="' + badgeUrl +
-                    '"><span <img class="gamified-modal-text" > ' + badge.text + ' </span></div>';
-                modalBody.append(badgeHtml);
-            }
-        }
+        this.badges = this.getFlowElementConfig().badges;
+        let base = this.GAMIFIED_RESOURCE_BADGES_URL;
+        let badgesHtml = this.badges.map(b => {
+            return'<div><img class="gamified-modal-badge" src="' + base + b.imageUrl + '"><span <img class="gamified-modal-text" > ' + b.text + ' </span></div>';
+        }).join('');
+        this.appendModalHtml(badgesHtml);
+        this.modalDialogConfig();
     }
 
     // TODO change mocekd implementation when backend api is implemented
+    // you really had no clue how to do this had you? but asking specifically and thereby showing you don't know was to much,
+    // fuck you from all of my heart <3
     mockedBackendRestCallToRetrieveSpcificUserPoints() {
         return 70;
     }
 
     modalDialogConfig() {
-        let modal = document.getElementById('gamified-modal');
-        let span = document.getElementById("gamified-modal-close");
+        let modal = $('#gamified-modal').css('display', 'block');
 
-        modal.style.display = "block";
+        $('#gamified-modal-close').click( ev => modal.remove());
 
-        span.onclick = function () {
-            modal.style.display = "none";
-        };
-
-        window.onclick = function (event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }
+        $(window).click( ev => ev.target == modal && modal.remove());
     }
 
-    appendModalHtml() {
+    appendModalHtml(badges) {
         let modalBody = $("body");
         let modalHtml =
             '<div id="gamified-modal">' +
@@ -94,7 +67,9 @@ export class BadgeReward extends BaseReward {
             '<div id="gamified-modal-header">' +
             '<a id="gamified-modal-close">&times;</a>' +
             '<h2>Badges Reward</h2>' +
-            '</div><div id="gamified-modal-body"></div>' +
+            '</div><div id="gamified-modal-body">'+
+                badges
+                +'</div>' +
             '<div id="gamified-modal-footer">' +
             '<h3>Be a hero, send Feedback</h3>' +
             '</div></div></div>';

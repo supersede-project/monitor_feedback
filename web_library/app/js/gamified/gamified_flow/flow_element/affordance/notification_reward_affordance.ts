@@ -1,12 +1,10 @@
 import {GamifiedFeedback} from "../../../gamified_feedback";
-import {BaseAffordance} from "./base_affordancce";
+import {BaseAffordance} from "./base_affordance";
 
 export class RewardNotificationAffordance extends BaseAffordance {
 
-    constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
-        super(gamifiedFeedback, id, flowElementConfig);
-        this.configureAffordance();
-        this.addTriggerListener();
+    constructor(gamifiedFeedback: GamifiedFeedback, flowId: String, flowElementConfig: any) {
+        super(gamifiedFeedback, flowId, flowElementConfig);
     }
 
     configureAffordance() {
@@ -18,14 +16,8 @@ export class RewardNotificationAffordance extends BaseAffordance {
             console.error("gamified-flow reward notification affordance background color not defined.")
         }
     }
-    addTriggerListener() {
-        let myClass = this;
-        document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {
-            myClass.executeAffordance(event)
-        }, false);
-    }
 
-    executeAffordance(event: CustomEvent) {
+    show() {
         this.appendModalHtml();
         this.modalDialogConfig();
     }
@@ -43,22 +35,10 @@ export class RewardNotificationAffordance extends BaseAffordance {
     }
 
     modalDialogConfig() {
-        let modal = document.getElementById('gamified-modal');
-        let modalNotification = document.getElementById('gamified-modal-notification');
+        let modal = $('#gamified-modal').css("display", "block");
         let background = this.getFlowElementConfig().backgroundColor || '#5cb85c';
-        let span = document.getElementById("gamified-modal-close");
-
-        modal.style.display = "block";
-        modalNotification.style.backgroundColor = background;
-
-        span.onclick = function () {
-            modal.style.display = "none";
-        };
-
-        window.onclick = function (event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }
+        let modalNotification = $('#gamified-modal-notification').css("backgroundColor", "block");
+        $("#gamified-modal-close").click((ev) => modal.remove());
+        $(window).click( ev => ev.target == modal && modal.remove());
     }
 }
