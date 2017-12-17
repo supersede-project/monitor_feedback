@@ -30,6 +30,7 @@ export class FeedbackApp {
             }
             this.checkPullConfigurations(loadedApplication);
 
+            
             if ( null != loadedApplication.getPushConfiguration()){
                 this.configureDialog(loadedApplication);
                 this.configureFeedbackButton();

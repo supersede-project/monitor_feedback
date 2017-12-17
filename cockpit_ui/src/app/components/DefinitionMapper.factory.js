@@ -133,7 +133,7 @@
 							
 						}
 					}
-					config.generalConfigurations = gc;
+					config.generalConfiguration = gc;
 					return config;
 				};
 				
@@ -171,7 +171,6 @@
 							part.config[key] = def.config[key].value;
 							part[key] = def.config[key].value;
 						}
-						console.log(part);
 						return part;
 					}
 				};
@@ -195,9 +194,25 @@
 					config = mapFormControls(json, config);
 					config = mapGeneralFormConfig(json, config);
 					
-					result.configurations.push(config);
 					
 					let flowConfig = mapGamifiedFlowConfig(json);
+					if ( json.control.type === 'gamified-affordance-balloons'){
+						config.type = 'ELEMENT_SPECIFIC_PUSH'
+						if ( json.control.type === 'gamified-affordance-balloons'){
+							config.type = 'ELEMENT_SPECIFIC_PUSH'
+							for ( let key in json.control.config){
+								// those devs are a hilarious mess
+								config.generalConfiguration.parameters.push({
+									id : key + "id",
+									key: key,
+									value: json.control.config[key].value,
+									language : 'de'
+								});
+							}
+						}
+					}
+					result.configurations.push(config);
+					
 					result.configurations.push(flowConfig);
 					
 					return result;

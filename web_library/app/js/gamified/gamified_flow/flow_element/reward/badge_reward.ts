@@ -13,7 +13,7 @@ export class BadgeReward extends BaseReward {
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
         this.configureReward();
-        this.addFeedbackFormListener();
+        this.addFeedbackFormListener(); 
     }
 
     configureReward() {

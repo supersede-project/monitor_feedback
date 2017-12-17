@@ -11,7 +11,7 @@ export class PageVisitTrigger extends BaseTrigger {
     }
 
     configureTrigger() {
-        let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey));
+        let actualPageVisits = parseInt(localStorage.getItem(this.pageVisitsKey)) + 1;
 
         let numberOfPageVistis = this.getFlowElementConfig().numberOfPageVisits
 
@@ -24,7 +24,7 @@ export class PageVisitTrigger extends BaseTrigger {
 
     private checkVisitedNumbersOfPage(actualVisits, expectedVisits, propertyKey) {
         if (!isNaN(actualVisits)) {
-            if (expectedVisits -1 <= actualVisits) {
+            if (expectedVisits === actualVisits) {
                 this.storeValueIntoLocalStorage(0, propertyKey);
                 this.triggerAffordance(new Event(propertyKey));
             } else {

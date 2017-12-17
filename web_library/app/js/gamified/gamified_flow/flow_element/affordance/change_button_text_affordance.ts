@@ -10,13 +10,15 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
 
     constructor(gamifiedFeedback: GamifiedFeedback, id: number, flowElementConfig: any) {
         super(gamifiedFeedback, id, flowElementConfig);
+        gamifiedFeedback.getFeedbackApp().configureFeedbackButton();
+        this.getFlowElementConfig().buttonId = gamifiedFeedback.getFeedbackApp().feedbackButton.attr('id');
         this.configureAffordance();
         this.addTriggerListener();
     }
 
     configureAffordance() {
         this.button = $('#' + this.getFlowElementConfig().buttonId);
-        this.button[0].text = this.getFlowElementConfig().initButtonText;
+        this.button.text(this.getFlowElementConfig().initButtonText);
 
         if (this.getFlowElementConfig().initButtonText == undefined) {
             console.error("gamified-flow change button text affordance init button text not defined.")
@@ -25,7 +27,13 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
 
         if (this.getFlowElementConfig().triggeredText == undefined) {
             console.error("gamified-flow change button text affordance triggered text not defined.")
-
+        } else {
+            let _that = this;
+            this.button.hover(function(){
+                    _that.button.text(_that.getFlowElementConfig().triggeredText);
+                }, function(){
+                    _that.button.text(_that.getFlowElementConfig().initButtonText);
+            });
         }
 
         if (this.getFlowElementConfig().buttonId == undefined) {
@@ -40,17 +48,8 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
     }
 
     addTriggerListener() {
-        let myClass = this;
-        document.body.addEventListener(this.getEventListenerId(), function (event: CustomEvent) {
-            myClass.executeAffordance(event)
-        }, false);
     }
 
     executeAffordance(event: CustomEvent) {
-        if (event.detail.type == 'mouseover') {
-            this.button[0].text = this.getFlowElementConfig().triggeredText;
-        } else if (event.detail.type == 'mouseout') {
-            this.button[0].text = this.getFlowElementConfig().initButtonText;
-        }
     }
 }
