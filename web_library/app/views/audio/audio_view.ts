@@ -20,6 +20,10 @@ export class AudioView implements MechanismView {
         this.initEvents()
     }
 
+    getPoints():Number {
+        return this.audioMechanism.getParameterValue('pointsWorth');
+    }
+
     initElements() {
         this.recordButton = this.container.find('a.record');
         this.stopButton = this.container.find('a.stop');

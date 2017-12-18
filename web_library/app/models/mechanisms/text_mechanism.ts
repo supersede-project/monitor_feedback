@@ -30,6 +30,7 @@ export class TextMechanism extends Mechanism {
         return {
             active: this.active,
             hint: this.getParameterValue('hint'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             label: this.getParameterValue('label'),
             currentLength: 0,
             maxLength: this.getParameterValue('maxLength'),

@@ -34,6 +34,7 @@ export class IconMechanism extends Mechanism {
                 "emotion": "wow",
                 "emotionText": i18n.t("icon.wow")
             }],
+            pointsWorth: this.getParameterValue('pointsWorth'),
             callback: function ($element) {
                 iconMechanismObject.currentRatingText = $element.attr('emotion-description');
                 iconMechanismObject.currentRatingValue = $element.attr('class');

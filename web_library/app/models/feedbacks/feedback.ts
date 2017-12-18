@@ -21,6 +21,7 @@ const validationMessages = {
 export class Feedback {
     title:string;
     userIdentification:string;
+    pointsAwarded:number = 0;
     language:string;
     applicationId:number;
     configurationId:number;

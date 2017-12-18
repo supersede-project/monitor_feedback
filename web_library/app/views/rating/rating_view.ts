@@ -16,6 +16,10 @@ export class RatingView implements MechanismView {
         return "#" + this.dialogId + " #ratingMechanism" + this.ratingMechanism.id + " .rating-input";
     }
 
+    getPoints():Number {
+        return this.ratingMechanism.getParameterValue('pointsWorth');
+    }
+
     reset() {
         if (jQuery('' + this.getSelector()).starRating) {
             jQuery('' + this.getSelector()).starRating('setRating', this.ratingMechanism.getParameterValue('defaultRating'));

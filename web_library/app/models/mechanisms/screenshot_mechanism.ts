@@ -18,6 +18,7 @@ export class ScreenshotMechanism extends Mechanism {
     getContext():any {
         return {
             autoTake: this.getParameterValue('autoTake'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             annotationTitle: this.getParameterValue('annotationTitle'),
             annotationExplanation: this.getParameterValue('annotationExplanation'),
             cropExplanation: this.getParameterValue('cropExplanation'),

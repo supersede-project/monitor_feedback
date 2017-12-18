@@ -13,7 +13,7 @@
 				"label" : "Reward Image",
 				"configDef": [{
 					"name" : "imageUrl",
-					"label": "Image URL",
+					"label": "Reward image source (URL)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "imageUrl -Un1id1"
@@ -29,7 +29,7 @@
 					"unid" : "buttonId-Un1id1"
 				},{
 					"name" : "text",
-					"label": "Text",
+					"label": "Feedback button text after feedback sent",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "text-Un1id1"
@@ -39,7 +39,7 @@
 				"label" : "QRCode",
 				"configDef": [{
 					"name" : "data",
-					"label": "TextListe",
+					"label": "QR-Code source (String format)",
 					"type" : "list",
 					"defaultValue" : [],
 					"unid" : "data-Un1id1"
@@ -49,7 +49,7 @@
 				"label" : "Text",
 				"configDef": [{
 					"name" : "text",
-					"label": "TextListe",
+					"label": "List of text elements (plain text)",
 					"type" : "list",
 					"defaultValue" : [],
 					"unid" : "text-Un1id1"
@@ -63,7 +63,7 @@
 					"type" : "objectList",
 					"configDef" : [{
 						"name" : "id",
-						"label": "Id",
+						"label": "Name",
 						"type" : "input",
 						"defaultValue" : "",
 						"unid" : "id-Un1id1"
@@ -75,13 +75,13 @@
 						"unid" : "points-Un1id1"
 					},{
 						"name" : "imageUrl",
-						"label": "Image Url",
+						"label": "Badge image source (URL)",
 						"type" : "input",
 						"defaultValue" : "",
 						"unid" : "imageUrl-Un1id1"
 					},{
 						"name" : "text",
-						"label": "Text",
+						"label": "Text if image is not loaded",
 						"type" : "input",
 						"defaultValue" : "",
 						"unid" : "text-Un1id1"

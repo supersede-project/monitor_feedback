@@ -74,7 +74,7 @@
 
     vm.createVersioning = function(){
       vm.selectedVersioning = {
-        name: "New Feedback",
+        name: "New Feedback Dialogue",
         unid: cpUUID.generate(),
         appid: $state.params.appid
       };

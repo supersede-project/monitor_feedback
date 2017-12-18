@@ -57,6 +57,10 @@ export class TextView implements MechanismView {
         return new TextFeedback(text, this.textMechanism.id)
     }
 
+    getPoints():Number {
+        return this.textMechanism.getParameterValue('pointsWorth');
+    }
+
     reset() {
         var textarea = jQuery('#' + this.dialogId + ' #textMechanism' + this.textMechanism.id + ' textarea.text-type-text');
         textarea.val('');

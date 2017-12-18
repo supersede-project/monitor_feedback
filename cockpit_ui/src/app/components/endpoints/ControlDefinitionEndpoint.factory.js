@@ -19,29 +19,29 @@
 					"unid" : "buttonId-Un1id1"
 				},{
 					"name" : "initButtonText",
-					"label": "Initial Button Text",
+					"label": "Feedback button text view 1 (default)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "initButtonText-Un1id1"
 				},{
 					"name" : "triggeredText",
-					"label": "Triggered Text",
+					"label": "Feedback button text view 2 (mouseover)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "triggeredText-Un1id1"
 				}]
 			},{
 				"type" : "gamified-affordance-paper-plane-feedy",
-				"label" : "Paperplane",
+				"label" : "Animation on Screen",
 				"configDef": [{
 					"name" : "targetElementId",
-					"label": "Target Element ID",
+					"label": "Animation end-point element(CSS-Selector)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "targetElementId-Un1id1"
 				},{
 					"name" : "imageUrl",
-					"label": "Image URL",
+					"label": "Animation image source(URL)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "imageUrl-Un1id1"
@@ -80,47 +80,47 @@
 					"unid" : "baloonTemplate-Un1id1"
 				},{
 					"name" : "element",
-					"label": "Element CSS Selector",
+					"label": "Element to overlay and attach the balloon to(CSS Selector)",
 					"type" : "input",
 					"defaultValue" : "",
 					"unid" : "element-Un1id1"
 				},{
 					"name" : "overlayColor",
-					"label": "Highlight Farbe",
+					"label": "Overlay color for selected Elements",
 					"type" : "color",
 					"defaultValue" : "#FFFF99",
 					"unid" : "overlayColor-Un1id1"
 				},{
 					"name" : "autoshow",
-					"label": "Automatisch öffnen",
+					"label": "Show balloons when overlay is shown (No user click on overlay)",
 					"type" : "checkbox",
 					"defaultValue" : false,
 					"unid" : "autoshow-Un1id1"
 				},{
 					"name" : "position",
-					"label": "Feedback Dialog Position",
+					"label": "Position of the opened feedback dialogue related to the chosen HTML element",
 					"type" : "radio",
 					"options" : [{
 						"name" : "left",
-						"label": "Links",
+						"label": "left",
 						"type" : "option",
 						"defaultValue" : true,
 						"unid" : "left-Un1id1"
 					},{
 						"name" : "right",
-						"label": "Rechts",
+						"label": "right",
 						"type" : "option",
 						"defaultValue" : false,
 						"unid" : "right-Un1id1"
 					},{
 						"name" : "bottom",
-						"label": "unten",
+						"label": "under",
 						"type" : "option",
 						"defaultValue" : false,
 						"unid" : "bottom-Un1id1"
 					},{
 						"name" : "top",
-						"label": "Oben",
+						"label": "above",
 						"type" : "option",
 						"defaultValue" : false,
 						"unid" : "top-Un1id1"

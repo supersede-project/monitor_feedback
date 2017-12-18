@@ -12,6 +12,10 @@ export class InfoView implements MechanismView {
         return "#" + this.dialogId + " #infoMechanism" + this.infoMechanism.id + " .info-input";
     }
 
+    getPoints():Number {
+        return this.infoMechanism.getParameterValue('pointsWorth');
+    }
+
     reset() {
         jQuery('' + this.getSelector() + ' p').empty()
 

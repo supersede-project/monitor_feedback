@@ -88,6 +88,10 @@ export class ScreenshotView implements MechanismView {
         }
     }
 
+    getPoints():Number {
+        return this.screenshotMechanism.getParameterValue('pointsWorth');
+    }
+
     replaceOptionsWithTemporarySpans() {
         jQuery('select').each(function () {
             var selectText = jQuery(this).find('option:selected').text();

@@ -11,6 +11,10 @@ export class IconView implements MechanismView {
             jQuery('' + this.getSelector()).faceMocion(options);
         }
     }
+    
+    getPoints():Number {
+        return this.iconMechanism.getParameterValue('pointsWorth');
+    }
 
     getSelector():string {
         return "#" + this.dialogId + " #iconMechanism" + this.iconMechanism.id + " .icon-input";

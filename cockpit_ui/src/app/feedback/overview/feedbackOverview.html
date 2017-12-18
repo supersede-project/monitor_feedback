@@ -6,13 +6,13 @@
     </div>
     <!-- PALETTE TODO:Maybe some contextual information here? if not we cant just delete this ssection-->
     <div class="col-md-3 sheet tab-sheet container-fluid" >
-      <label>Feedbacks</label>
+      <label>Feedback Dialogues</label>
       <ul class="list-group">
         <li class="list-group-item" ng-repeat="versioning in overview.feedbackVersionings" ng-class="overview.selectedVersioning.unid === versioning.unid ? 'active' : ''" ng-click="overview.selectVersioning(versioning)">
           {{versioning.name}}
         </li>
         <li class="list-group-item text-center" ng-click="overview.createVersioning()">
-          <i class="glyphicon glyphicon-plus"></i>
+          <i class="glyphicon glyphicon-plus"></i> Add feedback dialogue
         </li>
       </ul>
       <!-- TODO: MAYBE SHOW ALERT / MESSAGES HERE? -->
@@ -23,7 +23,7 @@
       <div class="row ">
         <!-- VERSIONING -->
         <div class="col-md-6" style="border-right: 1px solid #CECECE;">
-            <h2 style="margin-top: 0px;">Feedback</h2>
+            <h2 style="margin-top: 0px;">Feedback Dialogue</h2>
             <!-- PALETTE CONTENTS -->
             <div class="row">
               <div class="col-md-12 tab-sheet-content">
@@ -66,7 +66,7 @@
               {{feedback.name}}
             </li>
             <li class="list-group-item text-center" ng-click="overview.createVersion()">
-              <i class="glyphicon glyphicon-plus"></i>
+              <i class="glyphicon glyphicon-plus"></i> Add feedback dialogue version
             </li>
           </ul>
         </div>
@@ -80,7 +80,7 @@
     <!-- VERSION PROPERTIES TODO:Maybe some contextual information here? if not we cant just delete this ssection-->
     <div class="col-md-3 sheet tab-sheet container-fluid " ng-if="overview.selectedVersion != null" style="right: 0px;">
         <!-- VERSION PROPERTIES CONTENTS -->
-        <h2 style="margin-top: 0px;">Feedback Version</h2>
+        <h2 style="margin-top: 0px;">Feedback Dialogue Version</h2>
         <div class="row">
           <div class="col-md-12">
             <ng-form>

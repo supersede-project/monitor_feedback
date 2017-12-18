@@ -11,6 +11,7 @@ export class InfoMechanism extends Mechanism {
     getContext(): any {
         return {
             text: this.getParameterValue('text') || '',
+            pointsWorth: this.getParameterValue('pointsWorth'),
             boxWidth: this.getParameterValue('boxWidth') || '100%',
             boxPaddingLeft: this.getParameterValue('boxPaddingLeft') || '0',
             boxPaddingRight: this.getParameterValue('boxPaddingRight') || '20px'

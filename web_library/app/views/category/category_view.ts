@@ -9,6 +9,10 @@ export class CategoryView implements MechanismView {
         this.coordinateOwnInputAndRadioBoxes();
     }
 
+    getPoints():Number {
+        return this.categoryMechanism.getParameterValue('pointsWorth');
+    }
+
     getCategoryFeedbacks(): CategoryFeedback[] {
         let inputSelector = this.getInputSelector();
         let categoryFeedbacks: CategoryFeedback[] = [];

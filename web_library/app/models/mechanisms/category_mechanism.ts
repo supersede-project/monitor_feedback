@@ -30,6 +30,7 @@ export class CategoryMechanism extends Mechanism {
     getContext(): any {
         return {
             title: this.getParameterValue('title'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             ownAllowed: this.getParameterValue('ownAllowed'),
             ownLabel: this.getParameterValue('ownLabel'),
             breakAfterOption: this.getParameterValue('breakAfterOption') ? true : false,

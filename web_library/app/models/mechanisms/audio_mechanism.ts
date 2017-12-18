@@ -11,6 +11,7 @@ export class AudioMechanism extends Mechanism {
     getContext():any {
         return {
             maxTime: this.getParameterValue('maxTime'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             title: this.getParameterValue('title'),
             boxWidth: this.getParameterValue('boxWidth'),
             boxPaddingLeft: this.getParameterValue('boxPaddingLeft') || '0',

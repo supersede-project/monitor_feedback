@@ -12,6 +12,7 @@ export class AttachmentMechanism extends Mechanism {
     getContext():any {
         return {
             title: this.getParameterValue('title'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             boxWidth: this.getParameterValue('boxWidth') || '100%',
             boxPaddingLeft: this.getParameterValue('boxPaddingLeft') || '0',
             boxPaddingRight: this.getParameterValue('boxPaddingRight') || '20px'

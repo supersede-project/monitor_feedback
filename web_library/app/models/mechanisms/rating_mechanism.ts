@@ -36,6 +36,7 @@ export class RatingMechanism extends Mechanism {
     getContext(): any {
         return {
             title: this.getParameterValue('title'),
+            pointsWorth: this.getParameterValue('pointsWorth'),
             boxWidth: this.getParameterValue('boxWidth') || '100%',
             mandatory: this.getParameterValue('mandatory'),
             mandatoryReminder: this.getParameterValue('mandatoryReminder'),

@@ -253,10 +253,12 @@ export class FeedbackDialogView extends DialogView {
         var feedbackObject = new Feedback('Feedback', this.dialogContext.userId, this.dialogContext.language, applicationId, configuration.id, [], [], [], [], null, [], [], []);
         feedbackObject.contextInformation = ContextInformation.create();
 
+        let points = 0;
         for (var mechanismView of dialogView.mechanismViews) {
+            points += mechanismView.getPoints();
             if (mechanismView instanceof TextView) {
                 feedbackObject.textFeedbacks.push(mechanismView.getFeedback());
-            } else if (mechanismView instanceof RatingView) {
+            } else if (mechanismView instanceof RatingView) { 
                 feedbackObject.ratingFeedbacks.push(mechanismView.getFeedback());
             } else if (mechanismView instanceof IconView) {
                 feedbackObject.iconFeedbacks.push(mechanismView.getFeedback());
@@ -278,6 +280,7 @@ export class FeedbackDialogView extends DialogView {
                 }
             }
         }
+        feedbackObject.pointsAwarded = points;
 
         // TODO assumes only one audio mechanism --> support multiple
         for (var audioMechanism of audioMechanisms.filter(mechanism => mechanism.active === true)) {

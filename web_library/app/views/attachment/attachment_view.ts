@@ -12,6 +12,10 @@ export class AttachmentView implements MechanismView {
             this.dropArea.fileUpload(distPath);
         }
     }
+        
+    getPoints():Number {
+        return this.attachmentMechanism.getParameterValue('pointsWorth');
+    }
 
     getSelector():string {
         return "#" + this.dialogId + " #attachmentMechanism" + this.attachmentMechanism.id;

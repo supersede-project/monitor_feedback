@@ -34,7 +34,7 @@ export var feedbackPluginModule = function ($, window, document) {
         }
         let button = this;
         var options = $.extend({}, $.fn.feedbackPlugin.defaults, options);
-		var backend = new MockBackend(mockData);
+		var backend = new CockpitBackend();
         I18nHelper.initializeI18n(options, function (language) {
             let applicationService = new ApplicationService(options.apiEndpointOrchestrator, language, backend);
             feedbackApp = new FeedbackApp(applicationService, options.applicationId, options, button);
