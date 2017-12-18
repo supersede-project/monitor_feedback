@@ -94,12 +94,6 @@
 										"type" : "attachment",
 										"label" : "Attachment Mechanism",
 										"configDef": [{
-											"name" : "title",
-											"label": "Title",
-											"type" : "input",
-											"defaultValue" : "",
-											"unid" : "title-Un1id6"
-										},{
 											"name" : "pointsWorth",
 											"label": "Points worth if filled",
 											"type" : "inputNum",
@@ -133,12 +127,6 @@
 											"type" : "inputNum",
 											"defaultValue" : 15,
 											"unid" : "maxTime123-Un1id6"
-										},{
-											"name" : "title",
-											"label": "Title",
-											"type" : "input",
-											"defaultValue" : "",
-											"unid" : "title125-Un1id6"
 										},{
 											"name" : "pointsWorth",
 											"label": "Points worth if filled",
@@ -176,15 +164,9 @@
 										},{
 											"name" : "mandatoryReminder",
 											"label": "Mandatory Reminder",
-											"type" : "checkbox",
-											"defaultValue" : false,
-											"unid" : "mandatoryReminder123-Un1id3"
-										},{
-											"name" : "title",
-											"label": "Title",
 											"type" : "input",
 											"defaultValue" : "",
-											"unid" : "title125-Un1id6"
+											"unid" : "mandatoryReminder123-Un1id3"
 										},{
 											"name" : "pointsWorth",
 											"label": "Points worth if filled",
@@ -220,17 +202,17 @@
 											"defaultValue" : false,
 											"unid" : "mandatory123-Un1id3"
 										},{
+											"name" : "maxRating",
+											"label": "Max Rating",
+											"type" : "inputNum",
+											"defaultValue" : 5,
+											"unid" : "maxRating-Un1id6"
+										},{
 											"name" : "mandatoryReminder",
 											"label": "Mandatory Reminder",
-											"type" : "checkbox",
-											"defaultValue" : false,
-											"unid" : "mandatoryReminder123-Un1id3"
-										},{
-											"name" : "title",
-											"label": "Title",
 											"type" : "input",
 											"defaultValue" : "",
-											"unid" : "title125-Un1id6"
+											"unid" : "mandatoryReminder123-Un1id3"
 										},{
 											"name" : "pointsWorth",
 											"label": "Points worth if filled",
@@ -268,15 +250,9 @@
 										},{
 											"name" : "mandatoryReminder",
 											"label": "Mandatory Reminder",
-											"type" : "checkbox",
-											"defaultValue" : false,
-											"unid" : "mandatoryReminder123-Un1id3"
-										},{
-											"name" : "title",
-											"label": "Title",
 											"type" : "input",
 											"defaultValue" : "",
-											"unid" : "title125-Un1id6"
+											"unid" : "mandatoryReminder123-Un1id3"
 										},{
 											"name" : "pointsWorth",
 											"label": "Points worth if filled",
