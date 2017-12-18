@@ -7,6 +7,7 @@ import {GamifiedFeedback} from "../gamified_feedback";
 import {BaseReward} from "./flow_element/reward/base_reward";
 import {ImageReward} from "./flow_element/reward/image_reward";
 import {QRCodeReward} from "./flow_element/reward/qrcode_reward";
+import {TextReward} from "./flow_element/reward/text_reward";
 import {ChangeButtonTextReward} from "./flow_element/reward/change_button_text_reward";
 import {BadgeReward} from "./flow_element/reward/badge_reward";
 
@@ -34,6 +35,7 @@ export class GamifiedFlowFactory {
     private REWARD_QRCODE = 'gamified-reward-qrcode';
     private REWARD_BADGE = 'gamified-reward-badge';
     private REWARD_CHANGE_BUTTON_TEXT = "gamified-reward-change-button-text";
+    private REWARD_TEXT = "gamified-reward-text";
     
     private AFFORDANCE_CHANGE_BUTTON_TEXT = 'gamified-affordance-change-button-text';
     private AFFORDANCE_PAPER_PLANE_FEEDY = 'gamified-affordance-paper-plane-feedy';
@@ -122,6 +124,9 @@ export class GamifiedFlowFactory {
             }
             case this.REWARD_QRCODE: {
                 return new QRCodeReward(this.gamifiedFeedback, flow.id, flow.reward.config);
+            }
+            case this.REWARD_TEXT: {
+                return new TextReward(this.gamifiedFeedback, flow.id, flow.reward.config);
             }
             case this.REWARD_BADGE: {
                 return new BadgeReward(this.gamifiedFeedback, flow.id, flow.reward.config);

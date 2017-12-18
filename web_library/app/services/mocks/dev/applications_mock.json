@@ -723,7 +723,7 @@
             "trigger": {
               "name": "gamified-trigger-mouseover",
               "config": {
-                "elementId": "feedbackEntryPoint"
+                "elementId": ".householdMenu"
               }
             },
             "affordance": {

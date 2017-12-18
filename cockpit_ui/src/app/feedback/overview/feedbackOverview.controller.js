@@ -21,7 +21,6 @@
         });
     });
 
-
     vm.createVersion = function(){
       vm.selectedVersion = {
         unid: cpUUID.generate(),
@@ -29,12 +28,30 @@
         versioningId: vm.selectedVersioning.unid,
         name: vm.selectedVersioning.name + " new Version",
         triggers: [],
-        control : {},
-        formVersionId: null
+        control : {}
       };
       FeedbackDesignEndpoint.save(vm.selectedVersion);
       vm.feedbackDesigns.push(vm.selectedVersion);
     };
+
+    vm.copyVersion = function(){
+      if ( vm.selectedVersion == null) return;
+      console.log(vm.selectedVersion);
+      let copy = copyVersion(vm.selectedVersion);
+      FeedbackDesignEndpoint.save(copy);
+      vm.feedbackDesigns.push(copy); 
+      vm.selectedVersion = copy;
+    };
+
+    function copyVersion(version){
+      let copy = angular.extend({}, version);
+      delete copy.$$hashKey;
+      delete copy._id;
+      delete copy._rev;
+      copy.name = copy.name + " Copy";
+      copy.unid = cpUUID.generate()
+      return copy;
+    }
 
     vm.editVersion = function(){
       $state.go('app.feedbackEditor', {feedbackid: vm.selectedVersion.unid});
@@ -64,6 +81,24 @@
       vm.saveVersioning();
       vm.feedbackVersionings.push(vm.selectedVersioning)
     };
+
+    vm.copyVersioning = function(){
+      let copy = angular.extend({}, vm.selectedVersioning);
+      let oldId = copy.unid;
+      delete copy._id;
+      delete copy._rev;
+      delete copy.$$hashKey;
+      copy.unid = cpUUID.generate();
+      copy.name = copy.name + " Copy";
+      vm.feedbackDesigns.forEach( function(des){
+          let copyV = copyVersion(des);
+          copyV.versioningId = copy.unid;
+          FeedbackDesignEndpoint.save(copyV);
+        });
+        FeedbackDesignVersioning.save(copy);
+      vm.feedbackVersionings.push(copy);
+      vm.selectedVersioning = copy;
+    }
 
     vm.feedbackDesigns = [];
 

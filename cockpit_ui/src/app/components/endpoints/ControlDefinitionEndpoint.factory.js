@@ -46,8 +46,23 @@
 					"defaultValue" : "",
 					"unid" : "imageUrl-Un1id1"
 				}]
-			},
-			{
+			},{
+				"type" : "gamified-affordance-reward-notification",
+				"label" : "Reward Notification",
+				"configDef": [{
+					"name" : "title",
+					"label": "Title",
+					"type" : "input",
+					"defaultValue" : "",
+					"unid" : "text1231-Un1id1"
+				},{
+					"name" : "backgroundColor",
+					"label": "Background Color",
+					"type" : "color",
+					"defaultValue" : "#5cb85c",
+					"unid" : "backgroundColor123-Un1id1"
+				}]
+			},{
 				"type" : "gamified-affordance-balloons",
 				"label" : "Balloons",
 				"configDef": [{

@@ -60,7 +60,7 @@ export class BadgeReward extends BaseReward {
     }
 
     appendModalHtml(badges) {
-        let modalBody = $("body");
+        let modalBody = $("body"); 
         let modalHtml =
             '<div id="gamified-modal">' +
             '<div id="gamified-modal-content">' +

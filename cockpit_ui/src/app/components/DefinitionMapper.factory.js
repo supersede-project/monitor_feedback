@@ -148,7 +148,7 @@
 					let reward = mapFlowPart(json.reward);
 					if ( json.reward.type === "gamified-reward-badge"){
 						console.log(reward.config.badges);
-						reward.config.badges = reward.config.badges.map( b => {
+						reward.config.badges = reward.config.badges.map( function (b) {
 							return {
 								id : b.id.value,
 								imageUrl: b.imageUrl.value,

@@ -36,7 +36,8 @@ export class BaloonsAffordance extends BaseAffordance {
             .css("top", "0px")
             .css("left", "0px")
             .css("background-color", overlayColor ? overlayColor : "rgba(120,120,120, 0.9)")
-            .css("z-index", "1000")
+            .css("z-index", 90)
+            .css("opacity", 0.9)
             .attr("class", "baloon-highlighter")
             .hide()
             .click(function(ev){

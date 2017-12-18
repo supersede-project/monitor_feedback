@@ -39,8 +39,8 @@ export class ChangeButtonTextAffordance extends BaseAffordance {
             console.error("gamified-flow change button text affordance button not found.")
         } else {
             this.button.click(ev => {
-                event.preventDefault();
-                event.stopPropagation();
+                ev.preventDefault();
+                ev.stopPropagation();
                 _that.getFlow().feedbackForm.show();
             });
 
