@@ -19,7 +19,8 @@
     var vm = this;
 
     function initPreview(){
-      jQuery('#feedbackEntryPoint').feedbackPlugin({
+      $(function() {
+        $('#feedbackEntryPoint').feedbackPlugin({
           'distPath': 'dist/',
           'applicationId': 7,
           'apiEndpointOrchestrator': './',
@@ -30,6 +31,7 @@
           'dialogCSSClass': 'my-custom-dialog-class',
           'colorPickerCSSClass': 'my-color-picker',
           'defaultStrokeWidth': 4
+        });
       });
     }
 
