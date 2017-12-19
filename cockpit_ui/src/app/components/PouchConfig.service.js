@@ -6,7 +6,7 @@
 
 						var PouchConfig = {};
 
-						PouchConfig.remoteAddress = "http://192.168.230.136:5984/";
+						PouchConfig.remoteAddress = "http://86.119.36.239:5984/";
 
 						PouchConfig.opts = {};
 						PouchConfig.opts.pouch = {

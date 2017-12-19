@@ -28,8 +28,8 @@
 
 						AuthService.login = function(_cbSucc, _cbErr){
 							//TODO: remove this after dev
-							_cbSucc(user);
-							return;
+							//_cbSucc(user);
+							//return;
 							
 							var ajaxOpts = {
 								ajax : {
@@ -45,7 +45,7 @@
 								} else {
 									_cbSucc(user);
 								}
-							})/*.then(function(response){
+							}).then(function(response){
 								if ( !response || !response.ok){
 									_cbErr(response);
 								} else {
@@ -53,7 +53,7 @@
 								}
 							}).catch(function(err){
 								_cbErr(err);
-							});*/
+							});
 						};
 
 						AuthService.logout = function(){
