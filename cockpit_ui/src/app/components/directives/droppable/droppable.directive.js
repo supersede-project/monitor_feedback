@@ -14,8 +14,8 @@
 				        accept: attrs.dropAccept,
 				        drop:function(ev,ui) {
 				        	try{
-										event.stopPropagation();
-					        	event.preventDefault();
+										ev.stopPropagation();
+					        	ev.preventDefault();
 										DropService.dropped(ev, angular.fromJson(angular.element(ui.draggable).attr('cp-draggable-data')), attrs.cpDroppableId);
 									} catch(e){
 										console.log("ERROR");
